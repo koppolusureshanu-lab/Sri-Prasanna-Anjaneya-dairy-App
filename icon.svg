@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#1565c0"/>
+  <circle cx="256" cy="256" r="190" fill="#ffffff"/>
+  <path d="M256 90 L310 205 L256 320 L202 205 Z" fill="#ff9800"/>
+  <path d="M256 190 C205 260 175 300 175 350 A81 81 0 0 0 337 350 C337 300 307 260 256 190Z" fill="#2196f3"/>
+  <text x="256" y="420" font-size="34" text-anchor="middle" font-weight="bold" fill="#1565c0">DAIRY</text>
+</svg>
