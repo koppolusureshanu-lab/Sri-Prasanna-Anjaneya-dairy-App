@@ -90,13 +90,13 @@ th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);white
 
 <section id="milk">
 <div class="card"><h2>Milk Collection Entry</h2>
-<label>Date</label><input id="mDate" type="date">
+<div class="row"><div><label>Date</label><input id="mDate" type="date"></div><div><label>Shift</label><select id="mSession"><option>Morning</option><option>Evening</option></select></div></div>
 <div class="row"><div><label>Farmer ID</label><input id="mFarmerCode" placeholder="Enter Farmer ID" autocomplete="off"></div><div><label>Farmer Name</label><input id="mFarmerName" readonly placeholder="Auto farmer name"></div></div>
 <select id="mFarmer" class="hidden"><option value="">Select Farmer</option></select>
-<div class="row"><div><label>Session</label><select id="mSession"><option>Morning</option><option>Evening</option></select></div><div><label>Milk Type</label><select id="mType"><option>Buffalo</option><option>Cow</option></select></div></div>
 <div class="row"><div><label>Quantity (Litres)</label><input id="mQty" type="number" min="0" step="0.01" placeholder="0.00"></div><div><label>Fat</label><input id="mFat" type="number" min="0" step="0.1" placeholder="0.0"></div></div>
-<div class="row"><div><label>SNF</label><input id="mSnf" type="number" min="0" step="0.1" placeholder="0.0"></div><div><label>Rate per Litre (₹)</label><input id="mRate" readonly value="₹0.00"></div></div>
-<label>Amount (₹)</label><input id="mAmount" readonly value="₹0.00">
+<div class="row"><div><label>SNF</label><input id="mSnf" type="number" min="0" step="0.1" placeholder="0.0"></div><div><label>Amount (₹)</label><input id="mAmount" readonly value="0.00"></div></div>
+<div class="hint" style="margin-top:8px">Rate per Litre: ₹<b id="mRateText">0.00</b> · Amount = Quantity × Rate</div>
+<input id="mRate" type="hidden" value="0">
 <button class="btn" id="saveMilk">Save Milk Entry</button>
 </div>
 <div class="card"><h3>Recent Milk Entries</h3><div id="recentEntries"></div></div>
@@ -193,7 +193,7 @@ function save(){
  saveQueue=saveQueue.then(async()=>{ $("sync").textContent="Saving…";await setDoc(dataRef,snapshot);$("sync").textContent="🟢 Firebase Synced"}).catch(e=>{$("sync").textContent="Save error";alert("Could not save: "+e.message);throw e});
  return saveQueue;
 }
-$("menu").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;document.querySelectorAll("#menu button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("main section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page));renderAll()});
+$("menu").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;document.querySelectorAll("#menu button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("main section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page));if(b.dataset.page==="milk")$("mDate").value=today();renderAll()});
 function fillFarmerSelect(id){const options='<option value="">Select Farmer</option>'+data.farmers.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(f=>`<option value="${esc(f.id)}">${esc(f.id)} - ${esc(f.name)}</option>`).join("");$(id).innerHTML=options}
 function findFarmerByCode(raw){
  const code=String(raw||"").trim().toLowerCase();
@@ -220,7 +220,7 @@ function calc(){
  const farmer=data.farmers.find(f=>f.id===$("mFarmer").value);
  const rate=farmerRate($("mFat").value,$("mQty").value,farmer);
  const amt=rate*(Number($("mQty").value)||0);
- $("mRate").value=rate.toFixed(2);$("mAmount").value=amt.toFixed(2);
+ $("mRate").value=rate.toFixed(2);$("mRateText").textContent=rate.toFixed(2);$("mAmount").value=amt.toFixed(2);
 }
 $("mFarmerCode").oninput=()=>{
  const f=findFarmerByCode($("mFarmerCode").value);
