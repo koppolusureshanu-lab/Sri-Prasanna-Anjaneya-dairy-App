@@ -77,7 +77,7 @@ th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);white
 
 <section id="farmers">
 <div class="card"><h2>Farmer Registration</h2>
-<div class="row"><div><label>Farmer ID</label><input id="fId" placeholder="Auto if blank"></div><div><label>Mobile Number</label><input id="fMobile" type="tel" placeholder="Mobile"></div></div>
+<div class="row"><div><label>Farmer ID (Automatic)</label><input id="fId" readonly placeholder="Auto Farmer ID"></div><div><label>Mobile Number</label><input id="fMobile" type="tel" placeholder="Mobile"></div></div>
 <label>Farmer Name</label><input id="fName" placeholder="Farmer full name">
 <button class="btn" id="saveFarmer">Save Farmer</button><button class="btn light" id="cancelFarmer">Clear</button>
 <input id="editFarmerId" type="hidden">
@@ -87,10 +87,10 @@ th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);white
 
 <section id="milk">
 <div class="card"><h2>Milk Collection Entry</h2>
-<label>Date</label><input id="mDate" type="date">
+<div class="row"><div><label>Date</label><input id="mDate" type="date"></div><div><label>Shift</label><select id="mSession"><option>Morning</option><option>Evening</option></select></div></div>
 <div class="row"><div><label>Farmer ID</label><input id="mFarmerCode" placeholder="Enter Farmer ID" autocomplete="off"></div><div><label>Farmer Name</label><input id="mFarmerName" readonly placeholder="Auto farmer name"></div></div>
 <select id="mFarmer" class="hidden"><option value="">Select Farmer</option></select>
-<div class="row"><div><label>Session</label><select id="mSession"><option>Morning</option><option>Evening</option></select></div><div><label>Milk Type</label><select id="mType"><option>Buffalo</option><option>Cow</option></select></div></div>
+<label>Milk Type</label><select id="mType"><option>Buffalo</option><option>Cow</option></select>
 <div class="row"><div><label>Quantity (Litres)</label><input id="mQty" type="number" min="0" step="0.01" placeholder="0.00"></div><div><label>Fat</label><input id="mFat" type="number" min="0" step="0.1" placeholder="0.0"></div></div>
 <div class="row"><div><label>SNF</label><input id="mSnf" type="number" min="0" step="0.1" placeholder="0.0"></div><div><label>Rate per Litre (₹)</label><input id="mRate" readonly value="₹0.00"></div></div>
 <label>Amount (₹)</label><input id="mAmount" readonly value="₹0.00">
@@ -168,6 +168,9 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMon
 const money=n=>"₹"+(Number(n)||0).toFixed(2);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const farmerName=id=>data.farmers.find(f=>f.id===id)?.name||"Unknown";
+const farmerCodeNumber=id=>{const digits=String(id??"").replace(/\D/g,"");return digits?String(Number(digits)):""};
+function findFarmerByCode(code){const raw=String(code??"").trim().toLowerCase();if(!raw)return null;return data.farmers.find(f=>String(f.id).trim().toLowerCase()===raw)||data.farmers.find(f=>farmerCodeNumber(f.id)!==""&&farmerCodeNumber(f.id)===farmerCodeNumber(raw))||null;}
+function nextFarmerId(){const used=new Set(data.farmers.map(f=>String(f.id).toLowerCase()));let max=0;data.farmers.forEach(f=>{const n=Number(farmerCodeNumber(f.id));if(Number.isFinite(n))max=Math.max(max,n)});let n=max+1,id;do{id="F"+String(n).padStart(3,"0");n++}while(used.has(id.toLowerCase()));return id;}
 $("mDate").value=today();$("pDate").value=today();$("rDate").value=today();
 $("billEndDate").value=today();$("loanDate").value=today();$("rateFactor").value="7.7";
 
@@ -190,20 +193,20 @@ function save(){
  saveQueue=saveQueue.then(async()=>{ $("sync").textContent="Saving…";await setDoc(dataRef,snapshot);$("sync").textContent="🟢 Firebase Synced"}).catch(e=>{$("sync").textContent="Save error";alert("Could not save: "+e.message);throw e});
  return saveQueue;
 }
-$("menu").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;document.querySelectorAll("#menu button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("main section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page));renderAll()});
+$("menu").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;if(b.dataset.page==="milk")$("mDate").value=today();if(b.dataset.page==="farmers"&&!$("editFarmerId").value)$("fId").value=nextFarmerId();document.querySelectorAll("#menu button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("main section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page));renderAll()});
 function fillFarmerSelect(id){const options='<option value="">Select Farmer</option>'+data.farmers.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(f=>`<option value="${esc(f.id)}">${esc(f.id)} - ${esc(f.name)}</option>`).join("");$(id).innerHTML=options}
 function calc(){const rate=(Number($("mFat").value)||0)*(Number(data.settings.rateFactor)||7.7),amt=rate*(Number($("mQty").value)||0);$("mRate").value=rate.toFixed(2);$("mAmount").value=amt.toFixed(2)}
-$("mFarmerCode").oninput=()=>{const code=$("mFarmerCode").value.trim().toLowerCase(),f=data.farmers.find(x=>String(x.id).toLowerCase()===code);$("mFarmer").value=f?f.id:"";$("mFarmerName").value=f?f.name:"";};
+$("mFarmerCode").oninput=()=>{const code=$("mFarmerCode").value.trim(),f=findFarmerByCode(code);$("mFarmer").value=f?f.id:"";$("mFarmerName").value=f?f.name:"";};
 $("mFat").oninput=calc;$("mQty").oninput=calc;
 $("saveFarmer").onclick=async()=>{
- const old=$("editFarmerId").value,id=$("fId").value.trim()||old||("F"+String(Date.now()).slice(-6)),name=$("fName").value.trim(),mobile=$("fMobile").value.trim();
+ const old=$("editFarmerId").value,id=old||nextFarmerId(),name=$("fName").value.trim(),mobile=$("fMobile").value.trim();
  if(!name){alert("Enter farmer name");return}
  if(data.farmers.some(f=>f.id===id&&f.id!==old)){alert("Farmer ID already exists");return}
  if(old){const i=data.farmers.findIndex(f=>f.id===old);if(i>=0)data.farmers[i]={...data.farmers[i],id,name,mobile};data.entries.forEach(e=>{if(e.farmerId===old){e.farmerId=id;e.farmerName=name}});data.payments.forEach(p=>{if(p.farmerId===old)p.farmerId=id});(data.loans||[]).forEach(x=>{if(x.farmerId===old){x.farmerId=id;x.farmerName=name}})}
  else data.farmers.push({id,name,mobile,createdAt:new Date().toISOString()});
  try{await save();clearFarmer();renderAll();alert("Farmer saved")}catch{}
 };
-function clearFarmer(){$("fId").value="";$("fName").value="";$("fMobile").value="";$("editFarmerId").value=""}
+function clearFarmer(){$("fId").value=nextFarmerId();$("fName").value="";$("fMobile").value="";$("editFarmerId").value=""}
 $("cancelFarmer").onclick=clearFarmer;
 $("farmerSearch").oninput=renderFarmers;
 function renderFarmers(){const q=$("farmerSearch").value.toLowerCase(),arr=data.farmers.filter(f=>(f.id+" "+f.name+" "+(f.mobile||"")).toLowerCase().includes(q));$("farmerList").innerHTML=arr.length?'<div class="scroll"><table><tr><th>ID</th><th>Name</th><th>Mobile</th><th>Action</th></tr>'+arr.map(f=>`<tr><td>${esc(f.id)}</td><td>${esc(f.name)}</td><td>${esc(f.mobile||"")}</td><td><button class="btn light" data-edit="${esc(f.id)}">Edit</button></td></tr>`).join("")+'</table></div>':'<div class="empty">No farmers registered</div>'}
@@ -225,8 +228,8 @@ $("ledgerFarmer").onchange=renderLedger;
 $("loanFarmer").onchange=()=>{};
 $("billFarmer").onchange=renderBill;
 $("billCodeSearch").oninput=()=>{
- const code=$("billCodeSearch").value.trim().toLowerCase();
- const f=data.farmers.find(x=>String(x.id).toLowerCase()===code);
+ const code=$("billCodeSearch").value.trim();
+ const f=findFarmerByCode(code);
  if(f){$("billFarmer").value=f.id;renderBill();}
  else{$("billFarmer").value="";$("billView").textContent=code?"Farmer code not found.":"Select a farmer to view the last 10 days bill.";}
 };
@@ -290,6 +293,7 @@ function renderReports(){
  $("reportEntries").innerHTML=es.length?'<div class="scroll"><table><tr><th>Farmer</th><th>Shift</th><th>Type</th><th>Qty</th><th>Fat</th><th>SNF</th><th>Rate</th><th>Amount</th></tr>'+es.map(e=>`<tr><td>${esc(e.farmerName||farmerName(e.farmerId))}</td><td>${esc(e.session)}</td><td>${esc(e.milkType||"")}</td><td>${Number(e.qty).toFixed(2)}</td><td>${esc(e.fat)}</td><td>${esc(e.snf??"")}</td><td>${money(e.rate)}</td><td>${money(e.amount)}</td></tr>`).join("")+'</table></div>':'<div class="empty">No entries for this date</div>';
 }
 function renderAll(){
+ if(!$("editFarmerId").value && !$("fName").value) $("fId").value=nextFarmerId();
  $("sFarmers").textContent=data.farmers.length;const t=today(),es=data.entries.filter(e=>e.date===t),qty=es.reduce((s,e)=>s+(Number(e.qty)||0),0),amt=es.reduce((s,e)=>s+(Number(e.amount)||0),0);$("sMilk").textContent=qty.toFixed(2)+" L";$("sAmount").textContent=money(amt);$("sEntries").textContent=es.length;
  const by=s=>{const a=es.filter(e=>e.session===s);return `${s}: ${a.reduce((x,e)=>x+(Number(e.qty)||0),0).toFixed(2)} L / ${money(a.reduce((x,e)=>x+(Number(e.amount)||0),0))}`};$("todayCollection").innerHTML=by("Morning")+"<br>"+by("Evening");
  fillFarmerSelect("mFarmer");fillFarmerSelect("ledgerFarmer");fillFarmerSelect("billFarmer");fillFarmerSelect("pFarmer");fillFarmerSelect("loanFarmer");
