@@ -1,24 +1,35 @@
 
 {
-  "name": "Sri Prasanna Anjaneya Dairy",
+  "id": "./",
+  "name": "SRI PRASANNANJANEYA SWAMI MILK CENTRE",
   "short_name": "Anjaneya Dairy",
-  "start_url": "./",
+  "description": "Sri Prasannanjaneya Swami Milk Centre - Milk Collection and Dairy Management App",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
   "background_color": "#f1f5f3",
   "theme_color": "#075e45",
-  "orientation": "portrait",
-  "description": "Milk Collection and Dairy Management App",
+  "categories": [
+    "business",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
