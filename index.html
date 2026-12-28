@@ -1,1 +1,320 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075e46">
+<title>Sri Prasanna Anjaneya Milk Centre</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f3;font-family:Arial;color:#18352c}
+header{background:#075e46;color:white;padding:20px 15px;text-align:center}
+header h2{margin:0 0 6px}
+nav{display:flex;overflow:auto;background:#064b39}
+nav button{flex:1;min-width:90px;border:0;background:none;color:white;padding:13px 8px}
+main{padding:14px;max-width:700px;margin:auto}
+.card{background:white;border-radius:12px;padding:16px;margin-bottom:13px;box-shadow:0 2px 8px #0001}
+h3{margin:0 0 14px;color:#075e46}
+input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd8d2;border-radius:7px;font-size:16px;background:white}
+button.primary{background:#087b5a;color:white;border:0;border-radius:7px;padding:12px 18px;font-size:15px}
+button.danger{background:#b42318;color:white;border:0;border-radius:7px;padding:9px}
+button.secondary{background:#e4f1eb;color:#075e46;border:0;border-radius:7px;padding:10px}
+label{font-size:13px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#e5f4ed;padding:14px;border-radius:9px}
+.stat strong{display:block;font-size:22px;margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:9px 5px;border-bottom:1px solid #ddd;text-align:left}
+.small{font-size:12px;color:#63766d}
+.hidden{display:none}
+#status{font-size:12px;padding:9px;background:#e5f4ed;border-radius:6px;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🙏 Sri Prasanna Anjaneya</h2>
+Milk Collection Centre
+<div id="status">Connecting...</div>
+</header>
+
+<div id="login" class="card" style="max-width:450px;margin:25px auto">
+<h3>Login</h3>
+<label>Email</label>
+<input id="email" type="email" placeholder="Email address">
+<label>Password</label>
+<input id="password" type="password" placeholder="Password">
+<button class="primary" onclick="login()">Login</button>
+<p id="loginMsg"></p>
+</div>
+
+<div id="app" class="hidden">
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('farmers')">Farmers</button>
+<button onclick="show('entry')">Milk Entry</button>
+<button onclick="show('reports')">Reports</button>
+</nav>
+
+<main>
+
+<section id="home">
+<div class="card">
+<h3>Dashboard</h3>
+<div class="grid">
+<div class="stat">Total Farmers<strong id="totalFarmers">0</strong></div>
+<div class="stat">Today's Milk<strong id="todayMilk">0 L</strong></div>
+<div class="stat">Today's Amount<strong id="todayAmount">₹0</strong></div>
+<div class="stat">Total Entries<strong id="totalEntries">0</strong></div>
+</div>
+</div>
+<div class="card">
+<h3>Firebase Sync</h3>
+<p class="small">Data automatically syncs between mobiles using the same login.</p>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
+</section>
+
+<section id="farmers" class="hidden">
+<div class="card">
+<h3>Farmer Registration</h3>
+<label>Farmer ID</label>
+<input id="fid" placeholder="F001">
+<label>Farmer Name</label>
+<input id="fname" placeholder="Farmer name">
+<label>Mobile Number</label>
+<input id="fmobile" type="tel" placeholder="Mobile number">
+<button class="primary" onclick="addFarmer()">Save Farmer</button>
+</div>
+<div class="card">
+<h3>Farmer List</h3>
+<div id="farmerList"></div>
+</div>
+</section>
+
+<section id="entry" class="hidden">
+<div class="card">
+<h3>Milk Collection Entry</h3>
+<label>Date</label>
+<input id="date" type="date">
+<label>Farmer</label>
+<select id="farmerSelect"><option value="">Select Farmer</option></select>
+<label>Session</label>
+<select id="session"><option>Morning</option><option>Evening</option></select>
+<label>Milk Quantity (Litres)</label>
+<input id="qty" type="number" step="0.01" placeholder="0">
+<label>Fat</label>
+<input id="fat" type="number" step="0.1" placeholder="0" oninput="calculate()">
+<label>SNF</label>
+<input id="snf" type="number" step="0.1" placeholder="0">
+<div class="stat">
+Rate per litre: <strong id="rate">₹0.00</strong>
+Amount: <strong id="amount">₹0.00</strong>
+</div>
+<br>
+<button class="primary" onclick="addEntry()">Save Milk Entry</button>
+</div>
+</section>
+
+<section id="reports" class="hidden">
+<div class="card">
+<h3>Collection Reports</h3>
+<label>Select Date</label>
+<input id="reportDate" type="date" onchange="render()">
+<div id="reportSummary"></div>
+</div>
+<div class="card">
+<h3>Milk Entries</h3>
+<div id="entryList"></div>
+</div>
+</section>
+
+</main>
+</div>
+
+<script type="module">
+import {initializeApp} from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,onSnapshot,setDoc}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyCpj6qKfKUlqoV9VpimLCSVGgE3F-SnC3Q",
+authDomain:"sri-prasanna-dairy-a692d.firebaseapp.com",
+projectId:"sri-prasanna-dairy-a692d",
+storageBucket:"sri-prasanna-dairy-a692d.firebasestorage.app",
+messagingSenderId:"506733194934",
+appId:"1:506733194934:web:8120e5de51ef629edf4017"
+};
+
+const appFirebase=initializeApp(firebaseConfig);
+const auth=getAuth(appFirebase);
+const db=getFirestore(appFirebase);
+const ref=doc(db,"dairyData","main");
+
+let data={farmers:[],entries:[]};
+let ready=false,writing=false;
+
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString("en-CA");
+
+$("date").value=today();
+$("reportDate").value=today();
+
+window.login=async()=>{
+try{
+$("loginMsg").textContent="Logging in...";
+await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+$("loginMsg").textContent="";
+}catch(e){$("loginMsg").textContent=e.message}
+};
+
+window.logout=()=>signOut(auth);
+
+onAuthStateChanged(auth,user=>{
+if(user){
+$("login").classList.add("hidden");
+$("app").classList.remove("hidden");
+$("status").textContent="Connecting to Firebase...";
+listen();
+}else{
+$("login").classList.remove("hidden");
+$("app").classList.add("hidden");
+}
+});
+
+function listen(){
+onSnapshot(ref,snap=>{
+if(snap.exists()){
+const d=snap.data();
+data={
+farmers:Array.isArray(d.farmers)?d.farmers:[],
+entries:Array.isArray(d.entries)?d.entries:[]
+};
+}else{
+data={farmers:[],entries:[]};
+}
+ready=true;
+$("status").textContent="🟢 Firebase Synced";
+render();
+},error=>{
+$("status").textContent="Sync Error: "+error.message;
+});
+}
+
+async function save(){
+if(!ready)return;
+try{
+writing=true;
+$("status").textContent="Saving...";
+await setDoc(ref,{
+farmers:data.farmers,
+entries:data.entries,
+updatedAt:new Date().toISOString()
+});
+$("status").textContent="🟢 Saved to Firebase";
+}catch(e){
+$("status").textContent="Save Error: "+e.message;
+alert("Save failed: "+e.message);
+}finally{writing=false}
+}
+
+window.show=id=>{
+["home","farmers","entry","reports"].forEach(x=>
+$(x).classList.toggle("hidden",x!==id));
+render();
+};
+
+window.addFarmer=async()=>{
+const id=$("fid").value.trim();
+const name=$("fname").value.trim();
+const mobile=$("fmobile").value.trim();
+if(!id||!name){alert("Enter Farmer ID and Name");return}
+if(data.farmers.some(f=>f.id===id)){alert("Farmer ID already exists");return}
+data.farmers.push({id,name,mobile});
+await save();
+$("fid").value="";
+$("fname").value="";
+$("fmobile").value="";
+render();
+alert("Farmer saved");
+};
+
+window.calculate=()=>{
+const fat=Number($("fat").value)||0;
+const qty=Number($("qty").value)||0;
+const rate=fat*7.7;
+$("rate").textContent="₹"+rate.toFixed(2);
+$("amount").textContent="₹"+(rate*qty).toFixed(2);
+};
+$("qty").addEventListener("input",calculate);
+
+window.addEntry=async()=>{
+const farmerId=$("farmerSelect").value;
+const farmer=data.farmers.find(f=>f.id===farmerId);
+const qty=Number($("qty").value);
+const fat=Number($("fat").value);
+const snf=Number($("snf").value);
+if(!farmer){alert("Select Farmer");return}
+if(!qty||qty<=0){alert("Enter milk quantity");return}
+if(fat<=0){alert("Enter Fat");return}
+const rate=fat*7.7;
+data.entries.push({
+id:Date.now().toString(),
+date:$("date").value,
+farmerId,
+farmerName:farmer.name,
+session:$("session").value,
+qty,fat,snf,rate,
+amount:qty*rate
+});
+await save();
+$("qty").value="";
+$("fat").value="";
+$("snf").value="";
+calculate();
+render();
+alert("Milk entry saved");
+};
+
+function render(){
+$("totalFarmers").textContent=data.farmers.length;
+$("totalEntries").textContent=data.entries.length;
+const t=today();
+const todays=data.entries.filter(e=>e.date===t);
+$("todayMilk").textContent=todays.reduce((s,e)=>s+e.qty,0).toFixed(2)+" L";
+$("todayAmount").textContent="₹"+todays.reduce((s,e)=>s+e.amount,0).toFixed(2);
+
+$("farmerSelect").innerHTML='<option value="">Select Farmer</option>'+
+data.farmers.map(f=>`<option value="${escapeHtml(f.id)}">${escapeHtml(f.id)} - ${escapeHtml(f.name)}</option>`).join("");
+
+$("farmerList").innerHTML=data.farmers.length?
+data.farmers.map(f=>`<p><b>${escapeHtml(f.id)}</b> - ${escapeHtml(f.name)}<br><span class="small">${escapeHtml(f.mobile||"")}</span></p>`).join(""):
+"No farmers registered";
+
+const day=$("reportDate").value||t;
+const rows=data.entries.filter(e=>e.date===day);
+const total=rows.reduce((s,e)=>s+e.qty,0);
+const amount=rows.reduce((s,e)=>s+e.amount,0);
+$("reportSummary").innerHTML=`<div class="grid">
+<div class="stat">Total Milk<strong>${total.toFixed(2)} L</strong></div>
+<div class="stat">Total Amount<strong>₹${amount.toFixed(2)}</strong></div>
+</div>`;
+$("entryList").innerHTML=rows.length?
+`<table><tr><th>Farmer</th><th>Session</th><th>Qty</th><th>Fat</th><th>Amount</th></tr>`+
+rows.map(e=>`<tr><td>${escapeHtml(e.farmerName)}</td><td>${escapeHtml(e.session)}</td><td>${e.qty}</td><td>${e.fat}</td><td>₹${e.amount.toFixed(2)}</td></tr>`).join("")+"</table>":
+"No entries for this date";
+}
+
+function escapeHtml(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+</script>
+</body>
+</html>
