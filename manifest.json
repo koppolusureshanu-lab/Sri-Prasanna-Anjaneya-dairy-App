@@ -1,24 +1,24 @@
+
 {
   "name": "Sri Prasanna Anjaneya Dairy",
   "short_name": "Anjaneya Dairy",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f1f4f9",
-  "theme_color": "#1565c0",
+  "background_color": "#f1f5f3",
+  "theme_color": "#075e45",
   "orientation": "portrait",
+  "description": "Milk Collection and Dairy Management App",
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }
