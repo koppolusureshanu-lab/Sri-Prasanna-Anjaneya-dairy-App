@@ -156,7 +156,7 @@ import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "htt
 import {getFirestore,doc,onSnapshot,setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyCpj6qKfKUlqoV9VpimLCSVGgE3F-SnC3Q",
+ apiKey:"AIzaSyCpj6qKfUlqoV9VpimLCSVGgE3F-SnC3Q",
  authDomain:"sri-prasanna-dairy-a692d.firebaseapp.com",
  projectId:"sri-prasanna-dairy-a692d",
  storageBucket:"sri-prasanna-dairy-a692d.firebasestorage.app",
@@ -193,23 +193,34 @@ function save(){
  saveQueue=saveQueue.then(async()=>{ $("sync").textContent="Saving…";await setDoc(dataRef,snapshot);$("sync").textContent="🟢 Firebase Synced"}).catch(e=>{$("sync").textContent="Save error";alert("Could not save: "+e.message);throw e});
  return saveQueue;
 }
-$("menu").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;document.querySelectorAll("#menu button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("main section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page));if(b.dataset.page==="milk")$("mDate").value=today();renderAll()});
+$("menu").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;document.querySelectorAll("#menu button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("main section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page));if(b.dataset.page==="milk")$("mDate").value=today();if(b.dataset.page==="farmers"&&!$("editFarmerId").value)$("fId").value=nextFarmerId();renderAll()});
 function fillFarmerSelect(id){const options='<option value="">Select Farmer</option>'+data.farmers.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(f=>`<option value="${esc(f.id)}">${esc(f.id)} - ${esc(f.name)}</option>`).join("");$(id).innerHTML=options}
+
 function findFarmerByCode(raw){
  const code=String(raw||"").trim().toLowerCase();
  if(!code)return null;
  const exact=data.farmers.find(x=>String(x.id).trim().toLowerCase()===code);
  if(exact)return exact;
- if(/^\\d+$/.test(code)){
-  const n=String(Number(code));
+ const typedDigits=code.match(/(\d+)$/);
+ if(typedDigits){
+  const n=String(Number(typedDigits[1]));
   const matches=data.farmers.filter(x=>{
-   const digits=String(x.id).match(/(\\d+)$/);
+   const digits=String(x.id).match(/(\d+)$/);
    return digits && String(Number(digits[1]))===n;
   });
   if(matches.length===1)return matches[0];
  }
  return null;
 }
+
+function nextFarmerId(){
+ const nums=data.farmers.map(f=>{
+  const m=String(f.id||"").match(/(\d+)$/);
+  return m?Number(m[1]):0;
+ });
+ return "F"+String(Math.max(0,...nums)+1).padStart(3,"0");
+}
+
 function farmerRate(fat,qty,farmer){
  if(!farmer)return 0;
  const type=farmer.rateType||"fat";
@@ -227,8 +238,9 @@ $("mFarmerCode").oninput=()=>{
  $("mFarmer").value=f?f.id:"";$("mFarmerName").value=f?f.name:"";calc();
 };
 $("mFat").oninput=calc;$("mQty").oninput=calc;$("mFarmer").onchange=calc;$("fRateType").onchange=()=>{};
+
 $("saveFarmer").onclick=async()=>{
- const old=$("editFarmerId").value,id=$("fId").value.trim()||old||("F"+String(Date.now()).slice(-6)),name=$("fName").value.trim(),mobile=$("fMobile").value.trim();
+ const old=$("editFarmerId").value,id=old||$("fId").value.trim()||nextFarmerId(),name=$("fName").value.trim(),mobile=$("fMobile").value.trim();
  const rateType=$("fRateType").value,fatRate=Number($("fFatRate").value)||Number(data.settings.rateFactor)||7.7,fixedRate=Number($("fFixedRate").value)||0;
  if(!name){alert("Enter farmer name");return}
  if(rateType==="fat"&&!(fatRate>0)){alert("Enter a valid Fat Rate");return}
@@ -238,11 +250,21 @@ $("saveFarmer").onclick=async()=>{
  else data.farmers.push({id,name,mobile,rateType,fatRate,fixedRate,createdAt:new Date().toISOString()});
  try{await save();clearFarmer();renderAll();alert("Farmer saved")}catch{}
 };
-function clearFarmer(){$("fId").value="";$("fName").value="";$("fMobile").value="";$("fRateType").value="fat";$("fFatRate").value=String(data.settings.rateFactor||7.7);$("fFixedRate").value="";$("editFarmerId").value=""}
+
+function clearFarmer(){
+ $("fId").value=nextFarmerId();
+ $("fName").value="";
+ $("fMobile").value="";
+ $("fRateType").value="fat";
+ $("fFatRate").value=String(data.settings.rateFactor||7.7);
+ $("fFixedRate").value="";
+ $("editFarmerId").value="";
+}
 $("cancelFarmer").onclick=clearFarmer;
 $("farmerSearch").oninput=renderFarmers;
 function renderFarmers(){const q=$("farmerSearch").value.toLowerCase(),arr=data.farmers.filter(f=>(f.id+" "+f.name+" "+(f.mobile||"")).toLowerCase().includes(q));$("farmerList").innerHTML=arr.length?'<div class="scroll"><table><tr><th>ID</th><th>Name</th><th>Mobile</th><th>Rate Type</th><th>Rate</th><th>Action</th></tr>'+arr.map(f=>{const t=f.rateType||"fat",r=t==="fixed"?money(f.fixedRate)+"/L":money(f.fatRate||data.settings.rateFactor)+" × Fat";return `<tr><td>${esc(f.id)}</td><td>${esc(f.name)}</td><td>${esc(f.mobile||"")}</td><td>${t==="fixed"?"Fixed":"Fat"}</td><td>${r}</td><td><button class="btn light" data-edit="${esc(f.id)}">Edit</button></td></tr>`}).join("")+'</table></div>':'<div class="empty">No farmers registered</div>'}
 $("farmerList").onclick=e=>{const b=e.target.closest("[data-edit]");if(!b)return;const f=data.farmers.find(x=>x.id===b.dataset.edit);if(!f)return;$("editFarmerId").value=f.id;$("fId").value=f.id;$("fName").value=f.name;$("fMobile").value=f.mobile||"";$("fRateType").value=f.rateType||"fat";$("fFatRate").value=String(f.fatRate??data.settings.rateFactor??7.7);$("fFixedRate").value=String(f.fixedRate??"");window.scrollTo({top:0,behavior:"smooth"})};
+
 $("saveMilk").onclick=async()=>{
  const farmer=data.farmers.find(f=>f.id===$("mFarmer").value),qty=Number($("mQty").value),fat=Number($("mFat").value),snf=Number($("mSnf").value);
  if(!farmer){alert("Select farmer");return}if(!Number.isFinite(qty)||qty<=0){alert("Enter valid milk quantity");return}if(!Number.isFinite(fat)||fat<=0){alert("Enter valid Fat");return}
@@ -250,6 +272,7 @@ $("saveMilk").onclick=async()=>{
  data.entries.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date:$("mDate").value,farmerId:farmer.id,farmerName:farmer.name,session:$("mSession").value,milkType:$("mType").value,qty,fat,snf,rate,rateType:farmer.rateType||"fat",amount:qty*rate});
  try{await save();$("mQty").value="";$("mFat").value="";$("mSnf").value="";$("mFarmerCode").value="";$("mFarmerName").value="";$("mFarmer").value="";$("mDate").value=today();$("mTotalAmount").textContent="₹0.00";calc();renderAll();alert("Milk entry saved")}catch{}
 };
+
 $("savePayment").onclick=async()=>{
  const farmer=data.farmers.find(f=>f.id===$("pFarmer").value),amount=Number($("pAmount").value);
  if(!farmer){alert("Select farmer");return}if(!(amount>0)){alert("Enter valid payment amount");return}
@@ -261,7 +284,7 @@ $("loanFarmer").onchange=()=>{};
 $("billFarmer").onchange=renderBill;
 $("billCodeSearch").oninput=()=>{
  const code=$("billCodeSearch").value.trim().toLowerCase();
- const f=data.farmers.find(x=>String(x.id).toLowerCase()===code);
+ const f=findFarmerByCode(code);
  if(f){$("billFarmer").value=f.id;renderBill();}
  else{$("billFarmer").value="";$("billView").textContent=code?"Farmer code not found.":"Select a farmer to view the last 10 days bill.";}
 };
@@ -329,7 +352,7 @@ function renderAll(){
  const by=s=>{const a=es.filter(e=>e.session===s);return `${s}: ${a.reduce((x,e)=>x+(Number(e.qty)||0),0).toFixed(2)} L / ${money(a.reduce((x,e)=>x+(Number(e.amount)||0),0))}`};$("todayCollection").innerHTML=by("Morning")+"<br>"+by("Evening");
  fillFarmerSelect("mFarmer");fillFarmerSelect("ledgerFarmer");fillFarmerSelect("billFarmer");fillFarmerSelect("pFarmer");fillFarmerSelect("loanFarmer");
  $("billFarmerList").innerHTML=data.farmers.length?'<table><tr><th>Farmer Code</th><th>Farmer Name</th><th>Select</th></tr>'+data.farmers.slice().sort((a,b)=>String(a.id).localeCompare(String(b.id),undefined,{numeric:true})).map(f=>`<tr><td>${esc(f.id)}</td><td>${esc(f.name)}</td><td><button class="btn light" data-billfarmer="${esc(f.id)}">Open Bill</button></td></tr>`).join("")+'</table>':'<div class="empty">No farmers registered</div>';
- renderFarmers();renderLedger();renderBill();renderReports();
+ renderFarmers();if(!$("editFarmerId").value&&!$("fName").value)$("fId").value=nextFarmerId();renderLedger();renderBill();renderReports();
  const recent=data.entries.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,12);$("recentEntries").innerHTML=recent.length?'<div class="scroll"><table><tr><th>Date</th><th>Farmer</th><th>Session</th><th>Qty</th><th>Amount</th></tr>'+recent.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.farmerName||farmerName(e.farmerId))}</td><td>${esc(e.session)}</td><td>${Number(e.qty).toFixed(2)} L</td><td>${money(e.amount)}</td></tr>`).join("")+'</table></div>':'<div class="empty">No milk entries yet</div>';
  const recentP=data.payments.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,12);$("paymentList").innerHTML=recentP.length?'<div class="scroll"><table><tr><th>Date</th><th>Farmer</th><th>Mode</th><th>Amount</th></tr>'+recentP.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(farmerName(p.farmerId))}</td><td>${esc(p.mode)}</td><td>${money(p.amount)}</td></tr>`).join("")+'</table></div>':'<div class="empty">No payments yet</div>';
  calc();
