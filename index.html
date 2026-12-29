@@ -3,158 +3,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08745b">
-<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#071638">
 <link rel="manifest" href="./manifest.json">
-<title>Sri Prasannanjaneya Swami Milk Centre - Dairy Management</title>
+<title>SRI PRASANNANJANEYA SWAMI MILK CENTRE</title>
 <style>
-:root{--green:#08745b;--dark:#075743;--bg:#f2f6f4;--ink:#19382f;--muted:#667b73;--line:#e1ebe6;--white:#fff;--red:#b42318}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
-header{background:linear-gradient(135deg,var(--green),var(--dark));color:#fff;text-align:center;padding:18px 12px 14px}
-header h1{font-size:19px;line-height:1.35;margin:0 0 4px}header .sub{font-size:13px;opacity:.95}
-#sync{font-size:12px;margin:10px auto 0;padding:6px 10px;border-radius:20px;background:#ffffff20;display:inline-block}
-.wrap{max-width:850px;margin:auto;padding:12px}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 14px}
-nav button{border:0;border-radius:10px;padding:13px 5px;min-height:53px;background:#e3efea;color:#17624e;font-weight:700;font-size:14px}
-nav button.active{background:var(--green);color:white}
-main section{display:none}main section.active{display:block}
-.card{background:white;border-radius:13px;padding:15px;margin:0 0 12px;box-shadow:0 2px 8px #143c2b0b}
-h2{font-size:19px;color:var(--green);margin:2px 0 14px}h3{font-size:16px;margin:0 0 12px;color:var(--green)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{background:#eaf5ef;padding:14px;border-radius:10px;min-height:88px;font-size:13px;color:#45645a}
-.stat strong{display:block;color:var(--green);font-size:22px;margin-top:7px}
-label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
-input,select{width:100%;padding:12px;border:1px solid #cbdad2;border-radius:8px;background:white;font-size:16px;color:var(--ink)}
-button{cursor:pointer}.btn{border:0;border-radius:8px;padding:11px 15px;font-size:14px;font-weight:700;background:var(--green);color:white;margin:8px 5px 0 0}
-.btn.light{background:#e4f1eb;color:#075743}.btn.red{background:var(--red)}.btn:disabled{opacity:.5}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:12px;color:var(--muted)}
-.totalbox{background:#eaf5ef;border-radius:10px;padding:12px;margin-top:10px;line-height:1.8}
-.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:470px}
-th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#426357;background:#f5faf7}
-.empty{padding:18px;text-align:center;color:var(--muted);font-size:14px}
-#login{max-width:430px;margin:24px auto}.hidden{display:none!important}
-.notice{padding:10px;border-radius:8px;background:#fff7df;color:#715516;font-size:13px;margin:8px 0}
-@media(min-width:650px){nav{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+:root{--navy:#071638;--blue:#12458d;--blue2:#1d63b7;--bg:#f3f6fc;--ink:#172b4d;--muted:#718096;--line:#e1e8f2;--white:#fff;--green:#0b956b;--red:#d64545}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:18px 16px 20px;border-radius:0 0 22px 22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:17px;font-weight:800}.sub{font-size:11px;opacity:.8;margin-top:5px}
+.lang{background:#fff;color:var(--navy);border:0;border-radius:8px;padding:8px;max-width:112px}.sync{font-size:11px;margin-top:12px;color:#c9e7ff}
+nav{display:flex;gap:7px;overflow-x:auto;padding:11px;background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0000000c}
+nav button{white-space:nowrap;border:0;background:#edf2fa;color:#23416e;border-radius:9px;padding:10px 12px;font-size:12px;font-weight:700}
+nav button.active{background:var(--blue);color:white}
+main{padding:14px;max-width:1000px;margin:auto}.page{display:none}.page.active{display:block}
+h2{font-size:19px;margin:8px 0 14px}h3{font-size:15px;margin:8px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #14294a08}
+.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:22px;margin-top:7px;color:var(--navy)}
+label{display:block;font-size:12px;font-weight:700;color:#52647e;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #d8e1ef;border-radius:9px;background:#fff;color:var(--ink);outline:none;min-width:0}
+input:focus,select:focus{border-color:var(--blue)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:9px;background:var(--blue);color:white;padding:12px 15px;font-weight:700;margin-top:12px;width:100%;cursor:pointer}
+.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.gray{background:#e9eef6;color:#263e64}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:500px}
+th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left}th{background:#f2f5fb;color:#536782}
+.item{padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.item:last-child{border:0}
+.muted{color:var(--muted);font-size:12px}.amount{font-weight:800;color:var(--green)}
+.hidden{display:none!important}#login{max-width:430px;margin:35px auto;padding:15px}
+#login .panel{padding:22px}footer{text-align:center;color:#8b98aa;font-size:11px;padding:22px}
+.actions{display:flex;gap:6px}.actions button{width:auto;margin:0;padding:7px 9px;font-size:11px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}main{padding:22px}}
+@media print{header,nav,.no-print,button{display:none!important}body{background:white}.page{display:none!important}#billPrint{display:block!important}}
 </style>
 </head>
 <body>
-<header>
-<h1>🙏 SRI PRASANNANJANEYA SWAMI</h1>
-<div class="sub">MILK CENTRE · DAIRY MANAGEMENT SYSTEM</div>
-<div id="sync">Checking connection…</div>
-</header>
-
-<div id="login" class="card">
-<h2>Login</h2>
-<label>Email ID</label><input id="email" type="email" autocomplete="username" placeholder="Enter Firebase email">
-<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
-<button class="btn" id="loginBtn">Login</button>
-<div id="loginMsg" class="hint"></div>
+<div id="login">
+ <div class="panel">
+  <h2>SRI PRASANNANJANEYA SWAMI MILK CENTRE</h2><p class="muted">Dairy Management System</p>
+  <label>Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Email address">
+  <label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password">
+  <button class="btn" onclick="login()">Login</button><button class="btn gray" onclick="register()">Create Account</button>
+  <p id="loginMessage" class="muted"></p>
+ </div>
 </div>
-
-<div id="app" class="wrap hidden">
-<nav id="menu">
-<button class="active" data-page="dashboard">Dashboard</button>
-<button data-page="farmers">Farmers</button>
-<button data-page="milk">Milk Entry</button>
-<button data-page="ledger">Ledger</button>
-<button data-page="bills">Bills</button>
-<button data-page="payments">Payments</button>
-<button data-page="reports">Reports</button>
-<button data-page="settings">Settings</button>
-<button data-page="backup">Backup</button>
+<div id="app" class="hidden">
+<header><div class="top"><div><div class="brand" id="centreTitle">SRI PRASANNANJANEYA SWAMI MILK CENTRE</div><div class="sub">DAIRY MANAGEMENT SYSTEM · Created by Suresh Krishna</div></div>
+<select class="lang" id="language" onchange="setLanguage(this.value)"><option value="en">English</option><option value="te">తెలుగు</option></select></div>
+<div class="sync" id="syncStatus">Connecting to cloud...</div></header>
+<nav id="navigation">
+<button class="active" onclick="showPage('dashboard',this)" data-en="Dashboard" data-te="డాష్‌బోర్డ్">Dashboard</button>
+<button onclick="showPage('farmers',this)" data-en="Farmers" data-te="రైతులు">Farmers</button>
+<button onclick="showPage('milk',this)" data-en="Milk Entry" data-te="పాల నమోదు">Milk Entry</button>
+<button onclick="showPage('records',this)" data-en="Records" data-te="రికార్డులు">Records</button>
+<button onclick="showPage('bills',this)" data-en="Bills" data-te="బిల్లులు">Bills</button>
+<button onclick="showPage('payments',this)" data-en="Payments" data-te="చెల్లింపులు">Payments</button>
+<button onclick="showPage('reports',this)" data-en="Reports" data-te="నివేదికలు">Reports</button>
+<button onclick="showPage('settings',this)" data-en="Settings" data-te="సెట్టింగ్స్">Settings</button>
 </nav>
 <main>
-<section id="dashboard" class="active">
-<div class="card"><h2>Dashboard</h2>
-<div class="stats">
-<div class="stat">Total Farmers<strong id="sFarmers">0</strong></div>
-<div class="stat">Today's Milk<strong id="sMilk">0.00 L</strong></div>
-<div class="stat">Today's Amount<strong id="sAmount">₹0.00</strong></div>
-<div class="stat">Today's Entries<strong id="sEntries">0</strong></div>
-</div></div>
-<div class="card"><h3>Today's Collection</h3><div id="todayCollection">Morning: 0.00 L / ₹0.00<br>Evening: 0.00 L / ₹0.00</div></div>
-<div class="card"><div class="row"><div><b>Cloud Sync</b><div class="hint">Same Firebase login on both mobiles</div></div><div style="text-align:right"><button class="btn light" id="logoutBtn">Logout</button></div></div></div>
-</section>
-
-<section id="farmers">
-<div class="card"><h2>Farmer Registration</h2>
-<div class="row"><div><label>Farmer ID</label><input id="fId" placeholder="Auto if blank"></div><div><label>Mobile Number</label><input id="fMobile" type="tel" placeholder="Mobile"></div></div>
-<label>Farmer Name</label><input id="fName" placeholder="Farmer full name">
-<div class="row"><div><label>Rate Type</label><select id="fRateType"><option value="fat">Fat Rate</option><option value="fixed">Fixed Rate</option></select></div><div><label>Fat Rate (₹ per Fat point)</label><input id="fFatRate" type="number" min="0" step="0.01" placeholder="7.70"></div></div>
-<label>Fixed Rate (₹ per litre)</label><input id="fFixedRate" type="number" min="0" step="0.01" placeholder="70.00">
-<div class="hint">Select the rate type used for this farmer. Only the selected rate type is used in Milk Entry.</div>
-<button class="btn" id="saveFarmer">Save Farmer</button><button class="btn light" id="cancelFarmer">Clear</button>
-<input id="editFarmerId" type="hidden">
+<section id="dashboard" class="page active">
+<h2 data-en="Dashboard" data-te="డాష్‌బోర్డ్">Dashboard</h2>
+<div class="grid">
+<div class="stat"><small>Total Farmers / మొత్తం రైతులు</small><strong id="totalFarmers">0</strong></div>
+<div class="stat"><small>Today's Milk / ఈరోజు పాలు</small><strong id="todayMilk">0 L</strong></div>
+<div class="stat"><small>Today's Amount / ఈరోజు మొత్తం</small><strong id="todayAmount">₹0.00</strong></div>
+<div class="stat"><small>Today's Entries / ఈరోజు నమోదులు</small><strong id="todayEntries">0</strong></div>
 </div>
-<div class="card"><h3>Farmer List</h3><input id="farmerSearch" placeholder="Search farmer ID / name / mobile"><div id="farmerList"></div></div>
+<div class="panel"><h3>Today's Shift Summary / ఈరోజు షిఫ్ట్ వివరాలు</h3><div id="shiftSummary"></div></div>
+<div class="panel"><h3>Recent Milk Entries / ఇటీవలి పాల నమోదులు</h3><div id="recentEntries"></div></div>
 </section>
-
-<section id="milk">
-<div class="card"><h2>Milk Collection Entry</h2>
-<div class="row"><div><label>Date</label><input id="mDate" type="date"></div><div><label>Shift</label><select id="mSession"><option>Morning</option><option>Evening</option></select></div></div>
-<div class="row"><div><label>Farmer ID</label><input id="mFarmerCode" placeholder="Enter Farmer ID" autocomplete="off"></div><div><label>Farmer Name</label><input id="mFarmerName" readonly placeholder="Auto farmer name"></div></div>
-<select id="mFarmer" class="hidden"><option value="">Select Farmer</option></select>
-<div class="row"><div><label>Quantity (Litres)</label><input id="mQty" type="number" min="0" step="0.01" placeholder="0.00"></div><div><label>Fat</label><input id="mFat" type="number" min="0" step="0.1" placeholder="0.0"></div></div>
-<div class="row"><div><label>SNF</label><input id="mSnf" type="number" min="0" step="0.1" placeholder="0.0"></div><div><label>Amount (₹)</label><input id="mAmount" readonly value="0.00"></div></div>
-<div class="row"><div><label>Milk Type</label><select id="mType"><option>Buffalo</option><option>Cow</option></select></div><div><label>Rate per Litre (₹)</label><input id="mRate" readonly value="0.00"></div></div>
-<div class="totalbox"><b>Total Amount (Current Entry):</b> <strong id="mTotalAmount">₹0.00</strong></div>
-<button class="btn" id="saveMilk">Save Milk Entry</button>
+<section id="farmers" class="page">
+<h2>Farmer Registration / రైతుల నమోదు</h2><div class="panel">
+<input type="hidden" id="editFarmerId">
+<div class="row"><div><label>Farmer ID</label><input id="farmerId" readonly></div><div><label>Mobile Number</label><input id="farmerMobile" type="tel" placeholder="Mobile number"></div></div>
+<label>Farmer Name / రైతు పేరు</label><input id="farmerName" placeholder="Farmer name">
+<div class="row"><div><label>Rate Type</label><select id="rateType" onchange="toggleRateFields()"><option value="fat">Fat Rate</option><option value="fixed">Fixed Rate</option></select></div>
+<div><label>Milk Type</label><select id="farmerMilkType"><option value="Buffalo">Buffalo / గేదె</option><option value="Cow">Cow / ఆవు</option></select></div></div>
+<div id="fatRateBox"><label>Fat Rate (₹ per Fat)</label><input id="fatRate" type="number" step=".01" value="7.7"></div>
+<div id="fixedRateBox" class="hidden"><label>Fixed Rate (₹ per Litre)</label><input id="fixedRate" type="number" step=".01" value="70"></div>
+<button class="btn" onclick="saveFarmer()">Save Farmer / రైతును సేవ్ చేయండి</button><button class="btn gray" onclick="clearFarmer()">Clear / క్లియర్</button>
+</div><div class="panel"><h3>Farmer List / రైతుల జాబితా</h3><input id="farmerSearch" placeholder="Search farmer..." oninput="renderFarmers()"><div id="farmerList"></div></div>
+</section>
+<section id="milk" class="page">
+<h2>Milk Collection Entry / పాల సేకరణ నమోదు</h2><div class="panel">
+<div class="row"><div><label>Date / తేదీ</label><input type="date" id="entryDate"></div><div><label>Shift / పూట</label><select id="entryShift"><option value="Morning">Morning / ఉదయం</option><option value="Evening">Evening / సాయంత్రం</option></select></div></div>
+<div class="row"><div><label>Farmer Code / రైతు కోడ్</label><input id="entryFarmerCode" placeholder="1 or F001" oninput="findFarmer()"></div><div><label>Farmer Name / రైతు పేరు</label><input id="entryFarmerName" readonly placeholder="Auto farmer name"></div></div>
+<input type="hidden" id="selectedFarmerId">
+<div class="row"><div><label>Quantity (Litres) / లీటర్లు</label><input id="entryQty" type="number" step=".01" min="0" oninput="calculateEntry()"></div><div><label>Fat</label><input id="entryFat" type="number" step=".1" min="0" oninput="calculateEntry()"></div></div>
+<div class="row"><div><label>SNF</label><input id="entrySnf" type="number" step=".1" min="0"></div><div><label>Milk Type</label><select id="entryMilkType"><option>Buffalo</option><option>Cow</option></select></div></div>
+<label>Rate (₹ / Litre)</label><input id="entryRate" readonly>
+<label>Amount (₹)</label><input id="entryAmount" readonly>
+<button class="btn green" onclick="saveEntry()">Save Milk Entry / పాలు నమోదు చేయండి</button><button class="btn gray" onclick="clearEntry()">Clear</button>
+<p class="muted">Fat rate calculation: Fat × 7.7. Example: 10 Fat = ₹77.00 per litre.</p>
 </div>
-<div class="card"><h3>Recent Milk Entries</h3><div id="recentEntries"></div></div>
 </section>
-
-<section id="ledger">
-<div class="card"><h2>Farmer Ledger</h2><h3>All Farmers - Loan / Advance Summary</h3><div id="ledgerFarmerList" class="scroll"></div>
-<label>Farmer Code / Name</label><select id="ledgerFarmer"><option value="">Select Farmer</option></select>
-<div id="ledgerView" class="empty">Select a farmer to view full ledger history.</div></div>
-<div class="card"><h3>Loan / Advance Entry</h3>
-<label>Farmer</label><select id="loanFarmer"><option value="">Select Farmer</option></select>
-<div class="row"><div><label>Date</label><input id="loanDate" type="date"></div><div><label>Entry Type</label><select id="loanType"><option value="loan">Loan / Advance Taken</option><option value="recovery">Recovery</option></select></div></div>
-<label>Amount (₹)</label><input id="loanAmount" type="number" min="0" step="0.01" placeholder="0.00">
-<label>Note</label><input id="loanNote" placeholder="Optional note">
-<button class="btn" id="saveLoan">Save Ledger Entry</button></div>
+<section id="records" class="page">
+<h2>Milk Records / పాల రికార్డులు</h2><div class="panel">
+<div class="row"><div><label>From Date</label><input id="recordFrom" type="date" onchange="renderRecords()"></div><div><label>To Date</label><input id="recordTo" type="date" onchange="renderRecords()"></div></div>
+<div class="row"><div><label>Shift</label><select id="recordShift" onchange="renderRecords()"><option value="">All Shifts</option><option>Morning</option><option>Evening</option></select></div><div><label>Farmer</label><input id="recordSearch" placeholder="Farmer name or ID" oninput="renderRecords()"></div></div>
+<div id="recordTotals" class="muted"></div><div id="recordsTable" class="tablewrap"></div>
+</div></section>
+<section id="bills" class="page">
+<h2>Farmer Bills / రైతుల బిల్లులు</h2><div class="panel">
+<label>Farmer</label><select id="billFarmer" onchange="renderBill()"><option value="">Select Farmer</option></select>
+<div class="row"><div><label>From Date</label><input type="date" id="billFrom" onchange="renderBill()"></div><div><label>To Date</label><input type="date" id="billTo" onchange="renderBill()"></div></div>
+<div id="billResult"></div><button class="btn" onclick="printBill()">Print Bill / బిల్ ప్రింట్</button>
+</div></section>
+<section id="payments" class="page">
+<h2>Payments / చెల్లింపులు</h2><div class="panel">
+<label>Farmer</label><select id="paymentFarmer"></select>
+<div class="row"><div><label>Date</label><input type="date" id="paymentDate"></div><div><label>Amount (₹)</label><input type="number" id="paymentAmount" min=".01" step=".01"></div></div>
+<label>Note</label><input id="paymentNote" placeholder="Cash / UPI / advance">
+<button class="btn green" onclick="savePayment()">Save Payment / చెల్లింపు సేవ్</button>
+</div><div class="panel"><h3>Payment History / చెల్లింపుల చరిత్ర</h3><div id="paymentList"></div></div>
 </section>
-
-<section id="bills">
-<div class="card"><h2>Farmer Bills</h2>
-<label>Search by Farmer Code</label><input id="billCodeSearch" placeholder="Enter Farmer Code" autocomplete="off">
-<label>All Farmers (Code - Name)</label><div id="billFarmerList" class="scroll"></div>
-<select id="billFarmer" class="hidden"><option value="">Select Farmer</option></select>
-<label>Bill End Date</label><input id="billEndDate" type="date">
-<div class="hint">Selected farmer's last 10 days bill will be displayed.</div>
-<div id="billView" class="empty">Select a farmer to view the last 10 days bill.</div></div>
-</section>
-
-<section id="payments">
-<div class="card"><h2>Farmer Payment</h2><label>Farmer</label><select id="pFarmer"><option value="">Select Farmer</option></select>
-<div class="row"><div><label>Date</label><input id="pDate" type="date"></div><div><label>Amount (₹)</label><input id="pAmount" type="number" min="0" step="0.01" placeholder="0.00"></div></div>
-<label>Payment Mode</label><select id="pMode"><option>Cash</option><option>UPI</option><option>Bank</option><option>Other</option></select>
-<label>Note</label><input id="pNote" placeholder="Optional note">
-<button class="btn" id="savePayment">Save Payment</button></div>
-<div class="card"><h3>Recent Payments</h3><div id="paymentList"></div></div>
-</section>
-
-<section id="reports">
-<div class="card"><h2>Day-wise & Shift-wise Reports</h2><label>Date (today auto-selected)</label><input id="rDate" type="date">
-<div id="reportSummary"></div></div>
-<div class="card"><h3>Shift-wise Summary</h3><div id="shiftSummary"></div></div>
-<div class="card"><h3>Entries for selected date</h3><div id="reportEntries"></div></div>
-</section>
-
-<section id="settings">
-<div class="card"><h2>Settings</h2><label>Milk rate formula (Rate = Fat × value)</label><input id="rateFactor" type="number" min="0" step="0.01"><label>Centre Name</label><input id="centreName" value="Sri Prasannanjaneya Swami Milk Centre"><button class="btn" id="saveSettings">Save Settings</button><p class="hint">Default rate factor is 7.70 (10 Fat = ₹77.00). Change only if your rate method changes.</p></div>
-</section>
-
-<section id="backup">
-<div class="card"><h2>Backup & Restore</h2><p>Download a copy of farmers, milk entries, payments, loans / advances and settings as a JSON backup file.</p><button class="btn" id="exportBackup">Download Backup</button><label>Restore from backup file</label><input id="backupFile" type="file" accept="application/json,.json"><button class="btn light" id="importBackup">Restore Backup</button><div class="notice">Restore replaces the current cloud data. Download a backup first and use the same Firebase account.</div></div>
-</section>
-</main>
+<section id="reports" class="page">
+<h2>Reports / నివేదికలు</h2><div class="panel">
+<div class="row"><div><label>From Date</label><input type="date" id="reportFrom" onchange="renderReports()"></div><div><label>To Date</label><input type="date" id="reportTo" onchange="renderReports()"></div></div>
+<div id="reportSummary"></div><button class="btn gray" onclick="exportCSV()">Download CSV / CSV డౌన్‌లోడ్</button>
+</div></section>
+<section id="settings" class="page">
+<h2>Settings / సెట్టింగ్స్</h2><div class="panel">
+<label>Milk Centre Name</label><input id="centreNameInput">
+<label>Fat Rate Factor</label><input id="rateFactorInput" type="number" step=".01" value="7.7">
+<button class="btn" onclick="saveSettings()">Save Settings / సెట్టింగ్స్ సేవ్</button>
+<button class="btn gray" onclick="backupData()">Download Backup / బ్యాకప్</button>
+<label>Restore Backup JSON</label><input type="file" id="restoreFile" accept=".json,application/json">
+<button class="btn gray" onclick="restoreData()">Restore Backup</button>
+<button class="btn red" onclick="logout()">Logout / లాగ్అవుట్</button>
+</div></section>
+<div id="billPrint" class="hidden"></div>
+</main><footer>Created by Suresh Krishna · Sri Prasannanjaneya Swami Milk Centre</footer>
 </div>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getFirestore,doc,onSnapshot,setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig={
@@ -166,202 +149,49 @@ const firebaseConfig={
  appId:"1:506733194934:web:8120e5de51ef629edf4017"
 };
 const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb),dataRef=doc(db,"dairyData","main");
-const $=id=>document.getElementById(id);
 let data={farmers:[],entries:[],payments:[],loans:[],settings:{rateFactor:7.7,centreName:"Sri Prasannanjaneya Swami Milk Centre"}};
-let ready=false,unsubscribe=null,saveQueue=Promise.resolve();
-const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+let ready=false,saveTimer=null,language="en",currentUser=null;
+
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const money=n=>"₹"+(Number(n)||0).toFixed(2);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const farmerName=id=>data.farmers.find(f=>f.id===id)?.name||"Unknown";
-$("mDate").value=today();$("pDate").value=today();$("rDate").value=today();
-$("billEndDate").value=today();$("loanDate").value=today();$("rateFactor").value="7.7";
-
-$("loginBtn").onclick=async()=>{try{$("loginMsg").textContent="Signing in…";await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("loginMsg").textContent=""}catch(e){$("loginMsg").textContent=e.message}};
-$("logoutBtn").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,user=>{
- if(unsubscribe){unsubscribe();unsubscribe=null}
- if(user){$("login").classList.add("hidden");$("app").classList.remove("hidden");$("sync").textContent="Connecting to cloud…";listen()}
- else{$("login").classList.remove("hidden");$("app").classList.add("hidden");$("sync").textContent="Please login"}
-});
-function listen(){
- unsubscribe=onSnapshot(dataRef,snap=>{
-  if(snap.exists()){const d=snap.data();data={farmers:Array.isArray(d.farmers)?d.farmers:[],entries:Array.isArray(d.entries)?d.entries:[],payments:Array.isArray(d.payments)?d.payments:[],loans:Array.isArray(d.loans)?d.loans:[],settings:{...data.settings,...(d.settings||{})}}}
-  ready=true;$("sync").textContent="🟢 Firebase Synced";$("rateFactor").value=data.settings.rateFactor??7.7;$("centreName").value=data.settings.centreName||"Sri Prasannanjaneya Swami Milk Centre";if(!$("editFarmerId").value&&!$("fFatRate").value)$("fFatRate").value=String(data.settings.rateFactor??7.7);renderAll();
- },err=>{$("sync").textContent="Sync error: "+err.message});
-}
-function save(){
- if(!ready)return Promise.reject(new Error("Cloud data is not ready yet"));
- const snapshot={farmers:data.farmers,entries:data.entries,payments:data.payments,loans:data.loans||[],settings:data.settings,updatedAt:new Date().toISOString()};
- saveQueue=saveQueue.then(async()=>{ $("sync").textContent="Saving…";await setDoc(dataRef,snapshot);$("sync").textContent="🟢 Firebase Synced"}).catch(e=>{$("sync").textContent="Save error";alert("Could not save: "+e.message);throw e});
- return saveQueue;
-}
-$("menu").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;document.querySelectorAll("#menu button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("main section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page));if(b.dataset.page==="milk")$("mDate").value=today();if(b.dataset.page==="farmers"&&!$("editFarmerId").value&&!$("fId").value)$("fId").value=nextFarmerId();renderAll()});
-function fillFarmerSelect(id){const options='<option value="">Select Farmer</option>'+data.farmers.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(f=>`<option value="${esc(f.id)}">${esc(f.id)} - ${esc(f.name)}</option>`).join("");$(id).innerHTML=options}
-function findFarmerByCode(raw){
- const code=String(raw||"").trim().toLowerCase();
- if(!code)return null;
- const exact=data.farmers.find(x=>String(x.id).trim().toLowerCase()===code);
- if(exact)return exact;
- if(/^\\d+$/.test(code)){
-  const n=String(Number(code));
-  const matches=data.farmers.filter(x=>{
-   const digits=String(x.id).match(/(\\d+)$/);
-   return digits && String(Number(digits[1]))===n;
-  });
-  if(matches.length===1)return matches[0];
- }
- return null;
-}
-function farmerRate(fat,qty,farmer){
- if(!farmer)return 0;
- const type=farmer.rateType||"fat";
- if(type==="fixed")return Number(farmer.fixedRate)||0;
- return (Number(fat)||0)*(Number(farmer.fatRate)||Number(data.settings.rateFactor)||7.7);
-}
-function calc(){
- const farmer=data.farmers.find(f=>f.id===$("mFarmer").value);
- const rate=farmerRate($("mFat").value,$("mQty").value,farmer);
- const amt=rate*(Number($("mQty").value)||0);
- $("mRate").value=rate.toFixed(2);$("mAmount").value=amt.toFixed(2);$("mTotalAmount").textContent=money(amt);
-}
-$("mFarmerCode").oninput=()=>{
- const f=findFarmerByCode($("mFarmerCode").value);
- $("mFarmer").value=f?f.id:"";$("mFarmerName").value=f?f.name:"";calc();
-};
-$("mFat").oninput=calc;$("mQty").oninput=calc;$("mFarmer").onchange=calc;$("fRateType").onchange=()=>{};
-function nextFarmerId(){
- let max=0;
- data.farmers.forEach(f=>{
-  const match=String(f.id||"").match(/^F(\d+)$/i);
-  if(match)max=Math.max(max,Number(match[1])||0);
- });
- let n=max+1,id;
- do{id="F"+String(n).padStart(3,"0");n++}
- while(data.farmers.some(f=>String(f.id||"").toUpperCase()===id));
- return id;
-}
-$("saveFarmer").onclick=async()=>{
- const old=$("editFarmerId").value,id=$("fId").value.trim()||old||nextFarmerId(),name=$("fName").value.trim(),mobile=$("fMobile").value.trim();
- const rateType=$("fRateType").value,fatRate=Number($("fFatRate").value)||Number(data.settings.rateFactor)||7.7,fixedRate=Number($("fFixedRate").value)||0;
- if(!name){alert("Enter farmer name");return}
- if(rateType==="fat"&&!(fatRate>0)){alert("Enter a valid Fat Rate");return}
- if(rateType==="fixed"&&!(fixedRate>0)){alert("Enter a valid Fixed Rate");return}
- if(data.farmers.some(f=>f.id===id&&f.id!==old)){alert("Farmer ID already exists");return}
- if(old){const i=data.farmers.findIndex(f=>f.id===old);if(i>=0)data.farmers[i]={...data.farmers[i],id,name,mobile,rateType,fatRate,fixedRate};data.entries.forEach(e=>{if(e.farmerId===old){e.farmerId=id;e.farmerName=name}});data.payments.forEach(p=>{if(p.farmerId===old)p.farmerId=id});(data.loans||[]).forEach(x=>{if(x.farmerId===old){x.farmerId=id;x.farmerName=name}})}
- else data.farmers.push({id,name,mobile,rateType,fatRate,fixedRate,createdAt:new Date().toISOString()});
- try{await save();clearFarmer();renderAll();alert("Farmer saved")}catch{}
-};
-function clearFarmer(){$("fId").value=nextFarmerId();$("fName").value="";$("fMobile").value="";$("fRateType").value="fat";$("fFatRate").value=String(data.settings.rateFactor||7.7);$("fFixedRate").value="";$("editFarmerId").value=""}
-$("cancelFarmer").onclick=clearFarmer;
-$("farmerSearch").oninput=renderFarmers;
-function renderFarmers(){const q=$("farmerSearch").value.toLowerCase(),arr=data.farmers.filter(f=>(f.id+" "+f.name+" "+(f.mobile||"")).toLowerCase().includes(q));$("farmerList").innerHTML=arr.length?'<div class="scroll"><table><tr><th>ID</th><th>Name</th><th>Mobile</th><th>Rate Type</th><th>Rate</th><th>Action</th></tr>'+arr.map(f=>{const t=f.rateType||"fat",r=t==="fixed"?money(f.fixedRate)+"/L":money(f.fatRate||data.settings.rateFactor)+" × Fat";return `<tr><td>${esc(f.id)}</td><td>${esc(f.name)}</td><td>${esc(f.mobile||"")}</td><td>${t==="fixed"?"Fixed":"Fat"}</td><td>${r}</td><td><button class="btn light" data-edit="${esc(f.id)}">Edit</button></td></tr>`}).join("")+'</table></div>':'<div class="empty">No farmers registered</div>'}
-$("farmerList").onclick=e=>{const b=e.target.closest("[data-edit]");if(!b)return;const f=data.farmers.find(x=>x.id===b.dataset.edit);if(!f)return;$("editFarmerId").value=f.id;$("fId").value=f.id;$("fName").value=f.name;$("fMobile").value=f.mobile||"";$("fRateType").value=f.rateType||"fat";$("fFatRate").value=String(f.fatRate??data.settings.rateFactor??7.7);$("fFixedRate").value=String(f.fixedRate??"");window.scrollTo({top:0,behavior:"smooth"})};
-$("saveMilk").onclick=async()=>{
- const farmer=data.farmers.find(f=>f.id===$("mFarmer").value),qty=Number($("mQty").value),fat=Number($("mFat").value),snf=Number($("mSnf").value);
- if(!farmer){alert("Select farmer");return}if(!Number.isFinite(qty)||qty<=0){alert("Enter valid milk quantity");return}if(!Number.isFinite(fat)||fat<=0){alert("Enter valid Fat");return}
- const rate=farmerRate(fat,qty,farmer);
- data.entries.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date:$("mDate").value,farmerId:farmer.id,farmerName:farmer.name,session:$("mSession").value,milkType:$("mType").value,qty,fat,snf,rate,rateType:farmer.rateType||"fat",amount:qty*rate});
- try{await save();$("mQty").value="";$("mFat").value="";$("mSnf").value="";$("mFarmerCode").value="";$("mFarmerName").value="";$("mFarmer").value="";$("mDate").value=today();$("mTotalAmount").textContent="₹0.00";calc();renderAll();alert("Milk entry saved")}catch{}
-};
-$("savePayment").onclick=async()=>{
- const farmer=data.farmers.find(f=>f.id===$("pFarmer").value),amount=Number($("pAmount").value);
- if(!farmer){alert("Select farmer");return}if(!(amount>0)){alert("Enter valid payment amount");return}
- data.payments.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),farmerId:farmer.id,date:$("pDate").value,amount,mode:$("pMode").value,note:$("pNote").value.trim()});
- try{await save();$("pAmount").value="";$("pNote").value="";renderAll();alert("Payment saved")}catch{}
-};
-$("ledgerFarmer").onchange=renderLedger;
-$("loanFarmer").onchange=()=>{};
-$("billFarmer").onchange=renderBill;
-$("billCodeSearch").oninput=()=>{
- const code=$("billCodeSearch").value.trim().toLowerCase();
- const f=data.farmers.find(x=>String(x.id).toLowerCase()===code);
- if(f){$("billFarmer").value=f.id;renderBill();}
- else{$("billFarmer").value="";$("billView").textContent=code?"Farmer code not found.":"Select a farmer to view the last 10 days bill.";}
-};
-$("billEndDate").onchange=renderBill;
-$("rDate").onchange=renderReports;
-
-$("saveLoan").onclick=async()=>{
- const farmer=data.farmers.find(f=>f.id===$("loanFarmer").value);
- const amount=Number($("loanAmount").value),type=$("loanType").value,date=$("loanDate").value||today();
- if(!farmer){alert("Select farmer");return;}
- if(!(amount>0)){alert("Enter a valid amount");return;}
- const outstanding=(data.loans||[]).filter(x=>x.farmerId===farmer.id).reduce((sum,x)=>sum+(x.type==="loan"?Number(x.amount)||0:-(Number(x.amount)||0)),0);
- if(type==="recovery"&&amount>outstanding){if(!confirm("Recovery amount is greater than the current loan balance. Save anyway?"))return;}
- data.loans=data.loans||[];
- data.loans.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),farmerId:farmer.id,farmerName:farmer.name,date,type,amount,note:$("loanNote").value.trim()});
- try{await save();$("loanAmount").value="";$("loanNote").value="";renderAll();alert("Ledger entry saved");}catch{}
-};
-
-function loanTotals(id,untilDate=null){
- const items=(data.loans||[]).filter(x=>x.farmerId===id&&(!untilDate||x.date<=untilDate));
- const taken=items.filter(x=>x.type==="loan").reduce((s,x)=>s+(Number(x.amount)||0),0);
- const recovered=items.filter(x=>x.type==="recovery").reduce((s,x)=>s+(Number(x.amount)||0),0);
- return {taken,recovered,balance:taken-recovered,items};
-}
-function renderLedger(){
- const day=today();
- $("ledgerFarmerList").innerHTML=data.farmers.length?'<table><tr><th>Farmer Code</th><th>Farmer Name</th><th>Today Taken</th><th>Today Recovery</th><th>Balance</th><th>View</th></tr>'+data.farmers.slice().sort((a,b)=>String(a.id).localeCompare(String(b.id),undefined,{numeric:true})).map(f=>{const lt=loanTotals(f.id),todayItems=lt.items.filter(x=>x.date===day),taken=todayItems.filter(x=>x.type==="loan").reduce((v,x)=>v+(Number(x.amount)||0),0),recovered=todayItems.filter(x=>x.type==="recovery").reduce((v,x)=>v+(Number(x.amount)||0),0);return `<tr><td>${esc(f.id)}</td><td>${esc(f.name)}</td><td>${money(taken)}</td><td>${money(recovered)}</td><td>${money(lt.balance)}</td><td><button class="btn light" data-ledgerfarmer="${esc(f.id)}">Open</button></td></tr>`;}).join("")+'</table>':'<div class="empty">No farmers registered</div>';
- const id=$("ledgerFarmer").value;
- if(!id){$("ledgerView").textContent="Select a farmer to view full ledger history.";return;}
- const farmer=data.farmers.find(f=>f.id===id),es=data.entries.filter(e=>e.farmerId===id).sort((a,b)=>a.date.localeCompare(b.date)),ps=data.payments.filter(p=>p.farmerId===id).sort((a,b)=>a.date.localeCompare(b.date)),lt=loanTotals(id),milk=es.reduce((s,e)=>s+(Number(e.amount)||0),0),paid=ps.reduce((s,p)=>s+(Number(p.amount)||0),0);
- const rows=lt.items.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(x=>`<tr><td>${esc(x.date)}</td><td>${x.type==="loan"?"Loan / Advance Taken":"Recovery"}</td><td>${esc(x.note||"")}</td><td>${money(x.amount)}</td></tr>`).join("");
- $("ledgerView").innerHTML=`<h3>${esc(farmer?.id||id)} - ${esc(farmer?.name||farmerName(id))}</h3>
- <div class="stats"><div class="stat">Milk Amount<strong>${money(milk)}</strong></div><div class="stat">Payments<strong>${money(paid)}</strong></div><div class="stat">Loan / Advance Taken<strong>${money(lt.taken)}</strong></div><div class="stat">Recovery<strong>${money(lt.recovered)}</strong></div><div class="stat">Loan Balance<strong>${money(lt.balance)}</strong></div><div class="stat">Milk Quantity<strong>${es.reduce((s,e)=>s+(Number(e.qty)||0),0).toFixed(2)} L</strong></div></div>
- <h3 style="margin-top:16px">Loan & Advance History</h3><div class="scroll"><table><tr><th>Date</th><th>Type</th><th>Note</th><th>Amount</th></tr>${rows||'<tr><td colspan="4">No loan or recovery entries</td></tr>'}</table></div>
- <h3 style="margin-top:16px">Milk & Payment History</h3><div class="scroll"><table><tr><th>Date</th><th>Type</th><th>Details</th><th>Amount</th></tr>${es.map(e=>`<tr><td>${esc(e.date)}</td><td>Milk</td><td>${esc(e.session)} · ${Number(e.qty).toFixed(2)} L · Fat ${esc(e.fat)}</td><td>${money(e.amount)}</td></tr>`).join("")}${ps.map(p=>`<tr><td>${esc(p.date)}</td><td>Payment</td><td>${esc(p.mode)} ${esc(p.note||"")}</td><td>−${money(p.amount)}</td></tr>`).join("")}</table></div>`;
-}
-function renderBill(){
- const id=$("billFarmer").value,end=$("billEndDate").value||today();
- if(!id){$("billView").textContent="Select a farmer to view the last 10 days bill.";return;}
- const endD=new Date(end+"T00:00:00");endD.setDate(endD.getDate()-9);
- const start=endD.getFullYear()+"-"+String(endD.getMonth()+1).padStart(2,"0")+"-"+String(endD.getDate()).padStart(2,"0");
- const es=data.entries.filter(e=>e.farmerId===id&&e.date>=start&&e.date<=end);
- const loans=(data.loans||[]).filter(x=>x.farmerId===id&&x.date>=start&&x.date<=end);
- const previous=loanTotals(id,start).balance;
- const taken=loans.filter(x=>x.type==="loan").reduce((s,x)=>s+(Number(x.amount)||0),0);
- const recovered=loans.filter(x=>x.type==="recovery").reduce((s,x)=>s+(Number(x.amount)||0),0);
- const qty=es.reduce((s,e)=>s+(Number(e.qty)||0),0),milkAmount=es.reduce((s,e)=>s+(Number(e.amount)||0),0);
- const remaining=previous+taken-recovered,netPayable=milkAmount-recovered;
- const farmer=data.farmers.find(f=>f.id===id);
- const rows=es.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.session)}</td><td>${Number(e.qty).toFixed(2)}</td><td>${esc(e.fat)}</td><td>${esc(e.snf??"")}</td><td>${money(e.rate)}</td><td>${money(e.amount)}</td></tr>`).join("");
- $("billView").innerHTML=`<h3>${esc(farmer?.id||id)} - ${esc(farmer?.name||farmerName(id))}</h3><p><b>10 Days:</b> ${esc(start)} to ${esc(end)}</p>
- <div class="stats"><div class="stat">Total Milk<strong>${qty.toFixed(2)} L</strong></div><div class="stat">Milk Amount<strong>${money(milkAmount)}</strong></div><div class="stat">Previous Loan Balance<strong>${money(previous)}</strong></div><div class="stat">Loan / Advance Taken<strong>${money(taken)}</strong></div><div class="stat">Recovery<strong>${money(recovered)}</strong></div><div class="stat">Remaining Loan Balance<strong>${money(remaining)}</strong></div><div class="stat">Net Bill After Recovery<strong>${money(netPayable)}</strong></div></div>
- <div class="scroll"><table><tr><th>Date</th><th>Shift</th><th>Qty</th><th>Fat</th><th>SNF</th><th>Rate</th><th>Amount</th></tr>${rows||'<tr><td colspan="7">No milk entries in this period</td></tr>'}</table></div>
- <button class="btn light" id="printBill">Print Bill</button>`;
- $("printBill").onclick=()=>window.print();
-}
-function renderReports(){
- const date=$("rDate").value||today(),es=data.entries.filter(e=>e.date===date),qty=es.reduce((s,e)=>s+(Number(e.qty)||0),0),amount=es.reduce((s,e)=>s+(Number(e.amount)||0),0);
- $("reportSummary").innerHTML=`<div class="stats"><div class="stat">Date<strong>${esc(date)}</strong></div><div class="stat">Total Milk<strong>${qty.toFixed(2)} L</strong></div><div class="stat">Total Amount<strong>${money(amount)}</strong></div><div class="stat">Entries<strong>${es.length}</strong></div></div>`;
- $("shiftSummary").innerHTML=["Morning","Evening"].map(shift=>{const a=es.filter(e=>e.session===shift),q=a.reduce((s,e)=>s+(Number(e.qty)||0),0),v=a.reduce((s,e)=>s+(Number(e.amount)||0),0);return `<div class="totalbox"><b>${shift}</b><br>Entries: ${a.length} · Quantity: ${q.toFixed(2)} L · Amount: ${money(v)}</div>`;}).join("");
- $("reportEntries").innerHTML=es.length?'<div class="scroll"><table><tr><th>Farmer</th><th>Shift</th><th>Type</th><th>Qty</th><th>Fat</th><th>SNF</th><th>Rate</th><th>Amount</th></tr>'+es.map(e=>`<tr><td>${esc(e.farmerName||farmerName(e.farmerId))}</td><td>${esc(e.session)}</td><td>${esc(e.milkType||"")}</td><td>${Number(e.qty).toFixed(2)}</td><td>${esc(e.fat)}</td><td>${esc(e.snf??"")}</td><td>${money(e.rate)}</td><td>${money(e.amount)}</td></tr>`).join("")+'</table></div>':'<div class="empty">No entries for this date</div>';
-}
-function renderAll(){
- $("sFarmers").textContent=data.farmers.length;const t=today(),es=data.entries.filter(e=>e.date===t),qty=es.reduce((s,e)=>s+(Number(e.qty)||0),0),amt=es.reduce((s,e)=>s+(Number(e.amount)||0),0);$("sMilk").textContent=qty.toFixed(2)+" L";$("sAmount").textContent=money(amt);$("sEntries").textContent=es.length;
- const by=s=>{const a=es.filter(e=>e.session===s);return `${s}: ${a.reduce((x,e)=>x+(Number(e.qty)||0),0).toFixed(2)} L / ${money(a.reduce((x,e)=>x+(Number(e.amount)||0),0))}`};$("todayCollection").innerHTML=by("Morning")+"<br>"+by("Evening");
- fillFarmerSelect("mFarmer");fillFarmerSelect("ledgerFarmer");fillFarmerSelect("billFarmer");fillFarmerSelect("pFarmer");fillFarmerSelect("loanFarmer");
- $("billFarmerList").innerHTML=data.farmers.length?'<table><tr><th>Farmer Code</th><th>Farmer Name</th><th>Select</th></tr>'+data.farmers.slice().sort((a,b)=>String(a.id).localeCompare(String(b.id),undefined,{numeric:true})).map(f=>`<tr><td>${esc(f.id)}</td><td>${esc(f.name)}</td><td><button class="btn light" data-billfarmer="${esc(f.id)}">Open Bill</button></td></tr>`).join("")+'</table>':'<div class="empty">No farmers registered</div>';
- renderFarmers();renderLedger();renderBill();renderReports();
- const recent=data.entries.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,12);$("recentEntries").innerHTML=recent.length?'<div class="scroll"><table><tr><th>Date</th><th>Farmer</th><th>Session</th><th>Qty</th><th>Amount</th></tr>'+recent.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.farmerName||farmerName(e.farmerId))}</td><td>${esc(e.session)}</td><td>${Number(e.qty).toFixed(2)} L</td><td>${money(e.amount)}</td></tr>`).join("")+'</table></div>':'<div class="empty">No milk entries yet</div>';
- const recentP=data.payments.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,12);$("paymentList").innerHTML=recentP.length?'<div class="scroll"><table><tr><th>Date</th><th>Farmer</th><th>Mode</th><th>Amount</th></tr>'+recentP.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(farmerName(p.farmerId))}</td><td>${esc(p.mode)}</td><td>${money(p.amount)}</td></tr>`).join("")+'</table></div>':'<div class="empty">No payments yet</div>';
- calc();
-}
-$("ledgerFarmerList").onclick=e=>{const b=e.target.closest("[data-ledgerfarmer]");if(!b)return;$("ledgerFarmer").value=b.dataset.ledgerfarmer;renderLedger();};
-$("billFarmerList").onclick=e=>{const b=e.target.closest("[data-billfarmer]");if(!b)return;$("billFarmer").value=b.dataset.billfarmer;$("billCodeSearch").value=b.dataset.billfarmer;renderBill();};
-$("saveSettings").onclick=async()=>{const factor=Number($("rateFactor").value),name=$("centreName").value.trim();if(!(factor>0)||!name){alert("Enter valid settings");return}data.settings={rateFactor:factor,centreName:name};try{await save();alert("Settings saved")}catch{}};
-$("exportBackup").onclick=()=>{const blob=new Blob([JSON.stringify({...data,backupCreatedAt:new Date().toISOString()},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="sri-prasanna-dairy-backup-"+today()+".json";a.click();URL.revokeObjectURL(url)};
-$("importBackup").onclick=async()=>{const file=$("backupFile").files[0];if(!file){alert("Choose a backup file");return}if(!confirm("Restore this backup? Current cloud data will be replaced."))return;try{const d=JSON.parse(await file.text());if(!Array.isArray(d.farmers)||!Array.isArray(d.entries))throw new Error("Backup file format is not valid");data={farmers:d.farmers,entries:d.entries,payments:Array.isArray(d.payments)?d.payments:[],loans:Array.isArray(d.loans)?d.loans:[],settings:{rateFactor:7.7,...(d.settings||{})}};await save();renderAll();alert("Backup restored")}catch(e){alert("Restore failed: "+e.message)}};
+function msg(s){alert(s)}
+function nextFarmerId(){let max=0;data.farmers.forEach(f=>{let m=String(f.id).match(/(\d+)$/);if(m)max=Math.max(max,Number(m[1]))});return "F"+String(max+1).padStart(3,"0")}
+window.login=async()=>{try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value)}catch(e){$("loginMessage").textContent=e.message}};
+window.register=async()=>{try{await createUserWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value)}catch(e){$("loginMessage").textContent=e.message}};
+window.logout=()=>signOut(auth);
+onAuthStateChanged(auth,user=>{currentUser=user;if(user){$("login").classList.add("hidden");$("app").classList.remove("hidden");$("syncStatus").textContent="Signed in · Connecting...";if(!ready)listenData()}else{$("app").classList.add("hidden");$("login").classList.remove("hidden")}});
+function listenData(){onSnapshot(dataRef,snap=>{if(snap.exists()){let v=snap.data();data={farmers:Array.isArray(v.farmers)?v.farmers:[],entries:Array.isArray(v.entries)?v.entries:[],payments:Array.isArray(v.payments)?v.payments:[],loans:Array.isArray(v.loans)?v.loans:[],settings:{rateFactor:7.7,centreName:"Sri Prasannanjaneya Swami Milk Centre",...(v.settings||{})}}}else{data={farmers:[],entries:[],payments:[],loans:[],settings:{rateFactor:7.7,centreName:"Sri Prasannanjaneya Swami Milk Centre"}};saveData()}ready=true;$("syncStatus").textContent="● Cloud sync active";refreshAll()},err=>{$("syncStatus").textContent="Sync error: "+err.message;msg("Firebase sync error: "+err.message)})}
+function saveData(){if(!currentUser)return;$("syncStatus").textContent="Saving...";clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{try{await setDoc(dataRef,data);$("syncStatus").textContent="● Saved to cloud"}catch(e){$("syncStatus").textContent="Save failed: "+e.message;msg("Save failed: "+e.message)}},350)}
+function refreshAll(){renderDashboard();renderFarmers();renderRecords();renderPayments();renderReports();fillFarmerSelects();$("centreTitle").textContent=data.settings.centreName||"SRI PRASANNANJANEYA SWAMI MILK CENTRE";$("centreNameInput").value=data.settings.centreName||"";$("rateFactorInput").value=data.settings.rateFactor||7.7;if(!$("farmerId").value)$("farmerId").value=nextFarmerId();$("entryDate").value ||=today();$("paymentDate").value ||=today();$("billFrom").value ||=today();$("billTo").value ||=today()}
+window.showPage=(id,btn)=>{document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");if(id==="bills")fillFarmerSelects();if(id==="reports")renderReports()};
+window.setLanguage=lang=>{language=lang;document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);};
+window.toggleRateFields=()=>{$("fatRateBox").classList.toggle("hidden",$("rateType").value!=="fat");$("fixedRateBox").classList.toggle("hidden",$("rateType").value!=="fixed")};
+window.clearFarmer=()=>{$("editFarmerId").value="";$("farmerId").value=nextFarmerId();$("farmerName").value="";$("farmerMobile").value="";$("rateType").value="fat";$("fatRate").value=data.settings.rateFactor||7.7;$("fixedRate").value=70;$("farmerMilkType").value="Buffalo";toggleRateFields()};
+window.saveFarmer=()=>{let name=$("farmerName").value.trim();if(!name)return msg("Enter farmer name");let edit=$("editFarmerId").value;let f={id:edit||nextFarmerId(),name,mobile:$("farmerMobile").value.trim(),rateType:$("rateType").value,fatRate:Number($("fatRate").value)||Number(data.settings.rateFactor)||7.7,fixedRate:Number($("fixedRate").value)||0,milkType:$("farmerMilkType").value};let i=data.farmers.findIndex(x=>x.id===f.id);if(i>=0)data.farmers[i]=f;else data.farmers.push(f);saveData();clearFarmer();refreshAll();msg("Farmer saved")};
+window.editFarmer=id=>{let f=data.farmers.find(x=>x.id===id);if(!f)return;$("editFarmerId").value=f.id;$("farmerId").value=f.id;$("farmerName").value=f.name;$("farmerMobile").value=f.mobile||"";$("rateType").value=f.rateType||"fat";$("fatRate").value=f.fatRate||7.7;$("fixedRate").value=f.fixedRate||70;$("farmerMilkType").value=f.milkType||"Buffalo";toggleRateFields();showPage("farmers",document.querySelector('nav button:nth-child(2)'))};
+window.deleteFarmer=id=>{if(!confirm("Delete this farmer? Existing milk records will remain."))return;data.farmers=data.farmers.filter(f=>f.id!==id);saveData();refreshAll()};
+window.renderFarmers=()=>{let q=($("farmerSearch").value||"").toLowerCase();let arr=data.farmers.filter(f=>(f.name+" "+f.id+" "+(f.mobile||"")).toLowerCase().includes(q));$("farmerList").innerHTML=arr.length?arr.map(f=>`<div class="item"><b>${esc(f.id)} · ${esc(f.name)}</b><div class="muted">${esc(f.mobile||"")} · ${esc(f.milkType||"")} · ${f.rateType==="fixed"?"Fixed "+money(f.fixedRate):"Fat "+money(f.fatRate)}</div><div class="actions" style="margin-top:7px"><button class="btn gray" onclick="editFarmer('${esc(f.id)}')">Edit</button><button class="btn red" onclick="deleteFarmer('${esc(f.id)}')">Delete</button></div></div>`).join(""):"<p class='muted'>No farmers registered</p>"};
+function fillFarmerSelects(){["billFarmer","paymentFarmer"].forEach(id=>{let el=$(id),v=el.value;el.innerHTML='<option value="">Select Farmer</option>'+data.farmers.map(f=>`<option value="${esc(f.id)}">${esc(f.id)} - ${esc(f.name)}</option>`).join("");if(data.farmers.some(f=>f.id===v))el.value=v})}
+window.findFarmer=()=>{let code=$("entryFarmerCode").value.trim().toUpperCase();let f=data.farmers.find(x=>String(x.id).toUpperCase()===code);if(!f&&/^\d+$/.test(code))f=data.farmers.find(x=>{let m=String(x.id).match(/(\d+)$/);return m&&Number(m[1])===Number(code)});$("selectedFarmerId").value=f?f.id:"";$("entryFarmerName").value=f?f.name:"";if(f){$("entryMilkType").value=f.milkType||"Buffalo";calculateEntry()}else{$("entryRate").value="";$("entryAmount").value=""}};
+function calculate(){let id=$("selectedFarmerId").value,f=data.farmers.find(x=>x.id===id),qty=Number($("entryQty").value)||0,fat=Number($("entryFat").value)||0;if(!f)return{rate:0,amount:0};let rate=f.rateType==="fixed"?Number(f.fixedRate)||0:fat*(Number(f.fatRate)||Number(data.settings.rateFactor)||7.7);return{rate,amount:qty*rate}}
+window.calculateEntry=()=>{let c=calculate();$("entryRate").value=c.rate.toFixed(2);$("entryAmount").value=c.amount.toFixed(2)};
+window.clearEntry=()=>{$("entryFarmerCode").value="";$("entryFarmerName").value="";$("selectedFarmerId").value="";$("entryQty").value="";$("entryFat").value="";$("entrySnf").value="";$("entryRate").value="";$("entryAmount").value=""};
+window.saveEntry=()=>{let id=$("selectedFarmerId").value,f=data.farmers.find(x=>x.id===id),qty=Number($("entryQty").value),fat=Number($("entryFat").value);if(!f)return msg("Select a valid farmer code");if(!(qty>0))return msg("Enter valid milk quantity");if(!(fat>0))return msg("Enter valid Fat");let c=calculate();data.entries.push({id:"E"+Date.now(),date:$("entryDate").value||today(),shift:$("entryShift").value,farmerId:f.id,farmerName:f.name,qty,fat,snf:Number($("entrySnf").value)||0,milkType:$("entryMilkType").value,rate:c.rate,amount:c.amount,createdAt:Date.now()});saveData();clearEntry();refreshAll();msg("Milk entry saved")};
+function filteredEntries(){let from=$("recordFrom").value,to=$("recordTo").value,shift=$("recordShift").value,q=($("recordSearch").value||"").toLowerCase();return data.entries.filter(e=>(!from||e.date>=from)&&(!to||e.date<=to)&&(!shift||e.shift===shift)&&(!q||(e.farmerName+" "+e.farmerId).toLowerCase().includes(q))).sort((a,b)=>(b.date+b.createdAt)-(a.date+a.createdAt))}
+window.renderRecords=()=>{if(!$("recordsTable"))return;let a=filteredEntries();let litres=a.reduce((s,e)=>s+Number(e.qty||0),0),amt=a.reduce((s,e)=>s+Number(e.amount||0),0);$("recordTotals").textContent=`Entries: ${a.length} · Milk: ${litres.toFixed(2)} L · Amount: ${money(amt)}`;$("recordsTable").innerHTML=a.length?`<table><thead><tr><th>Date</th><th>Shift</th><th>Farmer</th><th>Qty</th><th>Fat</th><th>Amount</th><th></th></tr></thead><tbody>${a.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.shift)}</td><td>${esc(e.farmerId)} ${esc(e.farmerName)}</td><td>${Number(e.qty).toFixed(2)}</td><td>${Number(e.fat).toFixed(1)}</td><td>${money(e.amount)}</td><td><button class="btn red" style="margin:0;padding:6px" onclick="deleteEntry('${esc(e.id)}')">Delete</button></td></tr>`).join("")}</tbody></table>`:"<p class='muted'>No records found</p>"};
+window.deleteEntry=id=>{if(!confirm("Delete this milk entry?"))return;data.entries=data.entries.filter(e=>e.id!==id);saveData();refreshAll()};
+function renderDashboard(){let t=today(),a=data.entries.filter(e=>e.date===t),lit=a.reduce((s,e)=>s+Number(e.qty||0),0),amt=a.reduce((s,e)=>s+Number(e.amount||0),0);$("totalFarmers").textContent=data.farmers.length;$("todayMilk").textContent=lit.toFixed(2)+" L";$("todayAmount").textContent=money(amt);$("todayEntries").textContent=a.length;let shifts=["Morning","Evening"];$("shiftSummary").innerHTML=shifts.map(sh=>{let x=a.filter(e=>e.shift===sh);return `<div class="item"><b>${sh}</b><div class="muted">${x.length} farmers · ${x.reduce((s,e)=>s+Number(e.qty||0),0).toFixed(2)} L · ${money(x.reduce((s,e)=>s+Number(e.amount||0),0))}</div></div>`}).join("");$("recentEntries").innerHTML=[...data.entries].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,6).map(e=>`<div class="item"><b>${esc(e.farmerName)}</b> · ${esc(e.shift)}<div class="muted">${esc(e.date)} · ${Number(e.qty).toFixed(2)} L · Fat ${e.fat} · <span class="amount">${money(e.amount)}</span></div></div>`).join("")||"<p class='muted'>No entries yet</p>"}
+window.renderBill=()=>{let id=$("billFarmer").value;if(!id){$("billResult").innerHTML="";return}let from=$("billFrom").value,to=$("billTo").value,f=data.farmers.find(x=>x.id===id),a=data.entries.filter(e=>e.farmerId===id&&(!from||e.date>=from)&&(!to||e.date<=to)),p=data.payments.filter(x=>x.farmerId===id&&(!from||x.date>=from)&&(!to||x.date<=to)),qty=a.reduce((s,e)=>s+Number(e.qty||0),0),gross=a.reduce((s,e)=>s+Number(e.amount||0),0),paid=p.reduce((s,e)=>s+Number(e.amount||0),0);$("billResult").innerHTML=`<div id="billContent" class="panel"><h3>${esc(data.settings.centreName)}</h3><b>Farmer: ${esc(f?.name||"")} (${esc(id)})</b><p class="muted">${esc(from||"Beginning")} to ${esc(to||today())}</p><div class="tablewrap"><table><tr><th>Date</th><th>Shift</th><th>Qty</th><th>Fat</th><th>Amount</th></tr>${a.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.shift)}</td><td>${Number(e.qty).toFixed(2)}</td><td>${e.fat}</td><td>${money(e.amount)}</td></tr>`).join("")}</table></div><p>Total Milk: <b>${qty.toFixed(2)} L</b></p><p>Milk Amount: <b>${money(gross)}</b></p><p>Payments: <b>${money(paid)}</b></p><h3>Balance: ${money(gross-paid)}</h3></div>`};
+window.printBill=()=>{if(!$("billContent"))return msg("Select farmer and view bill first");let w=window.open("","_blank");if(!w)return msg("Allow pop-ups to print bill");w.document.write("<html><head><title>Farmer Bill</title></head><body>"+$("billContent").outerHTML+"</body></html>");w.document.close();w.print()};
+window.savePayment=()=>{let id=$("paymentFarmer").value,amount=Number($("paymentAmount").value);if(!id)return msg("Select farmer");if(!(amount>0))return msg("Enter payment amount");let f=data.farmers.find(x=>x.id===id);data.payments.push({id:"P"+Date.now(),farmerId:id,farmerName:f?.name||"",date:$("paymentDate").value||today(),amount,note:$("paymentNote").value.trim()});saveData();$("paymentAmount").value="";$("paymentNote").value="";refreshAll();msg("Payment saved")};
+window.renderPayments=()=>{$("paymentList").innerHTML=[...data.payments].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,100).map(p=>`<div class="item"><b>${esc(p.farmerName)} (${esc(p.farmerId)})</b><div class="muted">${esc(p.date)} · ${esc(p.note||"")}</div><span class="amount">${money(p.amount)}</span></div>`).join("")||"<p class='muted'>No payments yet</p>"};
+window.renderReports=()=>{let from=$("reportFrom").value,to=$("reportTo").value,a=data.entries.filter(e=>(!from||e.date>=from)&&(!to||e.date<=to)),qty=a.reduce((s,e)=>s+Number(e.qty||0),0),amt=a.reduce((s,e)=>s+Number(e.amount||0),0);$("reportSummary").innerHTML=`<div class="grid"><div class="stat"><small>Entries</small><strong>${a.length}</strong></div><div class="stat"><small>Milk Quantity</small><strong>${qty.toFixed(2)} L</strong></div><div class="stat"><small>Milk Amount</small><strong>${money(amt)}</strong></div><div class="stat"><small>Suppliers</small><strong>${new Set(a.map(e=>e.farmerId)).size}</strong></div></div><div class="tablewrap"><table><tr><th>Date</th><th>Morning L</th><th>Evening L</th><th>Total L</th><th>Amount</th></tr>${[...new Set(a.map(e=>e.date))].sort().map(d=>{let x=a.filter(e=>e.date===d),m=x.filter(e=>e.shift==="Morning").reduce((s,e)=>s+Number(e.qty),0),v=x.filter(e=>e.shift==="Evening").reduce((s,e)=>s+Number(e.qty),0);return `<tr><td>${d}</td><td>${m.toFixed(2)}</td><td>${v.toFixed(2)}</td><td>${(m+v).toFixed(2)}</td><td>${money(x.reduce((s,e)=>s+Number(e.amount),0))}</td></tr>`}).join("")}</table></div>`};
+window.saveSettings=()=>{let n=$("centreNameInput").value.trim(),r=Number($("rateFactorInput").value);if(!n)return msg("Enter centre name");if(!(r>0))return msg("Enter valid rate factor");data.settings.centreName=n;data.settings.rateFactor=r;saveData();refreshAll();msg("Settings saved")};
+window.backupData=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Sri-Prasanna-Dairy-Backup-"+today()+".json";a.click();URL.revokeObjectURL(a.href)};
+window.restoreData=async()=>{let file=$("restoreFile").files[0];if(!file)return msg("Choose a backup JSON file");try{let x=JSON.parse(await file.text());if(!Array.isArray(x.farmers)||!Array.isArray(x.entries))throw Error("Invalid backup file");if(!confirm("Replace current cloud data with this backup?"))return;data={farmers:x.farmers,entries:x.entries,payments:Array.isArray(x.payments)?x.payments:[],loans:Array.isArray(x.loans)?x.loans:[],settings:{rateFactor:7.7,centreName:"Sri Prasannanjaneya Swami Milk Centre",...(x.settings||{})}};await setDoc(dataRef,data);refreshAll();msg("Backup restored")}catch(e){msg("Restore failed: "+e.message)}};
+window.exportCSV=()=>{let a=filteredEntries(),rows=[["Date","Shift","Farmer ID","Farmer Name","Quantity","Fat","SNF","Rate","Amount"],...a.map(e=>[e.date,e.shift,e.farmerId,e.farmerName,e.qty,e.fat,e.snf,e.rate,e.amount])],csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n"),blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="Milk-Records-"+today()+".csv";link.click();URL.revokeObjectURL(link.href)};
+$("entryDate").value=today();$("paymentDate").value=today();$("billFrom").value=today();$("billTo").value=today();$("recordFrom").value=today();$("recordTo").value=today();$("reportFrom").value=today();$("reportTo").value=today();
 </script>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
-      .catch(error => console.error("Service worker registration failed:", error));
-  });
-}
-</script>
-
-</body>
-</html>
+</body></html>
