@@ -1,320 +1,571 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0750a5">
-<title>🙏 SRI PRASANNANJANEYA SWAMI MILK CENTER</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<meta name="description" content="AGRI FRIEND - Farmer Safety and Weather App">
+<link rel="manifest" href="./manifest.json">
+<title>AGRI FRIEND</title>
 <style>
-:root{--blue:#0750a5;--blue2:#0b68d5;--navy:#092f67;--green:#079447;--red:#d92d20;--bg:#f2f6fc;--ink:#18345b;--muted:#687a95;--line:#dce6f4;--white:#fff;--shadow:0 5px 16px rgba(17,53,101,.11)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-header{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,#062b65,#0750a5 60%,#0870dc);color:#fff;padding:9px 8px;display:flex;align-items:center;gap:5px;box-shadow:0 3px 12px #082b5c30}
-header .hamb,header .homebtn,header .logoutbtn{flex:0 0 auto;border:0;background:#ffffff18;color:#fff;border-radius:8px;padding:6px 7px;font-size:17px}
-header .brand{min-width:0;flex:1;overflow:hidden}header .brand b{display:block;font-size:clamp(7px,2.55vw,21px);font-weight:800;line-height:1.12;white-space:nowrap;letter-spacing:-.45px;overflow:hidden;text-overflow:clip}header .brand small{display:block;font-size:9px;opacity:.86;margin-top:4px;letter-spacing:.2px;white-space:normal}
-#sync{display:block;width:max-content;max-width:100%;font-size:9px;color:#b8ffd0;background:transparent;border-radius:0;padding:2px 0 0;white-space:nowrap}
-main{max-width:980px;margin:auto;padding:14px 13px 90px}
-.hero{background:linear-gradient(135deg,#082957,#0750a5 62%,#0b70d8);color:white;border-radius:0 0 20px 20px;margin:-14px -13px 16px;padding:18px 16px 17px;box-shadow:var(--shadow)}
-.hero h2{margin:0 0 13px;font-size:19px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.stat{background:#ffffff17;border:1px solid #ffffff22;border-radius:13px;padding:12px 10px;min-width:0}.stat small{display:block;color:#d7e7ff;font-size:10px;margin-bottom:7px}.stat strong{font-size:18px;overflow-wrap:anywhere}.stat em{display:block;font-style:normal;font-size:10px;color:#d7e7ff;margin-top:4px}
-.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.tile{border:1px solid #e5ebf4;background:linear-gradient(145deg,#fff,#f6f9ff);border-radius:16px;min-height:116px;padding:13px 8px;box-shadow:0 4px 12px #123c7015;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px}
-.tile:active{transform:scale(.98)}.tile .ico{font-size:29px;color:var(--blue)}.tile b{font-size:14px;color:var(--navy);line-height:1.2}.tile small{font-size:10px;color:var(--muted)}
-.pagehead{display:flex;align-items:center;gap:9px;margin:4px 0 14px}.back,.home{border:0;background:#e2edfb;color:var(--blue);border-radius:10px;padding:9px 13px;font-size:20px}.pagehead h2{margin:0;flex:1;color:var(--navy);font-size:20px}
-.card{background:#fff;border:1px solid #edf1f7;border-radius:15px;padding:14px;margin:0 0 12px;box-shadow:var(--shadow)}
-.card h3{font-size:16px;color:var(--blue);margin:0 0 12px}.card h4{font-size:14px;color:var(--navy);margin:12px 0 8px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{min-width:0}.field.full{grid-column:1/-1}
-label{display:block;font-size:12px;font-weight:700;color:#536781;margin:0 0 5px}
-input,select,textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid #d5dfec;border-radius:10px;background:#fff;color:#1c3559;font-size:15px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#3983e4;box-shadow:0 0 0 3px #3983e41c}input[readonly]{background:#f0f5fc;color:#173f79;font-weight:700}
-textarea{min-height:75px;resize:vertical}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.btn{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:11px 15px;font-size:13px;font-weight:700;box-shadow:0 3px 7px #0b4d9d20}.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.light{background:#e8f1fc;color:var(--blue)}.btn.gray{background:#e9edf3;color:#314968}.btn.block{width:100%}
-.pillrow{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid #cddcf0;border-radius:999px;padding:9px 14px;background:#f5f8fd;color:var(--navy);font-weight:700}.pill.active{background:var(--blue);color:white}
-.tablewrap{overflow:auto;border:1px solid #edf1f7;border-radius:10px}table{width:100%;border-collapse:collapse;min-width:540px;font-size:12px}th,td{padding:10px 8px;border-bottom:1px solid #e8edf4;text-align:left;white-space:nowrap}th{background:#f0f5fc;color:#17447d;font-size:11px}tr:last-child td{border-bottom:0}.rowactions button{border:0;border-radius:7px;padding:6px 8px;margin-right:4px;background:#e7f0fc;color:var(--blue);font-size:11px;font-weight:700}.rowactions .del{background:#fff0ef;color:var(--red)}
-.note{font-size:11px;color:var(--muted);line-height:1.5;margin:8px 0}.empty{text-align:center;color:#8592a5;padding:20px;font-size:13px}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.summary .stat{background:#edf4fd;color:var(--ink);border:1px solid #dce8f8}.summary .stat small{color:#627997}.summary .stat strong{color:var(--blue)}
-.settings-list{display:flex;flex-direction:column;gap:9px}.setting-item{display:flex;align-items:center;gap:10px;text-align:left;width:100%;border:1px solid #dce7f8;background:linear-gradient(110deg,#fff,#f5f8fe);border-radius:13px;padding:13px 12px;box-shadow:0 3px 9px #123c7010}.setting-item .sico{font-size:22px;width:30px;text-align:center;color:var(--blue)}.setting-item .sbody{flex:1;min-width:0}.setting-item b{display:block;color:var(--navy);font-size:14px}.setting-item small{display:block;color:#71819a;font-size:10px;margin-top:4px}.setting-item .chev{font-size:20px;color:var(--blue)}
-.setting-actions{display:flex;gap:10px;margin-top:14px}.setting-actions .btn{flex:1;padding:13px}
-.footer{text-align:center;color:#8795a8;font-size:11px;padding:15px 0 5px}
-.drawer{position:fixed;inset:0;background:#071c3b88;z-index:40;display:none}.drawer.open{display:block}.drawerbox{height:100%;width:min(315px,88vw);overflow:auto;background:#fff;padding:16px}.drawerhead{background:linear-gradient(135deg,#062b65,#0750a5);color:#fff;padding:18px;border-radius:13px;margin-bottom:10px}.drawerhead b{display:block;font-size:14px}.drawerhead small{display:block;margin-top:6px;color:#d9e8ff}.navitem{display:block;width:100%;border:0;border-bottom:1px solid #edf1f6;background:white;color:var(--navy);text-align:left;padding:12px 7px;font-size:14px}.navitem span{display:inline-block;width:30px}
-.toast{position:fixed;z-index:60;bottom:75px;left:50%;transform:translateX(-50%);background:#142f56;color:#fff;border-radius:25px;padding:10px 16px;font-size:12px;display:none;max-width:90vw}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#063a7e;color:white;z-index:15;display:flex;align-items:center;justify-content:space-between;padding:9px 15px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -3px 10px #082b5c22}.bottom small{display:block;font-size:9px;color:#c7dcfb}.bottom b{font-size:12px}.bottom button{border:0;border-radius:50%;background:#ffffff20;color:white;width:38px;height:38px;font-size:20px}
-.login{max-width:430px;margin:35px auto}.login h2{color:var(--blue)}.hidden{display:none!important}
-@media(min-width:650px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.summary{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:390px){header{gap:6px;padding:10px 8px}header .hamb,header .homebtn,header .logoutbtn{padding:7px 8px;font-size:18px}header .brand b{font-size:clamp(14px,4.1vw,17px);letter-spacing:-.2px;white-space:normal}header .brand small{font-size:8px}#sync{font-size:9px}.grid{gap:8px}.tile{min-height:108px}.tile b{font-size:13px}}
-/* Milk Entry compact layout */
-.milk-entry-card{padding:10px}.milk-entry-card h3{margin-bottom:8px}.milk-entry-card .milk-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}.milk-entry-card .milk-stat{min-width:0;background:#edf4fd;border:1px solid #dce8f8;border-radius:9px;padding:7px 5px;text-align:center}.milk-entry-card .milk-stat small{display:block;font-size:9px;color:#627997;margin-bottom:3px}.milk-entry-card .milk-stat strong{display:block;font-size:14px;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.milk-entry-card .grid{gap:7px}.milk-entry-card label{font-size:10px;margin-bottom:3px}.milk-entry-card input,.milk-entry-card select{padding:8px 8px;font-size:13px;border-radius:8px}.milk-entry-card .actions{margin-top:9px}.milk-entry-card .btn{padding:9px 12px}.milk-recent-card{padding:9px}.milk-recent-card h3{font-size:14px;margin-bottom:7px}.milk-recent-wrap{overflow-x:auto;width:100%;border:1px solid #edf1f7;border-radius:8px}.milk-recent-table{width:100%;min-width:520px;border-collapse:collapse;font-size:10px}.milk-recent-table th,.milk-recent-table td{padding:5px 4px;white-space:nowrap;text-align:center}.milk-recent-table th{font-size:9px}.milk-recent-table .milk-actions{display:flex;gap:3px;justify-content:center}.milk-recent-table .milk-actions button{border:0;border-radius:5px;padding:4px 6px;font-size:9px;font-weight:700;background:#e7f0fc;color:var(--blue)}.milk-recent-table .milk-actions .del{background:#fff0ef;color:var(--red)}
-/* Reference-style Milk Entry screen */
-body[data-page="Milk Entry"]{background:#f2f5f3;color:#174b25}
-body[data-page="Milk Entry"] header{background:#176323;box-shadow:0 3px 12px #174b2520}
-body[data-page="Milk Entry"] .pagehead{margin:2px 0 10px}
-body[data-page="Milk Entry"] .pagehead h2{color:#176323}
-body[data-page="Milk Entry"] .milk-hero .milk-centre-name{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:clamp(18px,5.1vw,27px);font-weight:900;line-height:1.18;letter-spacing:.1px;margin:0 0 13px;white-space:normal}
-body[data-page="Milk Entry"] .milk-hero .milk-centre-name span{display:block}
-.milk-hero{background:#176323;color:#fff;margin:0 0 14px;padding:16px 14px;border-radius:0 0 15px 15px;box-shadow:0 4px 13px #174b2520}
-.milk-hero h2{font-size:clamp(20px,5.4vw,30px);line-height:1.12;margin:0 0 6px;font-weight:900;white-space:normal;letter-spacing:-.35px}
-.milk-hero p{font-size:14px;margin:0;opacity:.9}
-.milk-shift-badge{display:block;width:max-content;margin:0 0 7px auto;background:#ffffff25;padding:6px 10px;border-radius:12px;font-weight:700}
-.milk-entry-card{padding:16px;border-radius:18px;border:1px solid #e0e7e1;box-shadow:0 3px 12px #173d2410}
-.milk-entry-card h3{font-size:19px;color:#176323;margin:0 0 15px}
-.milk-entry-card .milk-summary{gap:9px;margin-bottom:17px}
-.milk-entry-card .milk-stat{background:#e9f6e9;border:1px solid #cce5ce;border-radius:15px;padding:13px 5px}
-.milk-entry-card .milk-stat small{font-size:11px;color:#657466}
-.milk-entry-card .milk-stat strong{font-size:clamp(17px,4.5vw,23px);color:#176323}
-.milk-entry-card .grid{gap:12px 10px}
-.milk-entry-card label{font-size:13px;color:#626862;margin-bottom:6px}
-.milk-entry-card input,.milk-entry-card select{padding:12px 11px;font-size:16px;border:1.5px solid #d4d8d4;border-radius:11px;min-height:48px;color:#202820}
-.milk-entry-card input[readonly]{background:#edf2ed;color:#176323}
-.milk-entry-card .actions{margin-top:16px}
-.milk-entry-card .btn{padding:15px 12px;font-size:16px;border-radius:13px;background:#176323}
-.milk-recent-card{padding:16px;border-radius:18px;border:1px solid #e0e7e1}
-.milk-recent-card h3{font-size:19px;color:#176323;margin-bottom:10px}
-.milk-recent-wrap{border-radius:10px}
-@media(max-width:420px){.milk-entry-card .milk-summary{gap:6px}.milk-entry-card .milk-stat{padding:10px 3px}.milk-entry-card .milk-stat small{font-size:9px}.milk-entry-card .grid{gap:10px 8px}.milk-entry-card input,.milk-entry-card select{font-size:15px;padding:11px 9px}}
-@media print{header,.bottom,.pagehead,.actions,.drawer,.toast,.no-print{display:none!important}body{background:#fff}main{padding:0;max-width:none}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f8f1;color:#183323;font:15px system-ui}
+header{background:linear-gradient(135deg,#14532d,#23834b);color:white;padding:22px 18px;border-radius:0 0 22px 22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{background:white;color:#14532d;border-radius:14px;padding:10px;font-size:28px}
+h1{font-size:23px;margin:0} header p{margin:4px 0}
+main{max-width:900px;margin:auto;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.card{background:white;border:1px solid #e2ebdf;border-radius:16px;padding:16px;margin:0;box-shadow:0 3px 12px #173d1810;min-width:0}
+/* Full-width sections; remaining features appear as grid tiles */
+main>.card:nth-child(1),main>.card:nth-child(2),main>.card:nth-child(3),main>.card:nth-child(4),main>.card:nth-child(5),main>.card:nth-child(10),main>.card:nth-child(13){grid-column:1/-1}
+h2{font-size:18px;margin:0 0 12px}
+label{display:block;font-weight:650;font-size:13px;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #cbd9c9;border-radius:10px;font:inherit;background:white;color:#183323}
+button{border:0;border-radius:11px;padding:12px;background:#14532d;color:white;font-weight:700;font-size:14px;cursor:pointer}
+.secondary{background:#e8f2e7;color:#14532d}.danger{background:#b91c1c}.gold{background:#eab308;color:#392d00}
+.wide{width:100%;margin-top:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.status{padding:11px;border-radius:10px;background:#edf7eb;color:#245a2c;margin:10px 0;font-weight:600;overflow-wrap:anywhere}
+.muted,.hint{font-size:13px;color:#647568}
+.weather-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.weather-box{background:#edf7eb;padding:13px;border-radius:12px}
+.weather-box strong{display:block;font-size:19px;margin-top:5px}
+.big-temp{font-size:34px;font-weight:800;color:#14532d}
+.alert{background:#fff1f0;color:#a11b16}
+.warning-card{border-left:5px solid #d97706}
+footer{text-align:center;padding:25px 10px;color:#647568;line-height:1.8}
+.creator{font-weight:800;color:#14532d}
+button:active{transform:scale(.98)}
+@media(max-width:400px){main{padding:10px;gap:9px}.card{padding:12px}.grid,.weather-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Health & smartwatch panel */
+#af-health{grid-column:1/-1;background:#f0faf2;border:2px solid #b7dfc2;border-radius:16px;padding:16px;color:#183323}
+#af-health .af-actions,#af-health .af-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#af-health .af-stat{background:#fff;border-radius:12px;padding:12px;text-align:center}
+#af-health .af-stat strong{display:block;font-size:22px;color:#14532d;margin-top:5px}
+#af-health button{border:0;border-radius:10px;padding:12px;background:#14532d;color:white;font-weight:700;width:100%;margin:5px 0}
+#af-health button.af-secondary{background:#e8f2e7;color:#14532d}
+#af-health button.af-danger{background:#b91c1c}
+#af-health .af-status{padding:11px;background:#fff;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
+#af-health .af-note{font-size:12px;line-height:1.5;color:#5b6b60}
+
+/* AGRI FRIEND Premium Green dashboard skin */
+body{background:linear-gradient(180deg,#e8f6e9 0%,#f7fbf5 42%,#e5f2e3 100%);color:#123c27;font-family:system-ui,"Noto Sans Telugu",sans-serif}
+.hero{background:radial-gradient(circle at 85% 15%,#70c84d 0,transparent 28%),linear-gradient(125deg,#063b25,#08743c 55%,#15934c);padding:20px 17px 16px;border-radius:0 0 28px 28px;box-shadow:0 8px 24px #064b2a35;overflow:hidden}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.hero .brand{gap:12px}.hero .logo{border-radius:18px;background:linear-gradient(145deg,#fff,#d9f6ce);box-shadow:0 5px 15px #002d1a55;font-size:30px}.hero h1{font-size:clamp(25px,6vw,36px);letter-spacing:.4px;text-shadow:0 3px 5px #002b1c66}.hero h1 span{color:#ffdf4e}.hero p{font-weight:700}.hero small{font-size:10px;letter-spacing:1.2px;color:#c9f7d1}.hero-mark{font-size:55px;filter:drop-shadow(0 5px 5px #002b1c66)}.hero-ribbon{margin:15px auto 0;text-align:center;max-width:360px;background:linear-gradient(90deg,#e8ffb5,#fff3a5);color:#245322;border-radius:30px;padding:8px 12px;font-weight:900;box-shadow:0 3px 9px #002b1c33}
+.quick-grid{max-width:900px;margin:14px auto 0;padding:0 13px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.quick-grid a{min-width:0;text-decoration:none;color:#12452b;background:linear-gradient(150deg,#fff,#e6f8e6);border:1px solid #a9d9ad;border-radius:15px;padding:11px 4px;text-align:center;box-shadow:0 4px 10px #174e2520;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:22px}.quick-grid b{font-size:11px;line-height:1.15}.quick-grid small{font-size:10px;color:#477553;line-height:1.2}.quick-grid a:active{transform:scale(.97)}
+main{padding:13px;gap:13px}.card,#af-health{border:1px solid #c8e5ca;border-radius:20px;background:linear-gradient(155deg,#fff,#f3fbf1);box-shadow:0 5px 16px #164d2414;padding:17px}.card h2,#af-health h2{color:#125c32;font-size:18px;font-weight:850}.card p{line-height:1.55}.feature-card{scroll-margin-top:12px}.card.warning-card{border:1px solid #f4c7a1;border-left:5px solid #e48b23;background:linear-gradient(145deg,#fff,#fff8ed)}button{border-radius:13px;background:linear-gradient(135deg,#0b7138,#159c50);box-shadow:0 3px 8px #0b572a2b;min-height:44px}button.secondary{background:#e1f2e2;color:#14532d;box-shadow:none;border:1px solid #b8d9bd}button.danger{background:linear-gradient(135deg,#b91c1c,#ef4444);color:white}.gold{background:linear-gradient(135deg,#f4b323,#f8d75b);color:#4c3500}.status{border:1px solid #d2e9d2;background:#edf8ed;border-radius:13px}.weather-box{border:1px solid #d2e8d3;border-radius:14px}.big-temp{color:#08753c}.portal{display:block;text-align:center;text-decoration:none;color:#14532d;background:linear-gradient(145deg,#eaffdf,#c7edc4);border:1px solid #9bce9f;padding:14px 8px;border-radius:13px;font-weight:850}.portal small{font-weight:600}.contact-list{display:grid;gap:8px;margin-top:12px}.contact-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#edf8ed;border:1px solid #d1e7d2;border-radius:12px;padding:10px}.contact-row span{font-size:13px;overflow-wrap:anywhere}.contact-row button{min-height:34px;padding:7px 10px;font-size:12px}.market-card{border-top:4px solid #15934c}#cameraPreview{width:100%;max-height:320px;background:#102318;border-radius:14px;margin:10px 0;object-fit:cover}footer{background:#073f27;color:#dff6df;margin-top:15px}.creator{color:#fff}.hint{line-height:1.5}
+@media(max-width:380px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-mark{font-size:42px}.card{padding:13px}}
+@media(min-width:700px){.quick-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
-<header>
- <button class="hamb" id="openDrawer" aria-label="Menu">☰</button>
- <div class="brand"><b>🙏 SRI PRASANNANJANEYA SWAMI MILK CENTER</b><span id="sync">Connecting…</span><small>DAIRY MANAGEMENT SYSTEM · Created by Suresh Krishna</small></div>
- <button class="homebtn" id="homeBtn" aria-label="Home">⌂</button>
- <button class="logoutbtn" id="logoutBtn" aria-label="Logout" title="Logout">⇥</button>
-</header>
-<div id="login" class="card login">
- <h2>Login</h2>
- <div class="field"><label>Email ID</label><input id="email" type="email" autocomplete="username" placeholder="Enter Firebase email"></div>
- <div class="field" style="margin-top:10px"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password"></div>
- <div class="actions"><button class="btn block" id="loginBtn">Login</button></div>
- <p id="loginMsg" class="note"></p>
+<header class="hero"><div class="hero-top"><div class="brand"><div class="logo">🌱</div><div><h1>AGRI <span>FRIEND</span></h1><p id="tagline">రైతుకు తోడు… రైతు ప్రాణానికి రక్షణ</p><small>SMART FARMING · FARMER SAFETY</small></div></div><div class="hero-mark">🌾</div></div><div class="hero-ribbon">🌿 రైతు బలం – దేశం బలం 🌿</div></header>
+<nav class="quick-grid" aria-label="App shortcuts">
+<a href="#marketCard">📈<b>Market Rates</b><small>మార్కెట్ ధరలు</small></a><a href="#weatherCard">🌦️<b>Weather</b><small>వాతావరణం</small></a><a href="#earthquakeCard">🌍<b>Earthquake</b><small>భూకంపం</small></a><a href="#pesticideCard">☠️<b>Pesticide</b><small>మందు ప్రమాదం</small></a>
+<a href="#snakeCard">🐍<b>Snake Alert</b><small>పాము హెచ్చరిక</small></a><a href="#electricCard">⚡<b>Electricity</b><small>విద్యుత్ ప్రమాదం</small></a><a href="#healthCard">❤️<b>Health</b><small>ఆరోగ్యం</small></a><a href="#sosCard">🆘<b>Emergency SOS</b><small>అత్యవసర సహాయం</small></a>
+<a href="#familyCard">👨‍👩‍👧<b>Family & Farmers</b><small>కుటుంబం & రైతులు</small></a><a href="#locationCard">📍<b>Live Location</b><small>ప్రస్తుత ప్రదేశం</small></a>
+</nav>
+
+<main>
+<div class="card"><h2 id="languageTitle">భాష ఎంచుకోండి</h2><select id="language"><option value="te">తెలుగు</option><option value="en">English</option></select></div>
+<div class="card"><h2 id="clockTitle">📅 తేదీ & సమయం</h2><div class="status" id="clock">--</div></div>
+
+<div class="card" id="profileCard">
+<h2 id="welcome">రైతుకు స్వాగతం</h2>
+<label id="accountLabel">ఖాతా రకం</label>
+<select id="account"><option value="Farmer" id="farmerOption">రైతు</option><option value="Family" id="familyOption">కుటుంబ సభ్యులు</option></select>
+<label id="nameLabel">పేరు</label><input id="personName" placeholder="మీ పేరు నమోదు చేయండి">
+<label id="phoneLabel">అత్యవసర సంప్రదింపు ఫోన్ నంబర్</label><input id="emergencyPhone" type="tel" placeholder="ఫోన్ నంబర్">
+<button class="wide" id="saveProfile">వివరాలు సేవ్ చేయండి</button>
 </div>
-<main id="app" class="hidden"></main>
-<div class="bottom"><div><small>APP STATUS</small><b id="bottomStatus">Ready</b></div><button id="refreshBtn" aria-label="Refresh">⟳</button></div>
-<div class="drawer" id="drawer"><div class="drawerbox"><div class="drawerhead"><b>🙏 SRI PRASANNANJANEYA SWAMI MILK CENTER</b><small>Milk Management App</small></div><div id="drawerItems"></div><p class="note">Created by <b>Suresh Krishna</b></p></div></div>
-<div class="toast" id="toast"></div>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,onSnapshot,setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyCpj6qKfKUlqoV9VpimLCSVGgE3F-SnC3Q",
- authDomain:"sri-prasanna-dairy-a692d.firebaseapp.com",
- projectId:"sri-prasanna-dairy-a692d",
- storageBucket:"sri-prasanna-dairy-a692d.firebasestorage.app",
- messagingSenderId:"506733194934",
- appId:"1:506733194934:web:8120e5de51ef629edf4017"
-};
-const fb=initializeApp(firebaseConfig),auth=getAuth(fb),firestore=getFirestore(fb),dataRef=doc(firestore,"dairyData","main");
+<div class="card feature-card" id="weatherCard">
+<h2 id="weatherTitle">🌦️ నా ప్రదేశం వాతావరణం</h2>
+<div class="status" id="placeName">మీ ప్రదేశం తెలుసుకోవడానికి బటన్ నొక్కండి.</div>
+<div class="big-temp" id="temperature">--°C</div>
+<p id="weatherDescription" class="muted">వాతావరణ సమాచారం కోసం GPS అవసరం.</p>
+<div class="weather-grid">
+<div class="weather-box"><span id="rainLabel">🌧️ వర్షం అవకాశం</span><strong id="rainChance">--%</strong></div>
+<div class="weather-box"><span id="humidityLabel">💧 తేమ</span><strong id="humidity">--%</strong></div>
+<div class="weather-box"><span id="windLabel">💨 గాలి వేగం</span><strong id="wind">-- km/h</strong></div>
+<div class="weather-box"><span id="thunderLabel">⚡ పిడుగుల సమాచారం</span><strong id="thunder">--</strong></div>
+</div>
+<div class="status" id="weatherAlert">వాతావరణ సమాచారం ఇక్కడ కనిపిస్తుంది.</div>
+<button class="wide" id="refreshWeather">📍 నా ప్రస్తుత ఊరు & వాతావరణం తెలుసుకోండి</button>
+<p class="hint" id="weatherHint">మీరు ఊరు మారినప్పుడు GPS ద్వారా కొత్త ప్రదేశం తెలుసుకోవచ్చు.</p>
+</div>
+
+<div class="card feature-card" id="earthquakeCard">
+<h2 id="earthquakeTitle">🌍 భూకంప సమాచారం</h2>
+<div class="status" id="earthquakeStatus">భూకంప సమాచారం లోడ్ అవుతోంది...</div>
+<div id="earthquakeList" class="muted"></div>
+<button class="wide secondary" id="refreshEarthquake">భూకంప సమాచారం మళ్లీ చూడండి</button>
+<p class="hint" id="earthquakeHint">USGS అందించే ఇటీవలి భూకంప సమాచారం. ఇది అధికారిక అత్యవసర హెచ్చరిక సేవ కాదు.</p>
+</div>
+
+<div class="card">
+<h2 id="safetyTitle">భద్రతా విధానం</h2>
+<div class="grid"><button id="manualBtn">మాన్యువల్ భద్రత</button><button class="secondary" id="autoBtn">GPS విధానం</button></div>
+<div class="status" id="modeStatus">మాన్యువల్ భద్రత విధానం ప్రారంభమైంది.</div>
+<p class="hint" id="modeHint">GPS ద్వారా ప్రదేశాన్ని తెలుసుకోవచ్చు. ప్రమాదాలను యాప్ స్వయంగా గుర్తించదు.</p>
+</div>
+
+<div class="card warning-card feature-card" id="electricCard">
+<h2 id="electricTitle">⚡ విద్యుత్ ప్రమాద హెచ్చరిక</h2>
+<p id="electricInfo">పడిపోయిన విద్యుత్ తీగలు, తెగిన వైర్లు మరియు తడి విద్యుత్ పరికరాలకు దూరంగా ఉండండి.</p>
+<button class="wide danger" id="electricBtn">⚡ విద్యుత్ ప్రమాద హెచ్చరిక</button>
+</div>
+
+<div class="card warning-card feature-card" id="snakeCard">
+<h2 id="snakeTitle">🐍 పాము ప్రమాద హెచ్చరిక</h2>
+<p id="snakeInfo">పొలాల్లో, గడ్డి మరియు రాళ్ల దగ్గర జాగ్రత్తగా ఉండండి. పామును తాకవద్దు.</p>
+<button class="wide gold" id="snakeBtn">🐍 పాము జాగ్రత్త హెచ్చరిక</button>
+</div>
+
+<div class="card feature-card" id="sosCard">
+<h2 id="sosTitle">🆘 SOS అత్యవసర సహాయం</h2>
+<p class="muted" id="sosInfo">మీరు సేవ్ చేసిన సంప్రదింపు నంబర్‌కు మీ ప్రదేశంతో SMS సిద్ధం అవుతుంది.</p>
+<button class="wide danger" id="sosBtn">🆘 SOS SMS పంపండి</button>
+<p class="hint" id="sosHint">SMS యాప్ తెరుచుకుంటుంది. సందేశం పంపడానికి మీరు Send నొక్కాలి.</p>
+</div>
+
+<div class="card feature-card" id="locationCard">
+<h2 id="locationTitle">ప్రదేశ సమాచారం</h2>
+<div class="status" id="gpsStatus">ప్రదేశం ఇంకా తెలుసుకోలేదు</div>
+<div class="grid"><button class="secondary" id="locBtn">నా ప్రదేశం తెలుసుకోండి</button><button class="secondary" id="shareBtn">ప్రదేశం షేర్ చేయండి</button></div>
+<p class="hint" id="coords">GPS వివరాలు ఇక్కడ కనిపిస్తాయి.</p>
+</div>
+
+<div class="card">
+<h2 id="shareAppTitle">📲 AGRI FRIEND యాప్ షేర్ చేయండి</h2>
+<p id="shareAppInfo">ఈ యాప్ లింక్‌ను మీ స్నేహితులు, రైతులు మరియు కుటుంబ సభ్యులతో పంచుకోండి.</p>
+<button class="wide" id="shareAppBtn">📲 యాప్ షేర్ చేయండి</button>
+<button class="wide secondary" id="copyAppBtn">యాప్ లింక్ కాపీ చేయండి</button>
+</div>
+
+<section id="healthCard" class="feature-card">
+  <h2>❤️ HEALTH & UNIVERSAL SMARTWATCH</h2>
+  <p class="af-note">Bluetooth LE ద్వారా మద్దతున్న Smartwatchలను వెతుకుతుంది. ప్రతి వాచ్ అన్ని వివరాలను పంచుకోదు.</p>
+  <div class="af-actions">
+    <button id="af-watch-connect">⌚ Find / Connect Watch</button>
+    <button class="af-secondary" id="af-watch-disconnect">Disconnect</button>
+  </div>
+  <div class="af-status" id="af-watch-status">Watch not connected</div>
+  <div class="af-stats">
+    <div class="af-stat">Heart Rate<strong id="af-hr">--</strong><small>BPM</small></div>
+    <div class="af-stat">SpO₂<strong id="af-o2">--</strong><small>%</small></div>
+    <div class="af-stat">Blood Pressure<strong id="af-bp">--</strong><small>mmHg</small></div>
+    <div class="af-stat">Battery<strong id="af-battery">--</strong><small>%</small></div>
+  </div>
+  <p class="af-note">ECG ఈ సాధారణ Bluetooth కోడ్ ద్వారా చదవబడదు. BP/SpO₂ కూడా వాచ్ ప్రామాణిక Bluetooth సేవలను అందిస్తేనే వస్తాయి. “Not shared” అంటే వాచ్ ఆ డేటాను ఈ యాప్‌కు ఇవ్వడం లేదు.</p>
+  <hr>
+  <h3>📱 Phone Fall Alert</h3>
+  <p class="af-note">ఫోన్ మీ దగ్గర ఉన్నప్పుడు, యాప్ తెరిచి ఉన్నప్పుడు మాత్రమే కదలికలను గమనిస్తుంది. అనుమానాస్పద కదలిక వచ్చినప్పుడు SOSకి ముందు నిర్ధారణ అడుగుతుంది.</p>
+  <div class="af-actions">
+    <button id="af-fall-on">Enable Fall Detection</button>
+    <button class="af-secondary" id="af-fall-off">Stop Monitoring</button>
+  </div>
+  <div class="af-status" id="af-fall-status">Fall detection is off</div>
+  <button class="af-danger" id="af-health-sos">🆘 HEALTH SOS SMS</button>
+  <p class="af-note">ఇది వైద్య పరికరం కాదు. పడిపోవడాన్ని తప్పుగా గుర్తించవచ్చు లేదా గుర్తించకపోవచ్చు. BP తగ్గడం లేదా గుండెపోటును ఫోన్/వాచ్ ఖచ్చితంగా ముందుగా గుర్తించలేవు.</p>
+</section>
+
+
+<div class="card feature-card market-card" id="marketCard">
+<h2>📈 Today Market Rates · నేటి మార్కెట్ ధరలు</h2>
+<p>రాష్ట్రం, జిల్లా, మార్కెట్ మరియు పంటను ఎంచుకుని తాజా ధరలను అధికారిక వెబ్‌సైట్లలో చూడండి. ధరలు మార్కెట్‌ వారీగా మారుతాయి.</p>
+<div class="grid"><a class="portal" href="https://agmarknet.gov.in/" target="_blank" rel="noopener">🌾 AGMARKNET<br><small>Daily mandi prices</small></a><a class="portal" href="https://www.enam.gov.in/" target="_blank" rel="noopener">🏪 e-NAM<br><small>National agriculture market</small></a></div>
+<p class="hint">గమనిక: ఈ వెర్షన్‌లో ధరలు ప్రత్యక్షంగా యాప్‌లోకి దిగుమతి కావు; అధికారిక పోర్టల్‌లో తాజా రేట్లు చూడండి.</p>
+</div>
+<div class="card feature-card" id="familyCard">
+<h2>👨‍👩‍👧‍👦 Family & Nearby Farmers · కుటుంబం & దగ్గరి రైతులు</h2>
+<p class="hint">SOS / ప్రమాద సమాచారం కోసం సంప్రదింపు వివరాలు ఈ ఫోన్‌లోనే సేవ్ అవుతాయి.</p>
+<label>పేరు / Name</label><input id="contactName" placeholder="ఉదా: కుటుంబ సభ్యుడు / రైతు పేరు">
+<label>ఫోన్ నంబర్ / Phone</label><input id="contactPhone" type="tel" inputmode="tel" placeholder="10 అంకెల మొబైల్ నంబర్">
+<label>సంబంధం / Type</label><select id="contactType"><option value="Family">కుటుంబ సభ్యులు / Family</option><option value="Nearby Farmer">దగ్గరి రైతు / Nearby Farmer</option></select>
+<button class="wide" id="addContact">＋ Contact జోడించండి</button><div id="contactList" class="contact-list"></div>
+<button class="wide danger" id="sendGroupAlert">🆘 కుటుంబం & రైతులకు SOS అలర్ట్ సిద్ధం చేయండి</button>
+<p class="hint">SMS యాప్ తెరుచుకున్నప్పుడు పంపే ముందు నంబర్లు, సందేశం సరిచూసి Send నొక్కండి. ఆటోమేటిక్ బ్యాక్‌గ్రౌండ్ అలర్ట్‌కు సర్వర్ / పుష్ నోటిఫికేషన్ అవసరం.</p>
+</div>
+<div class="card feature-card warning-card" id="pesticideCard">
+<h2>☠️ Pesticide Danger · పురుగుల మందు ప్రమాదం</h2>
+<p>పురుగుల మందు తాగినట్లు లేదా విషవాయువు ప్రమాదం ఉన్నట్లు అనుమానం వస్తే వెంటనే ఈ బటన్ నొక్కి కుటుంబ సభ్యులు, దగ్గరి రైతులకు సమాచారం పంపడానికి SMS సిద్ధం చేయండి.</p>
+<button class="wide danger" id="pesticideBtn">🚨 PESTICIDE EMERGENCY ALERT</button>
+<p class="hint">ముఖ్యం: సాధారణ మొబైల్‌లో వాసన గుర్తించే సెన్సార్ లేదు. ఈ బటన్ మందు తాగడాన్ని గుర్తించదు; ప్రత్యేక కెమికల్ సెన్సార్, బ్యాక్‌ఎండ్ లేకుండా ఆటో అలర్ట్ సాధ్యం కాదు. అనుమానిత విషప్రయోగంలో వెంటనే వైద్య సహాయం పొందండి.</p>
+</div>
+<div class="card feature-card" id="cameraCard">
+<h2>📷 Snake / Hazard Camera · కెమెరా</h2>
+<p>కెమెరాతో పరిసరాలను మీరు స్వయంగా పరిశీలించవచ్చు. ఇది పామును ఆటోమేటిక్‌గా గుర్తించదు.</p>
+<video id="cameraPreview" playsinline autoplay muted hidden></video>
+<div class="grid"><button id="cameraStart">📷 కెమెరా తెరవండి</button><button class="secondary" id="cameraStop">కెమెరా ఆపండి</button></div>
+<p class="hint">పాము కనిపిస్తే దగ్గరకు వెళ్లకండి. సురక్షిత దూరం పాటించండి.</p>
+</div>
+
+<div class="card">
+<h2 id="toolsTitle">భద్రతా సాధనాలు</h2>
+<div class="grid"><button class="secondary" id="vibrateBtn">📳 వైబ్రేషన్ పరీక్ష</button><button class="gold" id="demoBtn">⚠ డెమో హెచ్చరిక</button></div>
+<div class="status" id="alertBox" hidden></div>
+</div>
+
+<div class="card">
+<h2 id="guidanceTitle">ముఖ్యమైన భద్రతా సూచనలు</h2>
+<ul id="guidance"><li>పడిపోయిన విద్యుత్ తీగలకు దూరంగా ఉండండి.</li><li>పాములను తాకవద్దు, చంపడానికి ప్రయత్నించవద్దు.</li><li>పిడుగులు పడుతున్నప్పుడు ఇంటి లోపల ఉండండి.</li><li>ఒంటరిగా పనిచేసేటప్పుడు కుటుంబ సభ్యులకు తెలియజేయండి.</li></ul>
+<p class="hint" id="disclaimer">ఈ యాప్ భద్రతా సహాయకం మాత్రమే. నిజమైన ప్రమాదాలను స్వయంగా గుర్తించదు.</p>
+</div>
+</main>
+
+<footer>AGRI FRIEND · 🌱<div class="creator">Created &amp; Developed by<br>KOPPOLU SURESH KRISHNA</div></footer>
+
+<script>
 const $=id=>document.getElementById(id);
-const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
-const money=n=>"₹"+(Number(n)||0).toFixed(2);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const idgen=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
-let data={farmers:[],entries:[],payments:[],loans:[],purchases:[],sales:[],bills:[],customers:[],products:[],transactions:[],settings:{rateFactor:7.7,centreName:"SRI PRASANNANJANEYA SWAMI MILK CENTER",address:"",language:"English",dateFormat:"DD/MM/YYYY",appearance:"Light",financialYear:"2026-2027",defaultBillType:"Cash",currency:"₹",notifications:true,autoBackup:false,backupFrequency:"Daily",allowMultiEntry:true,skipEntry:false,cashEntry:true,bonus:0,penalty:0,billingDuration:10,tableFontSize:"Normal",showColumns:["Date","Shift","Farmer ID","Farmer Name","Quantity","Fat","SNF","Rate","Amount"],smsEnabled:false,smsMethod:"Default",printerEnabled:false,printSize:"A4",customerBillBalance:"Show Balance"}};
-let ready=false,hasLoaded=false,unsubscribe=null,saveQueue=Promise.resolve(),currentPage="Dashboard",editingFarmerId="",editingMilkEntryId="",editingCustomerId="",editingProductId="",editingSetting=null,settingsDraft=null;
-const menus=[
- ["Dashboard","▦","Overview and daily totals"],
- ["Farmers","♙","Farmer registration and list"],
- ["Milk Entry","🥛","Morning and evening collection"],
- ["Milk Records","▤","Farmer-wise milk records"],
- ["Payments","₹","Farmer payments"],
- ["Bills","▧","Farmer bills and statements"],
- ["Customers","♧","Customer details"],
- ["Products","▣","Products and stock"],
- ["Reports","▥","Daily and date-wise reports"],
- ["Settings","⚙","App configuration"],
- ["Purchases","🛒","Milk purchase entries"],
- ["Sales","🧾","Milk and product sales"],
- ["Bill History","▤","Previous farmer bills"],
- ["Transactions","⇄","All money transactions"],
- ["Pay / Receive","₹","Farmer pay and receive"],
- ["Advance and Loans","↗","Farmer advance and loan"],
- ["Backup & Restore","☁","Download or restore dairy data"]
-];
-const settingItems=[
- ["General Settings","⚙","Language · Date format"],
- ["Appearance","◐","Light, Dark or System"],
- ["Dairy Account Settings","♟","Dairy name · Address"],
- ["Milk Add Entry Settings","＋","Allow multi entry · Skip entry · Cash entry"],
- ["Milk Rate Settings","％","Fat settings · Rate settings · Fat SNF settings"],
- ["Bonus and Penalty Setup","▣","Bonus · Penalty"],
- ["Billing Preferences","▤","Billing duration · Table date"],
- ["Table Configuration","▦","Table font size · Show/hide columns"],
- ["SMS Notifications","SMS","Enable send SMS · SMS send method"],
- ["Printer Settings","▣","Enable/disable printing · Print slip size"],
- ["Customer App Customization","▣","Customer app bill balance type"],
- ["Sync and Updates","☁","Auto sync · Check update"],
- ["Sub Accounts","♟","Staff logins and permissions"],
- ["Export Data (Local)","⇩","Save a copy of your data on this phone"]
-];
-function toast(s){const e=$("toast");e.textContent=s;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2300)}
-function setStatus(s){$("sync").textContent=s;$("bottomStatus").textContent=s}
-function normalize(d){return {...data,...d,
- farmers:Array.isArray(d.farmers)?d.farmers:[],
- entries:Array.isArray(d.entries)?d.entries:[],
- payments:Array.isArray(d.payments)?d.payments:[],
- loans:Array.isArray(d.loans)?d.loans:[],
- purchases:Array.isArray(d.purchases)?d.purchases:[],
- sales:Array.isArray(d.sales)?d.sales:[],
- bills:Array.isArray(d.bills)?d.bills:[],
- customers:Array.isArray(d.customers)?d.customers:[],
- products:Array.isArray(d.products)?d.products:[],
- transactions:Array.isArray(d.transactions)?d.transactions:[],
- settings:{...data.settings,...(d.settings||{})}
-}}
-function farmerById(id){return data.farmers.find(f=>String(f.id).trim().toLowerCase()===String(id||"").trim().toLowerCase())}
-function nextFarmerId(){const nums=data.farmers.map(f=>Number(f.id)).filter(n=>Number.isInteger(n)&&n>0);return String((nums.length?Math.max(...nums):0)+1)}
-function farmerName(id){return farmerById(id)?.name||"Unknown"}
-function save(){
- if(!ready)return Promise.reject(new Error("Cloud data is not ready yet"));
- const snapshot={...data,farmers:data.farmers,entries:data.entries,payments:data.payments,loans:data.loans,purchases:data.purchases,sales:data.sales,bills:data.bills,customers:data.customers,products:data.products,transactions:data.transactions,settings:data.settings,updatedAt:new Date().toISOString()};
- saveQueue=saveQueue.catch(()=>{}).then(async()=>{setStatus("Saving…");await setDoc(dataRef,snapshot);setStatus("🟢 Firebase Synced")}).catch(e=>{setStatus("Save error");alert("Could not save: "+e.message);throw e});
- return saveQueue
+const words={
+te:{
+tagline:"రైతుకు తోడు… రైతు ప్రాణానికి రక్షణ",languageTitle:"భాష ఎంచుకోండి",clockTitle:"📅 తేదీ & సమయం",
+welcome:"రైతుకు స్వాగతం",accountLabel:"ఖాతా రకం",farmer:"రైతు",family:"కుటుంబ సభ్యులు",
+nameLabel:"పేరు",namePlaceholder:"మీ పేరు నమోదు చేయండి",phoneLabel:"అత్యవసర సంప్రదింపు ఫోన్ నంబర్",phonePlaceholder:"ఫోన్ నంబర్",
+save:"వివరాలు సేవ్ చేయండి",saved:"వివరాలు సేవ్ అయ్యాయి.",weatherTitle:"🌦️ నా ప్రదేశం వాతావరణం",
+rainLabel:"🌧️ వర్షం అవకాశం",humidityLabel:"💧 తేమ",windLabel:"💨 గాలి వేగం",thunderLabel:"⚡ పిడుగుల సమాచారం",
+refreshWeather:"📍 నా ప్రస్తుత ఊరు & వాతావరణం తెలుసుకోండి",weatherHint:"ఊరు మారినప్పుడు GPS ద్వారా కొత్త ప్రదేశం తెలుసుకోవచ్చు.",
+weatherLoading:"వాతావరణ సమాచారం తెస్తోంది...",weatherError:"వాతావరణ సమాచారం అందుబాటులో లేదు. ఇంటర్నెట్ తనిఖీ చేయండి.",
+weatherAlert:"ప్రస్తుత సమాచారం ప్రకారం ప్రత్యేక హెచ్చరిక లేదు.",rainAlert:"వర్షం పడే అవకాశం ఉంది. జాగ్రత్తగా ఉండండి.",
+stormAlert:"⚠️ ఉరుములు / పిడుగుల సూచన ఉంది. సురక్షితమైన భవనంలో ఉండండి.",
+earthquakeTitle:"🌍 భూకంప సమాచారం",earthquakeLoading:"భూకంప సమాచారం లోడ్ అవుతోంది...",
+earthquakeNone:"ఇటీవలి భూకంప సమాచారం అందుబాటులో లేదు.",earthquakeError:"భూకంప సమాచారం పొందలేకపోయాం.",
+earthquakeRefresh:"భూకంప సమాచారం మళ్లీ చూడండి",earthquakeHint:"USGS అందించే ఇటీవలి భూకంప సమాచారం. ఇది అధికారిక అత్యవసర హెచ్చరిక సేవ కాదు.",
+safetyTitle:"భద్రతా విధానం",manual:"మాన్యువల్ భద్రత",auto:"GPS విధానం",manualStatus:"మాన్యువల్ భద్రత విధానం ప్రారంభమైంది.",
+autoStatus:"GPS విధానం ప్రారంభమైంది.",modeHint:"GPS ద్వారా ప్రదేశాన్ని తెలుసుకోవచ్చు. ప్రమాదాలను యాప్ స్వయంగా గుర్తించదు.",
+electricTitle:"⚡ విద్యుత్ ప్రమాద హెచ్చరిక",electricInfo:"పడిపోయిన విద్యుత్ తీగలు, తెగిన వైర్లు మరియు తడి విద్యుత్ పరికరాలకు దూరంగా ఉండండి.",
+electricBtn:"⚡ విద్యుత్ ప్రమాద హెచ్చరిక",electricAlert:"⚠️ విద్యుత్ ప్రమాదం ఉండవచ్చు. విద్యుత్ తీగలను తాకవద్దు. సురక్షిత దూరంలో ఉండండి.",
+snakeTitle:"🐍 పాము ప్రమాద హెచ్చరిక",snakeInfo:"పొలాల్లో, గడ్డి మరియు రాళ్ల దగ్గర జాగ్రత్తగా ఉండండి. పామును తాకవద్దు.",
+snakeBtn:"🐍 పాము జాగ్రత్త హెచ్చరిక",snakeAlert:"⚠️ పాము కనిపిస్తే దూరంగా వెళ్లండి. పట్టుకోవడానికి లేదా చంపడానికి ప్రయత్నించవద్దు.",
+sosTitle:"🆘 SOS అత్యవసర సహాయం",sosInfo:"మీరు సేవ్ చేసిన సంప్రదింపు నంబర్‌కు మీ ప్రదేశంతో SMS సిద్ధం అవుతుంది.",
+sos:"🆘 SOS SMS పంపండి",sosHint:"SMS యాప్ తెరుచుకుంటుంది. సందేశం పంపడానికి మీరు Send నొక్కాలి.",
+enterPhone:"ముందుగా సంప్రదింపు ఫోన్ నంబర్ నమోదు చేయండి.",getFirst:"ముందుగా మీ ప్రదేశాన్ని తెలుసుకోండి.",
+locationTitle:"ప్రదేశ సమాచారం",notLocated:"ప్రదేశం ఇంకా తెలుసుకోలేదు",getting:"ప్రదేశం తెలుసుకుంటోంది...",located:"ప్రదేశం లభించింది",
+locationError:"ప్రదేశం లభించలేదు: ",coordinates:"అక్షాంశం",longitude:"రేఖాంశం",getLocation:"నా ప్రదేశం తెలుసుకోండి",
+share:"ప్రదేశం షేర్ చేయండి",coords:"GPS వివరాలు ఇక్కడ కనిపిస్తాయి.",
+shareAppTitle:"📲 AGRI FRIEND యాప్ షేర్ చేయండి",shareAppInfo:"ఈ యాప్ లింక్‌ను మీ స్నేహితులు, రైతులు మరియు కుటుంబ సభ్యులతో పంచుకోండి.",
+shareApp:"📲 యాప్ షేర్ చేయండి",copyApp:"యాప్ లింక్ కాపీ చేయండి",copied:"యాప్ లింక్ కాపీ అయింది.",
+toolsTitle:"భద్రతా సాధనాలు",vibrate:"📳 వైబ్రేషన్ పరీక్ష",demo:"⚠ డెమో హెచ్చరిక",vibrated:"వైబ్రేషన్ పరీక్ష పూర్తయింది.",
+noVibrate:"ఈ ఫోన్‌లో వైబ్రేషన్ అందుబాటులో లేదు.",demoAlert:"డెమో హెచ్చరిక: జాగ్రత్తగా ఉండండి. ఇది నిజమైన ప్రమాద గుర్తింపు కాదు.",
+guidanceTitle:"ముఖ్యమైన భద్రతా సూచనలు",guidance:["పడిపోయిన విద్యుత్ తీగలకు దూరంగా ఉండండి.","పాములను తాకవద్దు, చంపడానికి ప్రయత్నించవద్దు.","పిడుగులు పడుతున్నప్పుడు ఇంటి లోపల ఉండండి.","ఒంటరిగా పనిచేసేటప్పుడు కుటుంబ సభ్యులకు తెలియజేయండి."],
+disclaimer:"ఈ యాప్ భద్రతా సహాయకం మాత్రమే. విద్యుత్ ప్రమాదాలు లేదా పాములను స్వయంగా గుర్తించదు."
+},
+en:{
+tagline:"Your Farming Safety Companion",languageTitle:"Choose Language",clockTitle:"📅 Date & Time",
+welcome:"Welcome, Farmer",accountLabel:"Account Type",farmer:"Farmer",family:"Family",nameLabel:"Name",
+namePlaceholder:"Enter your name",phoneLabel:"Emergency Contact Phone Number",phonePlaceholder:"Phone number",
+save:"Save Details",saved:"Details saved.",weatherTitle:"🌦️ Weather at My Location",
+rainLabel:"🌧️ Rain chance",humidityLabel:"💧 Humidity",windLabel:"💨 Wind speed",thunderLabel:"⚡ Lightning information",
+refreshWeather:"📍 Find My Village & Weather",weatherHint:"GPS can update your location when you travel.",
+weatherLoading:"Loading weather information...",weatherError:"Weather unavailable. Please check your internet.",
+weatherAlert:"No special alert in the current forecast.",rainAlert:"Rain is possible. Please take care.",
+stormAlert:"⚠️ Thunderstorm indication. Stay inside a safe building.",earthquakeTitle:"🌍 Earthquake Information",
+earthquakeLoading:"Loading earthquake information...",earthquakeNone:"No recent earthquake information available.",
+earthquakeError:"Could not get earthquake information.",earthquakeRefresh:"Refresh Earthquake Information",
+earthquakeHint:"Recent USGS earthquake data. Not an official emergency alert service.",safetyTitle:"Safety Mode",
+manual:"Manual Safety",auto:"GPS Mode",manualStatus:"Manual safety mode is active.",autoStatus:"GPS mode is active.",
+modeHint:"GPS can show your location. This app does not automatically detect hazards.",
+electricTitle:"⚡ Electrical Danger Warning",electricInfo:"Stay away from fallen wires, damaged cables and wet electrical equipment.",
+electricBtn:"⚡ Electrical Danger Warning",electricAlert:"⚠️ Possible electrical danger. Never touch wires. Keep a safe distance.",
+snakeTitle:"🐍 Snake Danger Warning",snakeInfo:"Be careful in fields, grass and near stones. Never touch a snake.",
+snakeBtn:"🐍 Snake Safety Warning",snakeAlert:"⚠️ If you see a snake, move away. Do not try to catch or kill it.",
+sosTitle:"🆘 SOS Emergency Help",sosInfo:"Prepare an SMS with your location for your saved emergency contact.",
+sos:"🆘 SEND SOS SMS",sosHint:"Your SMS app will open. You must tap Send to send the message.",
+enterPhone:"Please enter a contact phone number first.",getFirst:"Please get your location first.",
+locationTitle:"Location Information",notLocated:"Location not requested",getting:"Getting location...",located:"Location acquired",
+locationError:"Location unavailable: ",coordinates:"Latitude",longitude:"Longitude",getLocation:"Get My Location",
+share:"Share Location",coords:"GPS details will appear here.",shareAppTitle:"📲 Share AGRI FRIEND App",
+shareAppInfo:"Share this app link with friends, farmers and family members.",shareApp:"📲 Share App",
+copyApp:"Copy App Link",copied:"App link copied.",toolsTitle:"Safety Tools",vibrate:"📳 Vibration Test",
+demo:"⚠ Demo Alert",vibrated:"Vibration test completed.",noVibrate:"Vibration is not available on this phone.",
+demoAlert:"DEMO ALERT: Please be careful. This is not real hazard detection.",guidanceTitle:"Important Safety Guidance",
+guidance:["Stay away from fallen electric wires.","Do not touch or try to kill snakes.","Stay indoors during lightning.","Inform family members when working alone."],
+disclaimer:"This app is a safety companion only. It does not automatically detect electrical dangers or snakes."
 }
-function pageHead(name){return `<div class="pagehead"><button class="back" onclick="backPage()">‹</button><h2>${esc(name)}</h2><button class="home" onclick="goHome()">⌂</button></div>`}
-function field(label,name,type="text",value="",extra="",full=false){const keypad=type==="number"?'inputmode="decimal"':type==="tel"?'inputmode="numeric"':"";return `<div class="field ${full?"full":""}"><label>${label}</label><input id="${name}" name="${name}" type="${type}" ${keypad} value="${esc(value)}" ${extra}></div>`}
-function selectField(label,name,options,value="",full=false){return `<div class="field ${full?"full":""}"><label>${label}</label><select id="${name}" name="${name}">${options.map(o=>`<option value="${esc(o)}" ${String(o)===String(value)?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`}
-function textArea(label,name,value="",full=true){return `<div class="field ${full?"full":""}"><label>${label}</label><textarea id="${name}" name="${name}">${esc(value)}</textarea></div>`}
-function table(headers,rows,empty="No records found"){return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows||`<tr><td colspan="${headers.length}" class="empty">${empty}</td></tr>`}</tbody></table></div>`}
-function formCard(title,fields,button="Save"){return `<div class="card"><h3>${title}</h3><form id="mainForm"><div class="grid">${fields}</div><div class="actions"><button class="btn" type="submit">${button}</button><button class="btn gray" type="reset">Clear</button></div></form></div>`}
-function bindForm(fn){const f=$("mainForm");if(f)f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f).entries());await fn(d)}}
-function menuTiles(){return `<section class="hero"><h2>Dashboard · ${new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})}</h2><div class="stats" id="homeStats"></div></section><div class="menu-grid">${menus.map(m=>`<button class="tile" onclick="openPage('${m[0]}')"><span class="ico">${m[1]}</span><b>${m[0]}</b><small>${m[2]}</small></button>`).join("")}</div><div class="card" style="margin-top:13px"><h3>Today's Shift Summary</h3><div id="homeShift"></div><h4>Recent Milk Entries</h4><div id="homeRecent"></div></div><div class="footer">Created by Suresh Krishna</div>`}
-function renderHome(){
- currentPage="Dashboard";document.body.dataset.page="Dashboard";$("app").innerHTML=menuTiles();
- const day=today(),es=data.entries.filter(x=>x.date===day),p=data.purchases.filter(x=>x.date===day),s=data.sales.filter(x=>x.date===day);
- const litres=es.reduce((a,x)=>a+Number(x.qty||0),0),milkAmount=es.reduce((a,x)=>a+Number(x.amount||0),0),salesAmt=s.reduce((a,x)=>a+Number(x.amount||0),0),purchaseAmt=p.reduce((a,x)=>a+Number(x.amount||0),0);
- $("homeStats").innerHTML=[["TOTAL FARMERS",data.farmers.length,"Active farmer records"],["TODAY MILK",litres.toFixed(2)+" L",es.length+" entries"],["TODAY SALES",money(salesAmt),s.length+" sales"],["TODAY PURCHASE",money(purchaseAmt),money(milkAmount)+" milk value"]].map(x=>`<div class="stat"><small>${x[0]}</small><strong>${x[1]}</strong><em>${x[2]}</em></div>`).join("");
- $("homeShift").innerHTML=["Morning","Evening"].map(sh=>{const a=es.filter(x=>x.session===sh);return `<div class="note"><b>${sh}:</b> ${a.reduce((v,x)=>v+Number(x.qty||0),0).toFixed(2)} L · ${money(a.reduce((v,x)=>v+Number(x.amount||0),0))} · ${a.length} farmers</div>`}).join("");
- const recent=es.slice().sort((a,b)=>(b.createdAt||b.date||"").localeCompare(a.createdAt||a.date||"")).slice(0,6);
- $("homeRecent").innerHTML=recent.length?table(["Date","Farmer","Shift","Litres","Amount"],recent.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.farmerId)} - ${esc(x.farmerName||farmerName(x.farmerId))}</td><td>${esc(x.session)}</td><td>${Number(x.qty||0).toFixed(2)}</td><td>${money(x.amount)}</td></tr>`).join("")):'<div class="empty">No milk entries yet</div>';
-}
-function openPage(name){closeDrawer();if(name==="Dashboard"){goHome();return}if(currentPage!=="Dashboard")history.pushState({dairyPage:name},"", "#"+encodeURIComponent(name));else history.pushState({dairyPage:name},"", "#"+encodeURIComponent(name));currentPage=name;document.body.dataset.page=name;renderPage(name)}
-function goHome(){if(location.hash)history.replaceState({dairyPage:"Dashboard"},"",location.pathname+location.search);currentPage="Dashboard";renderHome()}
-function backPage(){if(currentPage.startsWith("Setting:")){openPage("Settings");return}goHome()}
-window.addEventListener("popstate",()=>{if($("drawer")?.classList.contains("open")){closeDrawer();return}if(currentPage!=="Dashboard")goHome()})
-function closeDrawer(){$("drawer").classList.remove("open")}
-function openDrawer(){$("drawer").classList.add("open")}
-function bindAutoFarmer(codeId,nameId){const code=$(codeId),nm=$(nameId);if(!code||!nm)return;code.addEventListener("input",()=>{const f=farmerById(code.value);nm.value=f?f.name:"";nm.dataset.farmerId=f?f.id:""});code.addEventListener("change",()=>{const f=farmerById(code.value);nm.value=f?f.name:"";nm.dataset.farmerId=f?f.id:""})}
-function farmerIdInput(codeName="farmerId",nameName="farmerName",label="Farmer ID"){return `<div class="field"><label>${label}</label><input name="${codeName}" id="autoFarmerCode" type="tel" inputmode="numeric" pattern="[0-9]*" placeholder="Enter Farmer ID" autocomplete="off" required></div><div class="field"><label>Farmer Name</label><input id="autoFarmerName" readonly placeholder="Auto farmer name"></div>`}
-function renderPage(name){
- let h=pageHead(name);
- if(name==="Farmers") h+=`<div class="card"><h3 id="farmerFormTitle">${editingFarmerId?"Edit Farmer Details":"Farmer Registration"}</h3><form id="mainForm"><div class="grid">${field("Farmer ID","id","text",editingFarmerId||nextFarmerId(),"readonly")}${field("Mobile Number","mobile","tel")}${field("Farmer Name","name","text","","",true)}${field("Village","village")}${selectField("Rate Type","rateType",["Fat Rate","Fixed Rate"],"Fat Rate")}${field("Fat Rate Factor (₹ per Fat)","fatRate","number",data.settings.rateFactor,'step="0.01"')}${field("Fixed Rate (₹ per Litre)","fixedRate","number","0",'step="0.01"')}</div><div class="actions"><button class="btn green" type="submit" id="farmerSaveBtn">${editingFarmerId?"Update Farmer":"Save Farmer"}</button><button class="btn gray" type="button" onclick="clearFarmerForm()">${editingFarmerId?"Cancel Edit":"Clear"}</button></div></form></div><div class="card"><h3>Farmers List (${data.farmers.length})</h3><input id="farmerSearch" placeholder="Search Farmer ID / Name / Mobile"><div id="farmerList" style="margin-top:10px"></div></div>`;
- else if(name==="Milk Entry") h+=`<section class="milk-hero"><span class="milk-shift-badge" id="milkHeroShift">Morning</span><h2 class="milk-centre-name"><span>🙏 SRI PRASANNANJANEYA SWAMI</span><span>MILK CENTER</span></h2><p>Today’s Collection</p></section><div class="card milk-entry-card"><div id="milkEntrySummary" class="milk-summary"><div class="milk-stat"><strong>0.0 L</strong><small>Today Liters</small></div><div class="milk-stat"><strong>0.0</strong><small>Avg Fat %</small></div><div class="milk-stat"><strong>₹0</strong><small>Total Amount</small></div></div><h3>New Milk Entry</h3><form id="mainForm"><div class="grid">${field("Date","date","date",today())}${selectField("Shift","session",["Morning","Evening"],"Morning")}${field("Farmer ID","farmerId","tel","","placeholder='Ex: 101' autocomplete='off' required")}${field("Farmer Name","farmerName","text","","placeholder='Select or type name' readonly")}${field("Liters (Qty)","qty","number","","placeholder='5.0' min='0' step='0.01' required")}${field("Fat %","fat","number","","placeholder='6.5' min='0' step='0.1' required")}${field("SNF % (Opt)","snf","number","","placeholder='8.5' min='0' step='0.1'")}${field("Rate / Liter (₹)","rate","number","0","readonly")}${field("Total Amount (₹)","amount","number","0","readonly")}${'<input type="hidden" name="milkType" value="Buffalo"><input type="hidden" name="entryRateType" id="entryRateType" value="Fat Rate">'}</div><div class="actions"><button class="btn green block" type="submit" id="milkSaveBtn">Save Milk Entry</button><button class="btn gray" type="button" onclick="clearMilkEntryForm()" id="milkCancelBtn">Clear</button></div></form></div><div class="card milk-recent-card"><h3>Recent Entries (This Shift)</h3><div id="recentMilkEntries">${recentMilkTable()}</div></div>`;
- else if(name==="Milk Records") h+=`<div class="card"><h3>Milk Records</h3><div class="grid">${field("From Date","from","date",tenDaysAgo())}${field("To Date","to","date",today())}${selectField("Shift","shift",["All Shifts","Morning","Evening"],"All Shifts")}${selectField("Farmer","farmer",["All Farmers",...data.farmers.map(f=>f.id+" - "+f.name)],"All Farmers")}</div><div id="milkRecords" style="margin-top:12px"></div></div>`;
- else if(name==="Payments") h+=`<div class="card"><h3>Farmer Payment</h3><form id="mainForm"><div class="grid">${selectField("Farmer","farmerId",data.farmers.map(f=>f.id+" - "+f.name),"")}${field("Date","date","date",today())}${field("Amount (₹)","amount","number","","min='0' step='0.01'")}${selectField("Payment Mode","mode",["Cash","UPI","Bank","Other"],"Cash")}${field("Note","note","text","","",true)}</div><div class="actions"><button class="btn" type="submit">Save Payment</button></div></form></div><div class="card"><h3>Payment History</h3><div id="paymentHistory"></div></div>`;
- else if(name==="Bills"||name==="Bill History") h+=`<div class="card"><h3>${name==="Bills"?"Farmer Bill":"Bill History · Farmer Wise"}</h3><div class="grid">${farmerIdInput()}${field("From Date","from","date",tenDaysAgo())}${field("To Date","to","date",today())}</div><div class="actions"><button class="btn" id="openBillBtn">${name==="Bills"?"Open Bill":"View Bill History"}</button></div><div id="billResult" style="margin-top:12px"></div><p class="note">Enter Farmer ID. Farmer name appears automatically. Default date range is the last 10 days.</p></div>`;
- else if(name==="Purchases"||name==="Sales") {const purchase=name==="Purchases",arr=purchase?data.purchases:data.sales;h+=`<div class="card"><h3>${purchase?"Milk Purchase":"Milk / Product Sales"}</h3><form id="mainForm"><div class="grid">${field("Date","date","date",today())}${field(purchase?"Supplier Name":"Customer Name","party")}${selectField("Item Type","itemType",purchase?["Milk"]:["Milk","Ghee","Curd","Other"],"Milk")}${field("Quantity","qty","number","","step='0.01'")}${field("Rate (₹)","rate","number","","step='0.01'")}${field("Amount (₹)","amount","number","","step='0.01'")}${field("Note","note","text","","",true)}</div><div class="actions"><button class="btn" type="submit">Save ${purchase?"Purchase":"Sale"}</button></div></form></div><div class="card"><h3>${purchase?"Purchase":"Sales"} History</h3><div id="entryHistory"></div></div>`;}
- else if(name==="Customers") h+=`<div class="card"><h3>Add / Edit Customer</h3><form id="mainForm"><div class="grid">${field("Customer ID","id")}${field("Customer Name","name")}${field("Mobile Number","mobile","tel")}${field("Address","address")}</div><div class="actions"><button class="btn" type="submit">Save Customer</button><button class="btn gray" type="button" onclick="clearCustomer()">Clear</button></div></form></div><div class="card"><h3>Customer List</h3><div id="customerList"></div></div>`;
- else if(name==="Products") h+=`<div class="card"><h3>Add / Edit Product</h3><form id="mainForm"><div class="grid">${field("Product Name","name")}${field("Unit","unit","text","Litre")}${field("Selling Price (₹)","price","number","","step='0.01'")}${field("Stock Quantity","stock","number","","step='0.01'")}</div><div class="actions"><button class="btn" type="submit">Save Product</button><button class="btn gray" type="button" onclick="clearProduct()">Clear</button></div></form></div><div class="card"><h3>Products List</h3><div id="productList"></div></div>`;
- else if(name==="Transactions") h+=`<div class="card"><h3>Transactions</h3><form id="mainForm"><div class="grid">${field("Date","date","date",today())}${selectField("Type","type",["Pay","Receive"],"Pay")}${field("Person / Party","party")}${field("Reason","reason")}${field("Amount (₹)","amount","number","","step='0.01'")}</div><div class="actions"><button class="btn" type="submit">Save Transaction</button></div></form></div><div class="card"><h3>Transaction History</h3><div id="transactionHistory"></div></div>`;
- else if(name==="Pay / Receive") h+=`<div class="card"><h3>Farmer Payment</h3><form id="mainForm"><div class="grid">${farmerIdInput()}${field("Date","date","date",today())}</div><div class="pillrow" style="margin:12px 0"><button type="button" class="pill active" id="payTab" onclick="setPayMode('Pay')">Pay</button><button type="button" class="pill" id="receiveTab" onclick="setPayMode('Receive')">Receive</button></div><input type="hidden" name="type" id="payType" value="Pay"><div class="field"><label>Amount (₹)</label><input name="amount" id="payAmount" type="number" min="0" step="0.01" placeholder="Enter amount manually" required></div><div class="actions"><button class="btn light" type="button" onclick="quickAmount(500)">₹500</button><button class="btn light" type="button" onclick="quickAmount(1000)">₹1,000</button><button class="btn light" type="button" onclick="fillFullDue()">Full Bill</button></div><div class="summary" style="margin-top:12px"><div class="stat"><small>DUE NOW</small><strong id="payDue">₹0.00</strong></div><div class="stat"><small>PAY / RECEIVE</small><strong id="payPreview">₹0.00</strong></div><div class="stat"><small>BALANCE AFTER THIS</small><strong id="payBalance">₹0.00</strong></div></div><div class="actions"><button class="btn green block" type="submit" id="paySubmit">Pay ₹0.00</button></div></form></div><div class="card"><h3>Payment History</h3><div id="payHistory"></div></div>`;
- else if(name==="Advance and Loans") h+=`<div class="card"><h3>Advance and Loans</h3><form id="mainForm"><div class="grid">${farmerIdInput()}${selectField("Type","type",["Advance","Loan"],"Advance")}${field("Date","date","date",today())}${field("Amount (₹)","amount","number","","min='0' step='0.01'")}${textArea("Note","note","",true)}</div><div class="actions"><button class="btn block" type="submit">Save Advance / Loan</button></div></form><div id="advanceHistory" style="margin-top:13px"></div></div>`;
- else if(name==="Backup & Restore") h+=`<div class="card"><h3>Backup & Restore</h3><p class="note">Download a copy of all farmer details, milk records, payments, advances, purchases, sales, bills, customers, products and settings.</p><div class="actions"><button class="btn" onclick="exportBackup()">Download Backup</button><button class="btn light" onclick="document.getElementById('restoreFile').click()">Restore Backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div><p class="note">Restore replaces current cloud records. Download a backup before restoring.</p></div>`;
- else if(name==="Reports") h+=`<div class="card"><h3>Reports</h3><div class="grid">${field("From Date","from","date",tenDaysAgo())}${field("To Date","to","date",today())}${selectField("Report Type","kind",["Milk Collection","Purchases","Sales","Payments","Advance / Loans"],"Milk Collection")}</div><div id="reportView" style="margin-top:12px"></div><div class="actions"><button class="btn light" onclick="downloadReport()">Download CSV</button></div></div>`;
- else if(name==="Settings") h+=`<div class="card"><h3>Settings</h3><div class="settings-list">${settingItems.map((x,i)=>`<button type="button" class="setting-item" data-setting-index="${i}"><span class="sico">${x[1]}</span><span class="sbody"><b>${x[0]}</b><small>${x[2]}</small></span><span class="chev">›</span></button>`).join("")}</div></div><div class="footer">Created by Suresh Krishna</div>`;
- else if(name.startsWith("Setting:")) h+=renderSettingEditor(name.slice(8));
- else h+='<div class="card"><div class="empty">Page ready</div></div>';
- $("app").innerHTML=h;
- if(name==="Settings"){$("app").querySelectorAll("[data-setting-index]").forEach(btn=>btn.addEventListener("click",()=>openSetting(Number(btn.dataset.settingIndex))))}
- attachPageHandlers(name);
-}
-function attachPageHandlers(name){
- const f=$("mainForm");
- if(name==="Farmers"){
-  renderFarmerList();$("farmerSearch").oninput=renderFarmerList;
-  bindForm(async d=>{const old=editingFarmerId,id=old||nextFarmerId();if(!d.name.trim())return toast("Enter farmer name");if(data.farmers.some(x=>String(x.id).toLowerCase()===id.toLowerCase()&&String(x.id)!==String(old)))return toast("Farmer ID already exists");const obj={...(farmerById(old)||{}),id,name:d.name.trim(),mobile:d.mobile.trim(),village:d.village.trim(),rateType:d.rateType,fatRate:Number(d.fatRate)||Number(data.settings.rateFactor)||7.7,fixedRate:Number(d.fixedRate)||0};if(old){const i=data.farmers.findIndex(x=>String(x.id)===String(old));if(i>=0)data.farmers[i]=obj;data.entries.forEach(x=>{if(String(x.farmerId)===String(old)){x.farmerId=id;x.farmerName=obj.name}});[...data.payments,...data.loans].forEach(x=>{if(String(x.farmerId)===String(old)){x.farmerId=id;x.farmerName=obj.name}})}else data.farmers.push({...obj,createdAt:new Date().toISOString()});editingFarmerId="";try{await save();renderPage("Farmers");toast("Farmer saved")}catch{}});
- }else if(name==="Milk Entry"){
-  bindAutoFarmer("farmerId","farmerName");
-  const farmerRateType=()=>{const farmer=farmerById(f.farmerId.value);if(farmer&&f.entryRateType&&!editingMilkEntryId)f.entryRateType.value=farmer.rateType==="Fixed Rate"?"Fixed Rate":"Fat Rate"};
-  const getRows=()=>data.entries.filter(x=>x.date===(f.date.value||today())&&x.session===(f.session.value||"Morning"));
-  const updateMilkSummary=()=>{const rows=getRows(),litres=rows.reduce((a,x)=>a+Number(x.qty||0),0),fatTotal=rows.reduce((a,x)=>a+Number(x.fat||0)*Number(x.qty||0),0),amount=rows.reduce((a,x)=>a+Number(x.amount||0),0),avg=litres?fatTotal/litres:0;const el=$("milkEntrySummary");if(el)el.innerHTML=`<div class="milk-stat"><strong>${litres.toFixed(1)} L</strong><small>Today Liters</small></div><div class="milk-stat"><strong>${avg.toFixed(1)}</strong><small>Avg Fat %</small></div><div class="milk-stat"><strong>${money(amount).replace(/\.00$/,"")}</strong><small>Total Amount</small></div>`;const badge=$("milkHeroShift");if(badge)badge.textContent=f.session.value;const list=$("recentMilkEntries");if(list)list.innerHTML=recentMilkTable()};
-  const calc=()=>{const fat=Number(f.fat.value)||0,qty=Number(f.qty.value)||0,farmer=farmerById(f.farmerId.value),factor=Number(farmer?.fatRate)||Number(data.settings.rateFactor)||7.7,type=f.entryRateType?.value||farmer?.rateType||"Fat Rate",rate=type==="Fixed Rate"?Number(farmer?.fixedRate)||0:fat*factor;f.rate.value=rate.toFixed(2);f.amount.value=(rate*qty).toFixed(2)};
-  ["date","session"].forEach(k=>f[k].addEventListener("change",updateMilkSummary));
-  ["qty","fat","farmerId","entryRateType"].forEach(k=>f[k].addEventListener("input",calc));
-  f.farmerId.addEventListener("change",()=>{farmerRateType();calc()});f.farmerId.addEventListener("input",()=>{farmerRateType();calc()});
-  updateMilkSummary();calc();
-  bindForm(async d=>{const farmer=farmerById(d.farmerId);if(!farmer)return toast("Farmer ID not found");if(!(Number(d.qty)>0))return toast("Enter milk quantity");if(!(Number(d.fat)>0))return toast("Enter Fat");const type=d.entryRateType||farmer.rateType||"Fat Rate",factor=Number(farmer.fatRate)||Number(data.settings.rateFactor)||7.7,rate=type==="Fixed Rate"?Number(farmer.fixedRate)||0:Number(d.fat)*factor;if(!(rate>0))return toast("Farmer rate is not set");const wasEditing=Boolean(editingMilkEntryId),old=wasEditing?data.entries.find(x=>String(x.id)===String(editingMilkEntryId)):null;if(wasEditing&&!old)return toast("Milk entry not found");const entry={...(old||{}),id:old?.id||idgen(),createdAt:old?.createdAt||new Date().toISOString(),date:d.date,farmerId:farmer.id,farmerName:farmer.name,session:d.session,milkType:d.milkType,qty:Number(d.qty),fat:Number(d.fat),snf:Number(d.snf)||0,rate,amount:rate*Number(d.qty),rateType:type};if(wasEditing){const idx=data.entries.findIndex(x=>String(x.id)===String(editingMilkEntryId));data.entries[idx]=entry}else data.entries.push(entry);editingMilkEntryId="";try{await save();renderPage("Milk Entry");toast(wasEditing?"Updated Successfully":"Milk entry saved")}catch{}});
+};
 
- }else if(name==="Milk Records"){
-  const render=()=>{const a=data.entries.filter(x=>(!$("from").value||x.date>=$("from").value)&&(!$("to").value||x.date<=$("to").value)&&($("shift").value==="All Shifts"||x.session===$("shift").value)&&($("farmer").value==="All Farmers"||$("farmer").value.startsWith(x.farmerId+" - "))).sort((a,b)=>(b.date||"").localeCompare(a.date||""));$("milkRecords").innerHTML=`<div class="summary"><div class="stat"><small>TOTAL ENTRIES</small><strong>${a.length}</strong></div><div class="stat"><small>TOTAL MILK</small><strong>${a.reduce((s,x)=>s+Number(x.qty||0),0).toFixed(2)} L</strong></div><div class="stat"><small>TOTAL AMOUNT</small><strong>${money(a.reduce((s,x)=>s+Number(x.amount||0),0))}</strong></div><div class="stat"><small>FARMERS</small><strong>${new Set(a.map(x=>x.farmerId)).size}</strong></div></div>${table(["Date","Shift","Farmer ID","Farmer Name","Litres","Fat","SNF","Amount","Action"],a.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.session)}</td><td>${esc(x.farmerId)}</td><td>${esc(x.farmerName||farmerName(x.farmerId))}</td><td>${Number(x.qty).toFixed(2)}</td><td>${esc(x.fat)}</td><td>${esc(x.snf)}</td><td>${money(x.amount)}</td><td><button type="button" onclick="editMilkEntry('${esc(x.id)}')">Edit</button></td></tr>`).join(""))}`};["from","to","shift","farmer"].forEach(k=>$(k).addEventListener("change",render));render();
- }else if(name==="Payments"){
-  bindForm(async d=>{const id=d.farmerId.split(" - ")[0],farmer=farmerById(id);if(!farmer)return toast("Select farmer");if(!(Number(d.amount)>0))return toast("Enter amount");data.payments.push({id:idgen(),farmerId:farmer.id,date:d.date,amount:Number(d.amount),mode:d.mode,note:d.note,type:"pay"});try{await save();renderPage("Payments");toast("Payment saved")}catch{}});
- }else if(name==="Bills"||name==="Bill History"){
-  bindAutoFarmer("autoFarmerCode","autoFarmerName");$("openBillBtn").onclick=showFarmerBill;
- }else if(name==="Purchases"||name==="Sales"){
-  const arr=name==="Purchases"?data.purchases:data.sales;bindForm(async d=>{if(!d.party.trim()||!(Number(d.qty)>0)||!(Number(d.rate)>=0))return toast("Enter party, quantity and rate");d.qty=Number(d.qty);d.rate=Number(d.rate);d.amount=Number(d.amount)||d.qty*d.rate;arr.push({...d,id:idgen()});try{await save();renderPage(name);toast(name+" saved")}catch{}});
- }else if(name==="Customers"){
-  renderCustomerList();bindForm(async d=>{const id=d.id.trim()||editingCustomerId||("C"+String(Date.now()).slice(-6)),x={id,name:d.name.trim(),mobile:d.mobile,address:d.address};if(!x.name)return toast("Enter customer name");if(editingCustomerId){const i=data.customers.findIndex(c=>c.id===editingCustomerId);if(i>=0)data.customers[i]=x}else data.customers.push(x);editingCustomerId="";try{await save();renderPage(name);toast("Customer saved")}catch{}});
- }else if(name==="Products"){
-  renderProductList();bindForm(async d=>{const x={name:d.name.trim(),unit:d.unit,price:Number(d.price)||0,stock:Number(d.stock)||0};if(!x.name)return toast("Enter product name");if(editingProductId){const i=data.products.findIndex(p=>p.id===editingProductId);if(i>=0)data.products[i]={...x,id:editingProductId}}else data.products.push({...x,id:idgen()});editingProductId="";try{await save();renderPage(name);toast("Product saved")}catch{}});
- }else if(name==="Transactions"){
-  renderTransactionHistory();bindForm(async d=>{if(!d.party.trim()||!(Number(d.amount)>0))return toast("Enter party and amount");data.transactions.push({...d,id:idgen(),amount:Number(d.amount)});try{await save();renderPage(name);toast("Transaction saved")}catch{}});
- }else if(name==="Pay / Receive"){
-  bindAutoFarmer("autoFarmerCode","autoFarmerName");$("autoFarmerCode").addEventListener("input",updatePayPreview);$("payAmount").addEventListener("input",updatePayPreview);updatePayPreview();bindForm(async d=>{const farmer=farmerById(d.farmerId),amount=Number(d.amount);if(!farmer)return toast("Farmer ID not found");if(!(amount>0))return toast("Enter amount");data.payments.push({id:idgen(),farmerId:farmer.id,farmerName:farmer.name,date:d.date,type:d.type.toLowerCase(),amount,mode:"Cash",note:"Pay / Receive"});try{await save();renderPage(name);toast(d.type+" saved")}catch{}});$("payHistory").innerHTML=table(["Date","Farmer","Type","Amount"],data.payments.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.farmerId)} - ${esc(x.farmerName||farmerName(x.farmerId))}</td><td>${esc(x.type||"Pay")}</td><td>${money(x.amount)}</td></tr>`).join(""));
- }else if(name==="Advance and Loans"){
-  bindAutoFarmer("autoFarmerCode","autoFarmerName");$("advanceHistory").innerHTML=table(["Date","Farmer ID","Farmer Name","Type","Amount","Note"],data.loans.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.farmerId)}</td><td>${esc(x.farmerName||farmerName(x.farmerId))}</td><td>${esc(x.kind||"Loan")}</td><td>${money(x.amount)}</td><td>${esc(x.note||"")}</td></tr>`).join(""));bindForm(async d=>{const farmer=farmerById(d.farmerId);if(!farmer)return toast("Farmer ID not found");if(!(Number(d.amount)>0))return toast("Enter amount");data.loans.push({id:idgen(),farmerId:farmer.id,farmerName:farmer.name,date:d.date,type:"loan",kind:d.type,amount:Number(d.amount),note:d.note});try{await save();renderPage(name);toast("Advance / Loan saved")}catch{}});
- }else if(name==="Backup & Restore")$("restoreFile").onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0])};
- else if(name==="Reports"){
-  const render=()=>{const from=$("from").value,to=$("to").value,kind=$("kind").value,arr=kind==="Milk Collection"?data.entries:kind==="Purchases"?data.purchases:kind==="Sales"?data.sales:kind==="Payments"?data.payments:data.loans,filtered=arr.filter(x=>x.date>=from&&x.date<=to);$("reportView").innerHTML=`<div class="summary"><div class="stat"><small>RECORDS</small><strong>${filtered.length}</strong></div><div class="stat"><small>TOTAL AMOUNT</small><strong>${money(filtered.reduce((s,x)=>s+Number(x.amount||0),0))}</strong></div></div>${table(["Date","Details","Amount"],filtered.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.farmerName||x.party||x.farmerId||x.kind||"")}</td><td>${money(x.amount)}</td></tr>`).join(""))}`};["from","to","kind"].forEach(k=>$(k).addEventListener("change",render));render();
- }else if(name.startsWith("Setting:"))bindSettingForm(name.slice(8));
-}
-function renderCustomerList(){const root=$("customerList");root.innerHTML=table(["ID","Name","Mobile","Address","Action"],data.customers.map((x,i)=>`<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.mobile)}</td><td>${esc(x.address)}</td><td class="rowactions"><button onclick="editCustomer(${i})">Edit</button><button class="del" onclick="deleteRecord('customers',${i},'Customers')">Delete</button></td></tr>`).join(""))}
-function renderProductList(){const root=$("productList");root.innerHTML=table(["Product","Unit","Price","Stock","Action"],data.products.map((x,i)=>`<tr><td>${esc(x.name)}</td><td>${esc(x.unit)}</td><td>${money(x.price)}</td><td>${esc(x.stock)}</td><td class="rowactions"><button onclick="editProduct(${i})">Edit</button><button class="del" onclick="deleteRecord('products',${i},'Products')">Delete</button></td></tr>`).join(""))}
-function renderTransactionHistory(){const root=$("transactionHistory");root.innerHTML=table(["Date","Type","Party","Reason","Amount"],data.transactions.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.party)}</td><td>${esc(x.reason)}</td><td>${money(x.amount)}</td></tr>`).join(""))}
+let lang=localStorage.getItem("agriLanguage")||"te";
+let position=null,lastWeatherPosition=null,watchId=null;
+function tr(){return words[lang]}
 
-function tenDaysAgo(){const d=new Date();d.setDate(d.getDate()-9);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
-function editMilkEntry(id){const x=data.entries.find(e=>String(e.id)===String(id));if(!x){toast("Milk entry not found");return}editingMilkEntryId=String(x.id);openPage("Milk Entry");const form=$("mainForm");if(!form)return;["date","session","farmerId","milkType","qty","fat","snf","rate","amount"].forEach(k=>{if(form.elements.namedItem(k))form.elements.namedItem(k).value=x[k]??""});if(form.elements.namedItem("entryRateType"))form.elements.namedItem("entryRateType").value=x.rateType||(farmerById(x.farmerId)?.rateType||"Fat Rate");const farmer=farmerById(x.farmerId),nm=$("farmerName");if(nm)nm.value=farmer?.name||x.farmerName||"";const btn=$("milkSaveBtn");if(btn)btn.textContent="Update Milk Entry";const cancel=$("milkCancelBtn");if(cancel)cancel.textContent="Cancel Edit";form.scrollIntoView({behavior:"smooth",block:"start"});toast("Edit details and press Update Milk Entry")}
-function clearMilkEntryForm(){editingMilkEntryId="";const form=$("mainForm");form?.reset();if(form){if(form.elements.namedItem("date"))form.elements.namedItem("date").value=today();if(form.elements.namedItem("session"))form.elements.namedItem("session").value="Morning"}const btn=$("milkSaveBtn");if(btn)btn.textContent="Save Milk Entry";const cancel=$("milkCancelBtn");if(cancel)cancel.textContent="Clear";const nm=$("farmerName");if(nm)nm.value="";const rate=$("rate"),amount=$("amount");if(rate)rate.value="0.00";if(amount)amount.value="0.00"}
-function deleteMilkEntry(id){const x=data.entries.find(e=>String(e.id)===String(id));if(!x)return toast("Milk entry not found");if(!confirm(`Delete milk entry for ${x.farmerName||farmerName(x.farmerId)}? This cannot be undone.`))return;data.entries=data.entries.filter(e=>String(e.id)!==String(id));if(String(editingMilkEntryId)===String(id))editingMilkEntryId="";save().then(()=>{if(currentPage==="Milk Entry")renderPage("Milk Entry");else renderPage(currentPage);toast("Milk entry deleted")}).catch(()=>toast("Delete failed. Please retry"))}
-function recentMilkTable(){const date=$("date")?.value||today(),shift=$("session")?.value||"Morning",rows=data.entries.filter(x=>x.date===date&&x.session===shift).slice().reverse();if(!rows.length)return `<div class="empty">No entries for this date and shift</div>`;return `<div class="milk-recent-wrap"><table class="milk-recent-table"><thead><tr><th>Code</th><th>Name</th><th>Milk</th><th>Fat</th><th>SNF</th><th>Amount</th><th>Edit</th><th>Delete</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.farmerId)}</td><td>${esc(x.farmerName||farmerName(x.farmerId))}</td><td>${Number(x.qty||0).toFixed(2)}</td><td>${Number(x.fat||0).toFixed(1)}</td><td>${Number(x.snf||0).toFixed(1)}</td><td>${money(x.amount)}</td><td><div class="milk-actions"><button type="button" onclick="editMilkEntry('${esc(x.id)}')">Edit</button></div></td><td><div class="milk-actions"><button type="button" class="del" onclick="deleteMilkEntry('${esc(x.id)}')">Delete</button></div></td></tr>`).join("")}</tbody></table></div>`}
-
-function renderFarmerList(){const root=$("farmerList");if(!root)return;const q=($("farmerSearch")?.value||"").toLowerCase();const a=data.farmers.filter(f=>(f.id+" "+f.name+" "+(f.mobile||"")).toLowerCase().includes(q));root.innerHTML=table(["Farmer ID","Farmer Name","Mobile","Village","Action"],a.map(f=>`<tr><td>${esc(f.id)}</td><td>${esc(f.name)}</td><td>${esc(f.mobile||"")}</td><td>${esc(f.village||"")}</td><td class="rowactions"><button type="button" onclick="editFarmer('${esc(f.id)}')">Edit / Change Name</button></td></tr>`).join(""))}
-function editFarmer(id){const f=farmerById(id);if(!f){toast("Farmer not found");return}editingFarmerId=String(f.id);openPage("Farmers");const form=$("mainForm");if(!form)return;form.elements.namedItem("id").value=f.id;form.elements.namedItem("name").value=f.name||"";form.elements.namedItem("mobile").value=f.mobile||"";form.elements.namedItem("village").value=f.village||"";form.elements.namedItem("rateType").value=f.rateType||"Fat Rate";form.elements.namedItem("fatRate").value=f.fatRate??data.settings.rateFactor??7.7;form.elements.namedItem("fixedRate").value=f.fixedRate??0;const title=$("farmerFormTitle");if(title)title.textContent="Edit Farmer Details";const saveBtn=$("farmerSaveBtn");if(saveBtn)saveBtn.textContent="Update Farmer";form.elements.namedItem("name").focus();form.scrollIntoView({behavior:"smooth",block:"start"});toast("Farmer details edit cheyyandi, Update Farmer press cheyyandi")}
-function clearFarmerForm(){editingFarmerId="";const f=$("mainForm");f?.reset();const id=f?.elements.namedItem("id");if(id)id.value=nextFarmerId();const title=$("farmerFormTitle");if(title)title.textContent="Farmer Registration";const saveBtn=$("farmerSaveBtn");if(saveBtn)saveBtn.textContent="Save Farmer";toast("Edit cancelled")}
-function clearCustomer(){editingCustomerId="";$("mainForm")?.reset()}
-function editCustomer(i){const c=data.customers[i];editingCustomerId=c.id;openPage("Customers");const f=$("mainForm");f.elements.namedItem("id").value=c.id;f.elements.namedItem("name").value=c.name;f.elements.namedItem("mobile").value=c.mobile||"";f.elements.namedItem("address").value=c.address||""}
-function clearProduct(){editingProductId="";$("mainForm")?.reset()}
-function editProduct(i){const p=data.products[i];editingProductId=p.id;openPage("Products");const f=$("mainForm");f.elements.namedItem("name").value=p.name;f.elements.namedItem("unit").value=p.unit;f.elements.namedItem("price").value=p.price;f.elements.namedItem("stock").value=p.stock}
-function deleteRecord(key,i,page){if(!confirm("Delete this record?"))return;data[key].splice(i,1);save().then(()=>{renderPage(page);toast("Deleted")}).catch(()=>{})}
-function showFarmerBill(){const farmer=farmerById($("autoFarmerCode").value),root=$("billResult");if(!farmer){root.innerHTML='<div class="empty">Farmer ID not found</div>';return}const from=$("from").value||tenDaysAgo(),to=$("to").value||today(),entries=data.entries.filter(x=>x.farmerId===farmer.id&&x.date>=from&&x.date<=to).sort((a,b)=>a.date.localeCompare(b.date));const totalQty=entries.reduce((s,x)=>s+Number(x.qty||0),0),total=entries.reduce((s,x)=>s+Number(x.amount||0),0);root.innerHTML=`<div class="summary"><div class="stat"><small>FARMER</small><strong>${esc(farmer.name)}</strong></div><div class="stat"><small>PERIOD</small><strong>${esc(from)} to ${esc(to)}</strong></div><div class="stat"><small>TOTAL MILK</small><strong>${totalQty.toFixed(2)} L</strong></div><div class="stat"><small>TOTAL BILL</small><strong>${money(total)}</strong></div></div>${table(["Date","Shift","Litres","Fat","SNF","Rate","Amount"],entries.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.session)}</td><td>${Number(x.qty).toFixed(2)}</td><td>${esc(x.fat)}</td><td>${esc(x.snf)}</td><td>${money(x.rate)}</td><td>${money(x.amount)}</td></tr>`).join(""))}<div class="actions"><button class="btn" onclick="window.print()">Print Bill</button></div>`}
-function farmerDue(id){const milk=data.entries.filter(x=>x.farmerId===id).reduce((s,x)=>s+Number(x.amount||0),0),paid=data.payments.filter(x=>x.farmerId===id&&(x.type||"pay")==="pay").reduce((s,x)=>s+Number(x.amount||0),0),received=data.payments.filter(x=>x.farmerId===id&&x.type==="receive").reduce((s,x)=>s+Number(x.amount||0),0);return Math.max(0,milk-paid+received)}
-function setPayMode(mode){$("payType").value=mode;$("payTab").classList.toggle("active",mode==="Pay");$("receiveTab").classList.toggle("active",mode==="Receive");$("paySubmit").textContent=mode+" "+money(Number($("payAmount").value)||0);updatePayPreview()}
-function updatePayPreview(){if(!$("payDue"))return;const f=farmerById($("autoFarmerCode").value),due=f?farmerDue(f.id):0,amount=Number($("payAmount").value)||0,mode=$("payType").value;$("payDue").textContent=money(due);$("payPreview").textContent=money(amount);$("payBalance").textContent=money(mode==="Pay"?Math.max(0,due-amount):due+amount);$("paySubmit").textContent=mode+" "+money(amount)}
-function quickAmount(n){$("payAmount").value=n;updatePayPreview()}
-function fillFullDue(){const f=farmerById($("autoFarmerCode").value);$("payAmount").value=f?farmerDue(f.id).toFixed(2):"0";updatePayPreview()}
-function openSetting(i){editingSetting=i;currentPage="Setting:"+settingItems[i][0];renderPage(currentPage)}
-function renderSettingEditor(key){
- const s=data.settings,head=settingItems.find(x=>x[0]===key),f=(label,name,type="text",val="",extra="")=>field(label,name,type,val,extra),sel=(label,name,opts,val)=>selectField(label,name,opts,val);
- let fields="";
- if(key==="General Settings")fields=sel("Language","language",["English","తెలుగు"],s.language||"English")+sel("Date Format","dateFormat",["DD/MM/YYYY","MM/DD/YYYY","YYYY-MM-DD"],s.dateFormat||"DD/MM/YYYY")+sel("Financial Year","financialYear",["2026-2027","2027-2028"],s.financialYear||"2026-2027")+sel("Default Bill Type","defaultBillType",["Cash","Credit"],s.defaultBillType||"Cash")+f("Currency Symbol","currency","text",s.currency||"₹");
- else if(key==="Appearance")fields=sel("Theme","appearance",["Light","Dark","System"],s.appearance||"Light");
- else if(key==="Dairy Account Settings")fields=f("Dairy Name","centreName","text",s.centreName||"SRI PRASANNANJANEYA SWAMI MILK CENTER")+f("Address","address","text",s.address||"");
- else if(key==="Milk Add Entry Settings")fields=sel("Allow Multiple Entries","allowMultiEntry",["Yes","No"],s.allowMultiEntry===false?"No":"Yes")+sel("Skip Entry Option","skipEntry",["Yes","No"],s.skipEntry?"Yes":"No")+sel("Cash Entry","cashEntry",["Yes","No"],s.cashEntry===false?"No":"Yes");
- else if(key==="Milk Rate Settings")fields=f("Rate Factor (10 Fat = ₹77 at 7.70)","rateFactor","number",s.rateFactor||7.7,'step="0.01"')+f("Bonus (₹ / Litre)","bonus","number",s.bonus||0,'step="0.01"')+f("Penalty (₹ / Litre)","penalty","number",s.penalty||0,'step="0.01"');
- else if(key==="Bonus and Penalty Setup")fields=f("Bonus Amount (₹ / Litre)","bonus","number",s.bonus||0,'step="0.01"')+f("Penalty Amount (₹ / Litre)","penalty","number",s.penalty||0,'step="0.01"');
- else if(key==="Billing Preferences")fields=f("Billing Duration (Days)","billingDuration","number",s.billingDuration||10,'min="1" max="90"')+sel("Bill Date Display","billDateDisplay",["Date Range","End Date Only"],s.billDateDisplay||"Date Range");
- else if(key==="Table Configuration")fields=sel("Table Font Size","tableFontSize",["Small","Normal","Large"],s.tableFontSize||"Normal")+textArea("Visible Table Columns (comma separated)","showColumns",(s.showColumns||[]).join(", "));
- else if(key==="SMS Notifications")fields=sel("Enable SMS","smsEnabled",["Yes","No"],s.smsEnabled?"Yes":"No")+sel("SMS Send Method","smsMethod",["Default","Manual","Provider"],s.smsMethod||"Default");
- else if(key==="Printer Settings")fields=sel("Enable Printing","printerEnabled",["Yes","No"],s.printerEnabled?"Yes":"No")+sel("Print Slip Size","printSize",["A4","A5","80mm","58mm"],s.printSize||"A4");
- else if(key==="Customer App Customization")fields=sel("Customer Bill Balance Type","customerBillBalance",["Show Balance","Hide Balance","Show Due Only"],s.customerBillBalance||"Show Balance");
- else if(key==="Sync and Updates")fields=sel("Auto Sync","autoSync",["Yes","No"],s.autoSync===false?"No":"Yes")+sel("Check Update","checkUpdate",["Manual","On Open"],s.checkUpdate||"On Open");
- else if(key==="Sub Accounts")fields=`<div class="field full"><label>Staff Accounts</label><p class="note">Staff sign-in accounts are managed in Firebase Authentication. This screen stores staff names and role notes locally in the dairy document.</p></div>`+f("Staff Name","staffName")+sel("Role","staffRole",["Admin","Milk Entry","Billing","View Only"],"Milk Entry")+textArea("Permissions / Note","staffNote");
- else if(key==="Export Data (Local)")fields=`<div class="field full"><label>Download a local copy of dairy data</label><p class="note">Exports farmers, milk records, payments, purchases, sales, bills, products, advances and settings as a JSON file.</p></div>`;
- if(!head){return `<div class="card"><p class="note">Settings option not found. Please go back and choose again.</p></div>`}
- return `<div class="card"><h3>${esc(key)}</h3><form id="settingForm"><div class="grid">${fields}</div><div class="setting-actions"><button class="btn" type="button" onclick="enableSettingEdit()">Edit</button><button class="btn green" type="submit">Save</button></div></form></div>`;
+function applyLanguage(){
+const x=tr();document.documentElement.lang=lang;$("language").value=lang;
+const ids={
+tagline:"tagline",languageTitle:"languageTitle",clockTitle:"clockTitle",welcome:"welcome",
+accountLabel:"accountLabel",nameLabel:"nameLabel",phoneLabel:"phoneLabel",save:"saveProfile",
+weatherTitle:"weatherTitle",rainLabel:"rainLabel",humidityLabel:"humidityLabel",windLabel:"windLabel",
+thunderLabel:"thunderLabel",refreshWeather:"refreshWeather",weatherHint:"weatherHint",
+earthquakeTitle:"earthquakeTitle",earthquakeRefresh:"refreshEarthquake",earthquakeHint:"earthquakeHint",
+safetyTitle:"safetyTitle",manual:"manualBtn",auto:"autoBtn",electricTitle:"electricTitle",
+electricInfo:"electricInfo",electricBtn:"electricBtn",snakeTitle:"snakeTitle",snakeInfo:"snakeInfo",
+snakeBtn:"snakeBtn",sosTitle:"sosTitle",sosInfo:"sosInfo",sos:"sosBtn",sosHint:"sosHint",
+locationTitle:"locationTitle",getLocation:"locBtn",share:"shareBtn",shareAppTitle:"shareAppTitle",
+shareAppInfo:"shareAppInfo",shareApp:"shareAppBtn",copyApp:"copyAppBtn",toolsTitle:"toolsTitle",
+vibrate:"vibrateBtn",demo:"demoBtn",guidanceTitle:"guidanceTitle",disclaimer:"disclaimer"
+};
+Object.keys(ids).forEach(k=>$(ids[k]).textContent=x[k]);
+$("farmerOption").textContent=x.farmer;$("familyOption").textContent=x.family;
+$("personName").placeholder=x.namePlaceholder;$("emergencyPhone").placeholder=x.phonePlaceholder;
+$("guidance").innerHTML=x.guidance.map(s=>"<li>"+s+"</li>").join("");
 }
-function enableSettingEdit(){const f=$("settingForm");if(!f)return;f.querySelectorAll("input,select,textarea").forEach(x=>x.disabled=false);toast("Edit enabled")}
-function bindSettingForm(key){const f=$("settingForm");if(!f)return;f.querySelectorAll("input,select,textarea").forEach(x=>x.disabled=true);f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f).entries()),s=data.settings;if(key==="Export Data (Local)"){exportBackup();return}if(key==="Sub Accounts"){s.staffAccounts=Array.isArray(s.staffAccounts)?s.staffAccounts:[];s.staffAccounts.push({name:d.staffName,role:d.staffRole,note:d.staffNote});}else Object.entries(d).forEach(([k,v])=>{if(["rateFactor","bonus","penalty","billingDuration"].includes(k))s[k]=Number(v)||0;else if(["allowMultiEntry","skipEntry","cashEntry","smsEnabled","printerEnabled","autoSync"].includes(k))s[k]=v==="Yes";else if(k==="showColumns")s[k]=v.split(",").map(x=>x.trim()).filter(Boolean);else s[k]=v});try{await save();if(key==="Dairy Account Settings")toast("Dairy details saved");else toast(key+" saved");renderPage("Setting:"+key)}catch{}}}
-function exportBackup(){const blob=new Blob([JSON.stringify({...data,backupCreatedAt:new Date().toISOString()},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="sri-prasanna-dairy-backup-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function importBackup(file){const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.farmers)||!Array.isArray(d.entries))throw new Error("Backup file is not valid");if(!confirm("Restore this backup? Current cloud data will be replaced."))return;data=normalize(d);await save();renderHome();toast("Backup restored")}catch(e){alert("Restore failed: "+e.message)}};r.readAsText(file)}
-function downloadReport(){const f=$("mainForm"),kind=f.kind.value,arr=kind==="Milk Collection"?data.entries:kind==="Purchases"?data.purchases:kind==="Sales"?data.sales:kind==="Payments"?data.payments:data.loans,filtered=arr.filter(x=>x.date>=f.from.value&&x.date<=f.to.value),csv=["Date,Details,Amount",...filtered.map(x=>[x.date,x.farmerName||x.party||x.farmerId||x.kind||"",x.amount].map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(","))].join("\n"),blob=new Blob([csv],{type:"text/csv"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="dairy-report.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function setMenu(){ $("drawerItems").innerHTML=menus.map(m=>`<button class="navitem" onclick="openPage('${m[0]}')"><span>${m[1]}</span>${m[0]}</button>`).join("")}
-$("logoutBtn").onclick=async()=>{if(!confirm("Are you sure you want to logout?"))return;try{await signOut(auth);toast("Logged out successfully")}catch(e){toast("Logout failed: "+e.message)}};$("openDrawer").onclick=openDrawer;$("homeBtn").onclick=goHome;$("drawer").addEventListener("click",e=>{if(e.target===$("drawer"))closeDrawer()});$("refreshBtn").onclick=()=>{if(currentPage==="Dashboard")renderHome();else renderPage(currentPage);toast("Screen refreshed")};
-$("loginBtn").onclick=async()=>{try{$("loginMsg").textContent="Signing in…";await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("loginMsg").textContent=""}catch(e){$("loginMsg").textContent=e.message}};
-onAuthStateChanged(auth,user=>{if(unsubscribe){unsubscribe();unsubscribe=null}if(user){hasLoaded=false;currentPage="Dashboard";$("login").classList.add("hidden");$("app").classList.remove("hidden");setStatus("Connecting…");listen()}else{hasLoaded=false;$("login").classList.remove("hidden");$("app").classList.add("hidden");setStatus("Please login")}});
-function listen(){unsubscribe=onSnapshot(dataRef,snap=>{if(snap.exists())data=normalize(snap.data());else{ready=true;save().catch(()=>{})}ready=true;setStatus("🟢 Firebase Synced");if(!hasLoaded){hasLoaded=true;renderHome()}else if(currentPage==="Dashboard")renderHome()},err=>setStatus("Sync error: "+err.message))}
-window.openPage=openPage;window.goHome=goHome;window.backPage=backPage;window.exportBackup=exportBackup;window.editMilkEntry=editMilkEntry;window.deleteMilkEntry=deleteMilkEntry;window.clearMilkEntryForm=clearMilkEntryForm;window.editFarmer=editFarmer;window.clearFarmerForm=clearFarmerForm;window.editCustomer=editCustomer;window.clearCustomer=clearCustomer;window.editProduct=editProduct;window.clearProduct=clearProduct;window.deleteRecord=deleteRecord;window.showFarmerBill=showFarmerBill;window.setPayMode=setPayMode;window.quickAmount=quickAmount;window.fillFullDue=fillFullDue;window.openSetting=openSetting;window.enableSettingEdit=enableSettingEdit;window.downloadReport=downloadReport;
-setMenu();
+$("language").onchange=e=>{lang=e.target.value;localStorage.setItem("agriLanguage",lang);applyLanguage();};
+
+try{
+const p=JSON.parse(localStorage.getItem("agriProfile")||"{}");
+$("account").value=p.account||"Farmer";$("personName").value=p.name||"";$("emergencyPhone").value=p.phone||"";
+}catch(e){}
+$("saveProfile").onclick=()=>{
+localStorage.setItem("agriProfile",JSON.stringify({account:$("account").value,name:$("personName").value,phone:$("emergencyPhone").value}));
+alert(tr().saved);
+};
+
+function updateClock(){
+$("clock").textContent=new Date().toLocaleString(lang==="te"?"te-IN":"en-IN",{timeZone:"Asia/Kolkata",dateStyle:"full",timeStyle:"medium"});
+}
+updateClock();setInterval(updateClock,1000);
+
+function getLocation(){
+const x=tr();
+if(!navigator.geolocation){$("gpsStatus").textContent=x.locationError+"GPS not supported";return;}
+$("gpsStatus").textContent=x.getting;$("placeName").textContent=x.getting;
+navigator.geolocation.getCurrentPosition(async p=>{
+position={lat:p.coords.latitude,lon:p.coords.longitude};
+$("gpsStatus").textContent=x.located;
+$("coords").textContent=x.coordinates+": "+position.lat.toFixed(5)+" | "+x.longitude+": "+position.lon.toFixed(5);
+await getVillageName();await getWeather();
+},e=>{
+$("gpsStatus").textContent=x.locationError+e.message;$("placeName").textContent=x.locationError+e.message;
+},{enableHighAccuracy:true,timeout:20000,maximumAge:60000});
+}
+
+async function getVillageName(){
+if(!position)return;
+try{
+const url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+position.lat+"&lon="+position.lon+"&zoom=18&addressdetails=1";
+const r=await fetch(url);if(!r.ok)throw new Error("Location lookup failed");
+const d=await r.json(),a=d.address||{};
+const village=a.village||a.hamlet||a.town||a.city||a.suburb||a.county||a.state_district||"";
+const name=[village,a.state,a.country].filter(Boolean).join(", ");
+$("placeName").textContent=name||("GPS: "+position.lat.toFixed(4)+", "+position.lon.toFixed(4));
+}catch(e){$("placeName").textContent="GPS: "+position.lat.toFixed(4)+", "+position.lon.toFixed(4);}
+}
+
+function weatherText(code){
+if(code===0)return lang==="te"?"ఆకాశం నిర్మలంగా ఉంది":"Clear sky";
+if([1,2,3].includes(code))return lang==="te"?"మేఘావృత వాతావరణం":"Cloudy";
+if([45,48].includes(code))return lang==="te"?"పొగమంచు":"Fog";
+if([51,53,55,56,57].includes(code))return lang==="te"?"చినుకులు":"Drizzle";
+if([61,63,65,66,67,80,81,82].includes(code))return lang==="te"?"వర్షం":"Rain";
+if([71,73,75,77,85,86].includes(code))return lang==="te"?"మంచు వర్షం":"Snow";
+if([95,96,99].includes(code))return lang==="te"?"ఉరుములు, పిడుగులు":"Thunderstorm";
+return lang==="te"?"వాతావరణ సమాచారం":"Weather information";
+}
+
+async function getWeather(){
+if(!position)return;$("weatherAlert").textContent=tr().weatherLoading;
+try{
+const url="https://api.open-meteo.com/v1/forecast?latitude="+position.lat+"&longitude="+position.lon+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&hourly=precipitation_probability,thunderstorm_probability&forecast_days=1&timezone=auto";
+const r=await fetch(url);if(!r.ok)throw new Error("Weather request failed");
+const d=await r.json(),c=d.current||{},h=d.hourly||{};
+const now=new Date(c.time).getTime();let idx=0,best=Infinity;
+(h.time||[]).forEach((v,i)=>{const diff=Math.abs(new Date(v).getTime()-now);if(diff<best){best=diff;idx=i;}});
+const rain=(h.precipitation_probability||[])[idx],thunder=(h.thunderstorm_probability||[])[idx];
+$("temperature").textContent=(c.temperature_2m??"--")+"°C";
+$("weatherDescription").textContent=weatherText(c.weather_code);
+$("rainChance").textContent=(rain??"--")+"%";$("humidity").textContent=(c.relative_humidity_2m??"--")+"%";
+$("wind").textContent=(c.wind_speed_10m??"--")+" km/h";$("thunder").textContent=thunder==null?"--":thunder+"%";
+let alert=tr().weatherAlert;
+if([95,96,99].includes(c.weather_code)||(thunder??0)>=40)alert=tr().stormAlert;
+else if((rain??0)>=50)alert=tr().rainAlert;
+$("weatherAlert").textContent=alert;lastWeatherPosition={...position};
+}catch(e){$("weatherAlert").textContent=tr().weatherError;}
+}
+$("refreshWeather").onclick=getLocation;$("locBtn").onclick=getLocation;
+
+$("autoBtn").onclick=()=>{
+$("modeStatus").textContent=tr().autoStatus;getLocation();
+if(navigator.geolocation&&watchId===null){
+watchId=navigator.geolocation.watchPosition(async p=>{
+const next={lat:p.coords.latitude,lon:p.coords.longitude};
+const changed=!lastWeatherPosition||Math.abs(next.lat-lastWeatherPosition.lat)>0.01||Math.abs(next.lon-lastWeatherPosition.lon)>0.01;
+position=next;
+if(changed){$("coords").textContent=tr().coordinates+": "+position.lat.toFixed(5)+" | "+tr().longitude+": "+position.lon.toFixed(5);await getVillageName();await getWeather();}
+},e=>{$("gpsStatus").textContent=tr().locationError+e.message;},{enableHighAccuracy:true,maximumAge:120000,timeout:20000});
+}
+};
+$("manualBtn").onclick=()=>{
+$("modeStatus").textContent=tr().manualStatus;
+if(watchId!==null&&navigator.geolocation){navigator.geolocation.clearWatch(watchId);watchId=null;}
+};
+
+function mapLink(){return position?"https://maps.google.com/?q="+position.lat+","+position.lon:"";}
+$("shareBtn").onclick=async()=>{
+if(!position){getLocation();alert(tr().getFirst);return;}
+const url=mapLink();
+if(navigator.share){try{await navigator.share({title:"My location",url});}catch(e){}}
+else{location.href="sms:?body="+encodeURIComponent(url);}
+};
+
+$("sosBtn").onclick=()=>{
+const phone=$("emergencyPhone").value.trim();
+if(!phone){alert(tr().enterPhone);return;}
+if(!position){alert(tr().getFirst);getLocation();return;}
+const name=$("personName").value.trim()||"AGRI FRIEND user";
+const msg="SOS EMERGENCY! "+name+" needs help. Current location: "+mapLink();
+location.href="sms:"+encodeURIComponent(phone)+"?body="+encodeURIComponent(msg);
+};
+
+function showWarning(message){
+$("alertBox").hidden=false;$("alertBox").className="status alert";$("alertBox").textContent=message;
+if(navigator.vibrate)navigator.vibrate([300,150,300]);
+}
+$("electricBtn").onclick=()=>showWarning(tr().electricAlert);
+$("snakeBtn").onclick=()=>showWarning(tr().snakeAlert);
+$("demoBtn").onclick=()=>showWarning(tr().demoAlert);
+
+$("vibrateBtn").onclick=()=>{
+if(navigator.vibrate){navigator.vibrate([250,120,250]);alert(tr().vibrated);}
+else alert(tr().noVibrate);
+};
+
+const APP_URL="https://koppolusureshanu-lab.github.io/AGRI-FRIEND/";
+$("shareAppBtn").onclick=async()=>{
+if(navigator.share){try{await navigator.share({title:"AGRI FRIEND",text:"AGRI FRIEND - Farmer Safety App",url:APP_URL});}catch(e){}}
+else{try{await navigator.clipboard.writeText(APP_URL);alert(tr().copied);}catch(e){prompt("Copy app link:",APP_URL);}}
+};
+$("copyAppBtn").onclick=async()=>{
+try{await navigator.clipboard.writeText(APP_URL);alert(tr().copied);}
+catch(e){prompt("Copy app link:",APP_URL);}
+};
+
+async function getEarthquakes(){
+$("earthquakeStatus").textContent=tr().earthquakeLoading;$("earthquakeList").textContent="";
+try{
+const r=await fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson");
+if(!r.ok)throw new Error("USGS unavailable");
+const d=await r.json(),items=(d.features||[]).slice(0,5);
+if(!items.length){$("earthquakeStatus").textContent=tr().earthquakeNone;return;}
+$("earthquakeStatus").textContent=lang==="te"?"ఇటీవలి భూకంప వివరాలు":"Recent earthquake details";
+$("earthquakeList").innerHTML=items.map(item=>{
+const p=item.properties||{},mag=p.mag==null?"?":p.mag;
+const place=String(p.place||"Unknown location").replace(/[&<>"']/g,"");
+return "<p><b>Magnitude "+mag+"</b><br>"+place+"<br>"+new Date(p.time).toLocaleString()+"</p>";
+}).join("");
+}catch(e){$("earthquakeStatus").textContent=tr().earthquakeError;}
+}
+$("refreshEarthquake").onclick=getEarthquakes;
+
+/* Universal Bluetooth LE watch connection: only standard services are supported. */
+let healthWatch=null,healthGatt=null,fallActive=false,fallLast=0,fallTimer=null;
+const healthSet=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+async function connectHealthWatch(){
+ if(!navigator.bluetooth){healthSet("af-watch-status","Bluetooth LE scanning is not supported in this browser. Try Chrome on Android.");return;}
+ try{
+  healthSet("af-watch-status","Searching for Bluetooth devices...");
+  healthWatch=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:["heart_rate","blood_pressure","pulse_oximeter","battery_service"]});
+  healthWatch.addEventListener("gattserverdisconnected",()=>{healthGatt=null;healthSet("af-watch-status","Watch disconnected");});
+  healthGatt=await healthWatch.gatt.connect();
+  healthSet("af-watch-status","Connected: "+(healthWatch.name||"Bluetooth device"));
+  await readHealthHeartRate();await readHealthBP();await readHealthO2();await readHealthBattery();
+ }catch(e){healthSet("af-watch-status","Connection failed: "+(e.message||e));}
+}
+async function readHealthHeartRate(){
+ try{
+  const s=await healthGatt.getPrimaryService("heart_rate"),c=await s.getCharacteristic("heart_rate_measurement");
+  await c.startNotifications();
+  c.addEventListener("characteristicvaluechanged",e=>{const d=e.target.value,f=d.getUint8(0);healthSet("af-hr",String((f&1)?d.getUint16(1,true):d.getUint8(1)));});
+ }catch(e){healthSet("af-hr","Not shared");}
+}
+async function readHealthBP(){
+ try{
+  const s=await healthGatt.getPrimaryService("blood_pressure"),c=await s.getCharacteristic("blood_pressure_measurement");
+  await c.startNotifications();
+  c.addEventListener("characteristicvaluechanged",e=>{const d=e.target.value;if(d.byteLength>=7)healthSet("af-bp",Math.round(d.getFloat32(1,true))+"/"+Math.round(d.getFloat32(5,true)));});
+ }catch(e){healthSet("af-bp","Not shared");}
+}
+async function readHealthO2(){
+ try{
+  const s=await healthGatt.getPrimaryService("pulse_oximeter"),c=await s.getCharacteristic("plx_continuous_measurement");
+  await c.startNotifications();
+  c.addEventListener("characteristicvaluechanged",e=>{const d=e.target.value;if(d.byteLength>=3)healthSet("af-o2",(d.getUint16(1,true)/100).toFixed(1));});
+ }catch(e){healthSet("af-o2","Not shared");}
+}
+async function readHealthBattery(){
+ try{const s=await healthGatt.getPrimaryService("battery_service"),c=await s.getCharacteristic("battery_level"),v=await c.readValue();healthSet("af-battery",String(v.getUint8(0)));}
+ catch(e){healthSet("af-battery","--");}
+}
+function disconnectHealthWatch(){
+ try{if(healthWatch&&healthWatch.gatt.connected)healthWatch.gatt.disconnect();}catch(e){}
+ healthWatch=null;healthGatt=null;healthSet("af-watch-status","Watch disconnected");
+}
+function prepareHealthSOS(){
+ const phone=$("emergencyPhone").value.trim();
+ if(!phone){alert(tr().enterPhone);return;}
+ const name=$("personName").value.trim()||"AGRI FRIEND user";
+ const place=position?" Location: "+mapLink():" Location unavailable; please call me.";
+ const message="HEALTH SOS! "+name+" may need immediate assistance."+place;
+ location.href="sms:"+encodeURIComponent(phone)+"?body="+encodeURIComponent(message);
+}
+function stopHealthFall(){
+ fallActive=false;window.removeEventListener("devicemotion",healthMotionHandler);
+ if(fallTimer){clearInterval(fallTimer);fallTimer=null;}
+ healthSet("af-fall-status","Fall detection is off");
+}
+function healthMotionHandler(event){
+ if(!fallActive)return;
+ const a=event.accelerationIncludingGravity||event.acceleration;
+ if(!a||a.x==null||a.y==null||a.z==null)return;
+ const magnitude=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z),now=Date.now();
+ if(magnitude>25&&now-fallLast>15000){
+  fallLast=now;let seconds=15;
+  healthSet("af-fall-status","Possible sudden movement. SOS prompt in 15 seconds. Stop monitoring to cancel.");
+  if(fallTimer)clearInterval(fallTimer);
+  fallTimer=setInterval(()=>{
+   seconds--;
+   if(seconds<=0){
+    clearInterval(fallTimer);fallTimer=null;
+    healthSet("af-fall-status","Possible fall event. Please check the person.");
+    if(navigator.vibrate)navigator.vibrate([500,200,500]);
+    if(confirm("Possible fall detected. Prepare an SOS SMS now?"))prepareHealthSOS();
+   }else healthSet("af-fall-status","Possible fall. SOS prompt in "+seconds+" seconds. Stop monitoring to cancel.");
+  },1000);
+ }
+}
+async function startHealthFall(){
+ if(!("DeviceMotionEvent" in window)){healthSet("af-fall-status","Motion sensor is not available.");return;}
+ try{
+  if(typeof DeviceMotionEvent.requestPermission==="function"){
+   const permission=await DeviceMotionEvent.requestPermission();
+   if(permission!=="granted"){healthSet("af-fall-status","Motion permission denied.");return;}
+  }
+  fallActive=true;window.addEventListener("devicemotion",healthMotionHandler);
+  healthSet("af-fall-status","Monitoring while this app remains open.");
+ }catch(e){healthSet("af-fall-status","Could not start monitoring: "+e.message);}
+}
+$("af-watch-connect").onclick=connectHealthWatch;
+$("af-watch-disconnect").onclick=disconnectHealthWatch;
+$("af-fall-on").onclick=startHealthFall;
+$("af-fall-off").onclick=stopHealthFall;
+$("af-health-sos").onclick=prepareHealthSOS;
+
+
+// Family and nearby-farmer contacts are stored locally on this device.
+let agriContacts=[];
+try{agriContacts=JSON.parse(localStorage.getItem("agriContacts")||"[]");if(!Array.isArray(agriContacts))agriContacts=[];}catch(e){agriContacts=[];}
+function renderContacts(){const box=$("contactList");if(!box)return;box.innerHTML="";if(!agriContacts.length){box.innerHTML='<p class="hint">ఇంకా contacts జోడించలేదు.</p>';return;}agriContacts.forEach((c,i)=>{const row=document.createElement("div");row.className="contact-row";const label=document.createElement("span");label.textContent=(c.type==="Family"?"👨‍👩‍👧 ":"🌾 ")+c.name+" · "+c.phone;const del=document.createElement("button");del.className="danger";del.textContent="తొలగించు";del.onclick=()=>{agriContacts.splice(i,1);localStorage.setItem("agriContacts",JSON.stringify(agriContacts));renderContacts();};row.append(label,del);box.append(row);});}
+$("addContact").onclick=()=>{const name=$("contactName").value.trim(),phone=$("contactPhone").value.trim(),type=$("contactType").value;if(!name||!/^\+?[0-9\s-]{10,15}$/.test(phone)){alert("పేరు మరియు సరైన ఫోన్ నంబర్ నమోదు చేయండి.");return;}agriContacts.push({name,phone,type});localStorage.setItem("agriContacts",JSON.stringify(agriContacts));$("contactName").value="";$("contactPhone").value="";renderContacts();};
+function makeGroupAlert(kind){if(!position){alert("ముందుగా Live Location తెలుసుకోండి.");getLocation();return;}const numbers=agriContacts.map(c=>c.phone.replace(/[^+0-9]/g,"")).filter(Boolean);if(!numbers.length){alert("ముందుగా Family & Nearby Farmers contacts జోడించండి.");document.getElementById("familyCard").scrollIntoView({behavior:"smooth"});return;}const name=$("personName").value.trim()||"AGRI FRIEND farmer";const msg=kind+" ALERT! "+name+" needs help. Location: "+mapLink()+". Please contact immediately.";const recipients=numbers.join(",");location.href="sms:"+encodeURIComponent(recipients)+"?body="+encodeURIComponent(msg);}
+$("sendGroupAlert").onclick=()=>makeGroupAlert("FARMER SOS");
+$("pesticideBtn").onclick=()=>{if(!confirm("పురుగుల మందు / విషప్రయోగం ప్రమాదం ఉందా? కుటుంబం మరియు దగ్గరి రైతులకు SMS సిద్ధం చేయాలా?"))return;makeGroupAlert("PESTICIDE DANGER");};
+let agriCameraStream=null;
+$("cameraStart").onclick=async()=>{try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("Camera access is not supported here");agriCameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});const v=$("cameraPreview");v.srcObject=agriCameraStream;v.hidden=false;await v.play();}catch(e){alert("కెమెరా తెరవలేకపోయాం: "+e.message);}};
+$("cameraStop").onclick=()=>{if(agriCameraStream){agriCameraStream.getTracks().forEach(t=>t.stop());agriCameraStream=null;}$("cameraPreview").srcObject=null;$("cameraPreview").hidden=true;};
+renderContacts();
+
+applyLanguage();
+getEarthquakes();
 </script>
 </body>
 </html>
