@@ -58,10 +58,53 @@ main{padding:13px;gap:13px}.card,#af-health{border:1px solid #c8e5ca;border-radi
 @media(min-width:700px){.quick-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
 </style>
+
+<style>
+/* Screenshot-matched AGRI FRIEND home screen */
+:root{color-scheme:dark}
+html{background:#003b30}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#087a50 0%,#00543e 48%,#002c35 100%);color:#fff;font-family:system-ui,"Noto Sans Telugu",sans-serif}
+.hero{background:transparent;box-shadow:none;border-radius:0;padding:62px 18px 12px;text-align:center}
+.hero-top{justify-content:center}
+.hero .brand{justify-content:center}
+.hero .logo{display:none}
+.hero h1{font-size:clamp(30px,8vw,42px);letter-spacing:.5px;color:#fff;text-shadow:0 3px 8px #001b19}
+.hero h1 span{color:#fff}
+.hero p{font-size:clamp(16px,4.5vw,23px);font-weight:600;color:#d7fff0;margin-top:12px}
+.hero small,.hero-ribbon,.hero-mark{display:none}
+.top-actions{display:flex;justify-content:center;gap:14px;padding:42px 14px 20px}
+.top-actions select,.top-actions button{width:auto;min-width:145px;min-height:60px;border-radius:22px;background:#f5f5f5;color:#111;border:1px solid #d9e2df;font-size:18px;font-weight:800;padding:12px 20px;box-shadow:0 5px 12px #001c1830}
+.top-actions button{min-width:170px}
+.dashboard-info{margin:0 28px 28px;padding:22px 12px;text-align:center;border-radius:28px;background:#ffffff20;border:2px solid #ffffff45;box-shadow:0 6px 18px #001d1830}
+.dashboard-info #clock{background:transparent;border:0;color:white;font-size:clamp(20px,5vw,30px);font-weight:850;line-height:1.45;margin:0;padding:0}
+.dashboard-info .place-line{font-size:clamp(17px,4vw,24px);font-weight:500;margin-top:3px;color:#effff8}
+.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:0 28px;margin:0 auto 25px;max-width:760px}
+.quick-grid a{min-height:205px;border-radius:34px;padding:22px 10px 18px;background:#ffffff20;border:2px solid #ffffff50;color:#fff;box-shadow:0 8px 18px #001c1830;gap:10px;font-size:54px;justify-content:center}
+.quick-grid b{font-size:clamp(17px,4.5vw,24px);line-height:1.45;color:#fff}
+.quick-grid small{display:none}
+.quick-grid a:after{content:"చూడండి";display:block;background:linear-gradient(135deg,#68e5ee,#1684db);color:#032e3c;border-radius:22px;padding:13px 25px;font-size:18px;font-weight:900;margin-top:5px;min-width:105px}
+.quick-grid a:nth-child(3):after{background:linear-gradient(135deg,#ffe36b,#ffb52c)}
+.quick-grid a:nth-child(4):after{content:"SOS";background:linear-gradient(135deg,#ff6573,#e60038);color:#24000b}
+main{display:grid;grid-template-columns:1fr;max-width:760px;padding:18px 20px;gap:15px}
+main>.card{grid-column:1/-1;background:#ffffff18;border:1px solid #ffffff45;color:#fff;border-radius:25px;box-shadow:0 6px 16px #001b1930}
+main .card h2,main .card p,main .card label,.hint,.muted{color:#f2fff8}
+input,select{background:#f8fffb;color:#102d24}
+.status,.weather-box{background:#ffffff20;color:#fff;border-color:#ffffff35}
+.big-temp{color:#9dffbd}
+#af-health{background:#ffffff18;color:#fff;border-color:#ffffff45}
+#af-health .af-stat,.af-status{background:#ffffff20;color:#fff}
+#af-health .af-stat strong{color:#aaffc5}
+footer{background:#002f2a;color:#e7fff2}
+.creator{color:#fff}
+@media(max-width:390px){.hero{padding-top:45px}.top-actions{padding-top:28px;gap:9px}.top-actions select,.top-actions button{min-width:0;font-size:15px;padding:10px 12px}.quick-grid{padding:0 18px;gap:12px}.quick-grid a{min-height:175px;border-radius:27px;font-size:45px;padding:16px 6px}.quick-grid b{font-size:16px}.quick-grid a:after{font-size:16px;padding:11px 19px}.dashboard-info{margin-left:18px;margin-right:18px}}
+</style>
+
 </head>
 <body>
 <header class="hero"><div class="hero-top"><div class="brand"><div class="logo">🌱</div><div><h1>AGRI <span>FRIEND</span></h1><p id="tagline">రైతుకు తోడు… రైతు ప్రాణానికి రక్షణ</p><small>SMART FARMING · FARMER SAFETY</small></div></div><div class="hero-mark">🌾</div></div><div class="hero-ribbon">🌿 రైతు బలం – దేశం బలం 🌿</div></header>
-<nav class="quick-grid" aria-label="App shortcuts">
+<div class="top-actions" id="topActions"><select id="languageTop" aria-label="Language"><option value="te">తెలుగు</option><option value="en">English</option></select><button type="button" id="shareTop">📤 Share App</button></div>
+<div class="dashboard-info"><div id="dashboardClock">01/01/2027<br>--:--:--</div><div class="place-line" id="dashboardPlace">📍 మీ ప్రదేశం తెలుసుకుంటోంది…</div></div>
+<nav class="quick-grid"  aria-label="App shortcuts">
 <a href="#marketCard">📈<b>Market Rates</b><small>మార్కెట్ ధరలు</small></a><a href="#weatherCard">🌦️<b>Weather</b><small>వాతావరణం</small></a><a href="#earthquakeCard">🌍<b>Earthquake</b><small>భూకంపం</small></a><a href="#pesticideCard">☠️<b>Pesticide</b><small>మందు ప్రమాదం</small></a>
 <a href="#snakeCard">🐍<b>Snake Alert</b><small>పాము హెచ్చరిక</small></a><a href="#electricCard">⚡<b>Electricity</b><small>విద్యుత్ ప్రమాదం</small></a><a href="#healthCard">❤️<b>Health</b><small>ఆరోగ్యం</small></a><a href="#sosCard">🆘<b>Emergency SOS</b><small>అత్యవసర సహాయం</small></a>
 <a href="#familyCard">👨‍👩‍👧<b>Family & Farmers</b><small>కుటుంబం & రైతులు</small></a><a href="#locationCard">📍<b>Live Location</b><small>ప్రస్తుత ప్రదేశం</small></a>
@@ -567,5 +610,32 @@ renderContacts();
 applyLanguage();
 getEarthquakes();
 </script>
+
+<script>
+(function(){
+ const lang=document.getElementById('language');
+ const langTop=document.getElementById('languageTop');
+ if(lang && langTop){
+   langTop.value=lang.value;
+   langTop.addEventListener('change',()=>{lang.value=langTop.value;lang.dispatchEvent(new Event('change',{bubbles:true}));});
+   lang.addEventListener('change',()=>{langTop.value=lang.value;});
+   const langCard=lang.closest('.card'); if(langCard) langCard.style.display='none';
+ }
+ const shareTop=document.getElementById('shareTop');
+ if(shareTop) shareTop.addEventListener('click',()=>document.getElementById('shareAppBtn')?.click());
+ const clock=document.getElementById('clock');
+ const dashClock=document.getElementById('dashboardClock');
+ if(clock && dashClock){
+   const update=()=>{dashClock.innerHTML=clock.innerHTML.replace(/\\n/g,'<br>');};
+   update(); new MutationObserver(update).observe(clock,{childList:true,subtree:true,characterData:true});
+   const clockCard=clock.closest('.card'); if(clockCard) clockCard.style.display='none';
+ }
+ const place=document.getElementById('placeName');
+ const dashPlace=document.getElementById('dashboardPlace');
+ const updatePlace=()=>{if(place && dashPlace && place.textContent.trim() && !place.textContent.includes('తెలుసుకోవడానికి')) dashPlace.textContent='📍 '+place.textContent.trim();};
+ if(place){new MutationObserver(updatePlace).observe(place,{childList:true,subtree:true,characterData:true});updatePlace();}
+})();
+</script>
+
 </body>
 </html>
